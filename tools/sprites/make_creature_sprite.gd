@@ -264,6 +264,9 @@ func _background_mask(img: Image, bg: Color, origin: Vector2, scale: float) -> P
 		if y > 0: stack.append(i - w)
 		if y < h - 1: stack.append(i + w)
 	# Pockets enclosed by weapons or limbs: near-exact background colour anywhere
+	# ("keep_pockets": true skips this for creatures with background-grey parts, like rock in ice)
+	if cfg.get("keep_pockets", false):
+		return mask
 	for i in mask.size():
 		if mask[i] == 0 and _colour_distance(img.get_pixel(i % w, i / w), bg) < bg_tolerance * 0.5:
 			mask[i] = 1

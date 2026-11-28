@@ -10,7 +10,7 @@ public enum Biome
 	City,     // big cities; no field type uses it yet (arena quests already list it)
 	Swamp,    // swamps (add new biomes at the end: they are saved by number)
 	DarkForest,   // dark, blighted forests
-	WinterForest, // snowy forests
+	WinterForest, // snowy forests and snow plains
 }
 
 public static class Biomes
@@ -24,7 +24,7 @@ public static class Biomes
 		FieldTypeEnum.Castle => Biome.Castle,
 		FieldTypeEnum.Swamp => Biome.Swamp,
 		FieldTypeEnum.DarkForest => Biome.DarkForest,
-		FieldTypeEnum.WinterForest => Biome.WinterForest,
+		FieldTypeEnum.WinterForest or FieldTypeEnum.SnowPlains => Biome.WinterForest,
 		_ => Biome.None,
 	};
 

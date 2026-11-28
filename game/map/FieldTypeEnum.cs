@@ -15,5 +15,6 @@ public enum FieldTypeEnum
 	Castle,
 	Swamp,
 	DarkForest,
-	WinterForest
+	WinterForest,
+	SnowPlains
 }

@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="UnitTemplate" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://game/units/UnitTemplate.cs" id="1_template"]
+[ext_resource type="Script" path="res://game/units/BattleStats.cs" id="1_stats"]
+[ext_resource type="Script" path="res://game/units/SpecialAttributes.cs" id="9_attrs"]
+[ext_resource type="Texture2D" uid="uid://b26yu31uwwdak" path="res://images/Units/great_ice_golemIcon.png" id="2_icon"]
+[ext_resource type="SpriteFrames" path="res://images/Units/sprites/great_ice_golem_frames.tres" id="10_sprite"]
+[ext_resource type="Texture2D" uid="uid://c5h35xowrbt56" path="res://images/Units/sprites/great_ice_golem_battle.png" id="11_battle"]
+[ext_resource type="Texture2D" uid="uid://bal0cpqr2emp" path="res://images/Units/sprites/great_ice_golem_attack_battle.png" id="12_attack"]
+[ext_resource type="Resource" path="res://resources/combat/frozen_body.tres" id="c_frozen_body"]
+[ext_resource type="Resource" path="res://resources/combat/ice_skin.tres" id="c_ice_skin"]
+[ext_resource type="Resource" path="res://resources/combat/taunt.tres" id="c_taunt"]
+
+[sub_resource type="Resource" id="Resource_attrs"]
+script = ExtResource("9_attrs")
+Deadliness = 4
+Strength = 7
+Durability = 8
+Cleverness = 1
+Quickness = 1
+
+[sub_resource type="Resource" id="Resource_stats"]
+script = ExtResource("1_stats")
+attack = 3
+defence = 3
+health = 30
+maxHealth = 30
+mana = 0
+maxMana = 0
+initiative = 0
+rangeUnit = false
+
+[resource]
+script = ExtResource("1_template")
+Name = "Great Ice Golem"
+Level = 3
+Biome = 9
+Icon = ExtResource("2_icon")
+MapSprite = ExtResource("10_sprite")
+BattleSprite = ExtResource("11_battle")
+BattleAttackSprite = ExtResource("12_attack")
+SpriteScale = 1.25
+DefaultStats = SubResource("Resource_stats")
+Attributes = SubResource("Resource_attrs")
+CombatPassives = [ExtResource("c_frozen_body"), ExtResource("c_ice_skin")]
+CombatAbilities = [ExtResource("c_taunt")]

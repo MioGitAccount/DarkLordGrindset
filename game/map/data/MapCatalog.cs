@@ -66,6 +66,11 @@ public static class MapCatalog
 		new ObjectType { Id = "willow", Name = "Willow", Category = "Nature", Size = 22, ScatterSpacing = 14, SuggestsField = "Swamp", Ground = GroundKind.Forest, GroundRadius = 1.6f, GroundStrength = 0.3f },
 		new ObjectType { Id = "dead_tree", Name = "Dead tree", Category = "Nature", Size = 18, ScatterSpacing = 14, SuggestsField = "DarkForest" },
 		new ObjectType { Id = "bush", Name = "Bush", Category = "Nature", Size = 8, ScatterSpacing = 10, Ground = GroundKind.Forest, GroundRadius = 2.5f, GroundStrength = 0.2f },
+		// Winter: no forest ground under them, so they stand on plain snow
+		new ObjectType { Id = "snowy_pine", Name = "Snowy pine", Category = "Nature", Size = 22, ScatterSpacing = 11, SuggestsField = "WinterForest" },
+		new ObjectType { Id = "snowy_spruce", Name = "Snowy tall pine", Category = "Nature", Size = 28, ScatterSpacing = 12, SuggestsField = "WinterForest" },
+		new ObjectType { Id = "snowy_bush", Name = "Frosted bush", Category = "Nature", Size = 8, ScatterSpacing = 10 },
+		new ObjectType { Id = "snowy_rocks", Name = "Snowy rocks", Category = "Nature", Size = 12, ScatterSpacing = 20 },
 		new ObjectType { Id = "mountain", Name = "Mountain", Category = "Nature", Size = 70, ScatterSpacing = 45, Ground = GroundKind.Rock, GroundRadius = 1.45f, GroundStrength = 0.9f },
 		new ObjectType { Id = "snow_mountain", Name = "Snowy mountain", Category = "Nature", Size = 70, ScatterSpacing = 45, Ground = GroundKind.Rock, GroundRadius = 1.45f, GroundStrength = 0.9f },
 		new ObjectType { Id = "blight_mountain", Name = "Blighted mountain", Category = "Nature", Size = 70, ScatterSpacing = 45, Ground = GroundKind.Rock, GroundRadius = 1.45f, GroundStrength = 0.9f },
@@ -118,7 +123,7 @@ public static class MapCatalog
 
 	// Templates whose Biome is `biome` (none for Biome.None)
 	public static List<string> UnitTemplatesFor(Biome biome) => biome == Biome.None ? new()
-		: UnitTemplateNames.Where(name => LoadUnitTemplate(name)?.Biome == biome).ToList();
+		: UnitTemplateNames.Where(name => LoadUnitTemplate(name)?.LivesIn(biome) == true).ToList();
 
 	private static List<string> ListResources(string dir)
 	{

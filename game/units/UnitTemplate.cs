@@ -9,6 +9,10 @@ public partial class UnitTemplate : Resource
 	[Export(PropertyHint.Range, "1,5")] public int Level = 1;
 	// Where neutrals of this type live (see Biomes.Of); the map editor suggests them for those fields
 	[Export] public Biome Biome = Biome.None;
+	// More biomes it also lives in (the bear: forests and winter forests)
+	[Export] public Godot.Collections.Array<Biome> ExtraBiomes = new();
+
+	public bool LivesIn(Biome biome) => biome != Biome.None && (Biome == biome || ExtraBiomes.Contains(biome));
 	[Export] public Texture2D Icon;
 	// Animated map sprite with "idle" and "walk" animations; units without one show Icon instead
 	[Export] public SpriteFrames MapSprite;

@@ -25,6 +25,7 @@ public class FieldTypeManager
 		FieldTypes["Swamp"] = new fieldType("Swamp", "res://images/Bioms/Swamp.webp", FieldTypeEnum.Swamp, "bog");
 		FieldTypes["DarkForest"] = new fieldType("Dark Forest", "res://images/Bioms/DarkForest.webp", FieldTypeEnum.DarkForest, "forest");
 		FieldTypes["WinterForest"] = new fieldType("Winter Forest", "res://images/Bioms/WinterForest.webp", FieldTypeEnum.WinterForest, "forest");
+		FieldTypes["SnowPlains"] = new fieldType("Snow Plains", "res://images/Bioms/SnowPlains.webp", FieldTypeEnum.SnowPlains);
 	}
 
 	public static fieldType GetFieldType(string typeName)

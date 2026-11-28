@@ -1,7 +1,7 @@
 using Godot;
 
-// Code-drawn placeholder icon for an item: a frame in the tier's colour and a simple shape for its
-// kind, tinted by its material. Painted icons can replace this later.
+// Icon for an item: a frame in the tier's colour around its painted icon (images/items/<id>.png),
+// or, for items without one, a simple code-drawn shape for its kind tinted by its material.
 // With ShowLock it darkens and shows the seconds left while the item is locked on an agent.
 public partial class ItemIcon : Control
 {
@@ -59,10 +59,14 @@ public partial class ItemIcon : Control
 			return;
 		}
 
-		// Shapes are drawn in a 0..1 box with a margin
-		float margin = s * 0.14f;
+		// Painted icon when there is one, else a code-drawn shape, both in a 0..1 box with a margin
+		var painted = PaintedIcon(_definition.Id);
+		float margin = s * (painted != null ? 0.08f : 0.14f);
 		var origin = (size - new Vector2(s, s)) / 2 + new Vector2(margin, margin);
-		DrawShape(_definition.Kind, ItemDefinition.MaterialColor(_definition.Material), origin, s - 2 * margin);
+		if (painted != null)
+			DrawTextureRect(painted, new Rect2(origin, new Vector2(s - 2 * margin, s - 2 * margin)), false);
+		else
+			DrawShape(_definition.Kind, ItemDefinition.MaterialColor(_definition.Material), origin, s - 2 * margin);
 
 		// Tier pips in the bottom-left corner
 		for (int i = 0; i < _definition.Tier; i++)
@@ -76,6 +80,20 @@ public partial class ItemIcon : Control
 			DrawRect(new Rect2(2, size.Y - fontSize - 4, size.X - 4, fontSize + 2), new Color(0, 0, 0, 0.6f));
 			DrawString(font, new Vector2(0, size.Y - 4), $"{_shownLockSeconds}s", HorizontalAlignment.Center, size.X, fontSize, new Color(1f, 0.8f, 0.45f));
 		}
+	}
+
+	// Painted icons cut from the item sheets by tools/sprites/make_item_icons.py, cached by item id
+	private static readonly System.Collections.Generic.Dictionary<string, Texture2D> PaintedIcons = new();
+
+	private static Texture2D PaintedIcon(string id)
+	{
+		if (!PaintedIcons.TryGetValue(id, out var texture))
+		{
+			string path = $"res://images/items/{id}.png";
+			texture = ResourceLoader.Exists(path) ? GD.Load<Texture2D>(path) : null;
+			PaintedIcons[id] = texture;
+		}
+		return texture;
 	}
 
 	private void DrawShape(ItemKind kind, Color c, Vector2 o, float w)

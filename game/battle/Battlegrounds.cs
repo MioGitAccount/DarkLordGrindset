@@ -12,6 +12,7 @@ public static class Battlegrounds
 	private static readonly System.Collections.Generic.Dictionary<string, string> Borrowed = new()
 	{
 		["DarkForest"] = "Swamp",
+		["SnowPlains"] = "WinterForest",
 	};
 
 	public static Texture2D For(field battleField)

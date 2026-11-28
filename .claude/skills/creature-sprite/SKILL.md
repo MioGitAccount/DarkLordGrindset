@@ -144,7 +144,9 @@ fine, because the `enhance` step brightens it.
 
 The background colour comes from the middle of each image edge, not the corners,
 because some art has darkened corners. Enclosed pockets (between an arm and a
-weapon) are removed by colour match, not flood fill.
+weapon) are removed by colour match, not flood fill. If the creature itself has
+background-coloured parts (grey rock in the ice golems), set `"keep_pockets": true`
+so only background connected to the border is removed.
 
 ## Examples
 

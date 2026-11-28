@@ -1,0 +1,126 @@
+{
+	"source": "res://tools/sprites/source/great_ice_golem_concept.png",
+	"attack_source": "res://tools/sprites/source/great_ice_golem_attack_concept.png",
+	"attack_scale": 1.2,
+	"output_dir": "res://images/Units/sprites",
+	"size": 64,
+	"bg_tolerance": 0.09,
+	"palette_size": 32,
+	"outline": [
+		22,
+		30,
+		42
+	],
+	"ground_y": 64,
+	"min_island": 16,
+	"enhance": {
+		"saturation": 1.05,
+		"value_offset": 0.0,
+		"value_gain": 1.0
+	},
+	"eyes": [
+		[
+			690,
+			455
+		],
+		[
+			732,
+			462
+		]
+	],
+	"parts": {
+		"left_leg": [
+			8,
+			56,
+			17,
+			8
+		],
+		"right_leg": [
+			28,
+			56,
+			20,
+			8
+		]
+	},
+	"animations": [
+		{
+			"name": "idle",
+			"speed": 2.5,
+			"frames": [
+				{},
+				{
+					"body": [
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"name": "walk",
+			"speed": 5.0,
+			"frames": [
+				{
+					"left_leg": [
+						0,
+						-2
+					]
+				},
+				{
+					"body": [
+						0,
+						1
+					]
+				},
+				{
+					"right_leg": [
+						0,
+						-2
+					]
+				},
+				{
+					"body": [
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"name": "attack",
+			"speed": 8.0,
+			"loop": false,
+			"frames": [
+				{
+					"body": [
+						-1,
+						1
+					]
+				},
+				{
+					"body": [
+						2,
+						0
+					]
+				},
+				{
+					"body": [
+						1,
+						0
+					]
+				}
+			]
+		}
+	],
+	"keep_pockets": true,
+	"eye_colour": [
+		110,
+		235,
+		255
+	],
+	"eye_rim": [
+		20,
+		70,
+		110
+	]
+}

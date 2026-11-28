@@ -76,6 +76,10 @@ only) are optional. Objects are drawn sorted by `y`, so lower objects cover high
 | `willow`     | 22  | by lakes and rivers                                                 |
 | `dead_tree`  | 18  | blighted land                                                       |
 | `bush`       | 8   |                                                                     |
+| `snowy_pine` | 22  | winter forests on `snow` terrain, mix with `snowy_spruce`           |
+| `snowy_spruce` | 28 | tall snowy pine                                                   |
+| `snowy_bush` | 8   | frosted shrub, filler on snow                                       |
+| `snowy_rocks`| 12  | snow-capped boulders                                                |
 | `mountain`   | 70  | ranges: overlapping rows ~40 px apart; even `variant` = snow cap    |
 | `snow_mountain` | 70 | grey, snowy: for cold regions                               |
 | `blight_mountain` | 70 | dark, purple-veined: inside `blight` areas                |
@@ -113,7 +117,7 @@ terrain texture (one tile covers 512 world px). Run new textures through
 
 - `id`: unique, used by `connections`.
 - `type`: a field type from `game/map/FieldTypeManager.cs`: `Castle`, `SpringForest`,
-  `AutumnForest`, `Cave`, `OreMine`, `Bridge`, `GrassPlains`, `Village`, `GrassCrossRoads`, `GrassRoad`, `Swamp`, `DarkForest`, `WinterForest`.
+  `AutumnForest`, `Cave`, `OreMine`, `Bridge`, `GrassPlains`, `Village`, `GrassCrossRoads`, `GrassRoad`, `Swamp`, `DarkForest`, `WinterForest`, `SnowPlains`.
   The type decides what the field produces. Put it next to a matching object (a `Castle` field by a castle, an `OreMine` field by a mine, a forest field among trees).
 - `perks` (optional): extra perks, files in `resources/field_perks/` without `.tres`.
 - `neutrals` (optional): neutral units guarding the field; `template` is a file in
