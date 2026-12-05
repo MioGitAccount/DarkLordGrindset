@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="SkillClass" load_steps=17 format=3 uid="uid://h6usqnpekmvq"]
+[gd_resource type="Resource" script_class="SkillClass" load_steps=25 format=3 uid="uid://h6usqnpekmvq"]
 
 [ext_resource type="Script" path="res://game/units/skills/SkillClass.cs" id="1_class"]
 [ext_resource type="Script" path="res://game/units/skills/SkillDefinition.cs" id="2_skill"]
@@ -7,10 +7,19 @@
 [ext_resource type="Resource" path="res://resources/abilities/Raid.tres" id="raid"]
 [ext_resource type="Resource" path="res://resources/combat/roar_2.tres" id="roar2"]
 [ext_resource type="Resource" path="res://resources/combat/stun_2.tres" id="stun2"]
+[ext_resource type="Texture2D" path="res://images/skills/orc_brawler.png" id="i_orc_brawler"]
+[ext_resource type="Texture2D" path="res://images/skills/orc_miner.png" id="i_orc_miner"]
+[ext_resource type="Texture2D" path="res://images/skills/orc_berserker.png" id="i_orc_berserker"]
+[ext_resource type="Texture2D" path="res://images/skills/orc_war_cry.png" id="i_orc_war_cry"]
+[ext_resource type="Texture2D" path="res://images/skills/orc_forced_march.png" id="i_orc_forced_march"]
+[ext_resource type="Texture2D" path="res://images/skills/orc_bone_crusher.png" id="i_orc_bone_crusher"]
+[ext_resource type="Texture2D" path="res://images/skills/orc_scouter.png" id="i_orc_scouter"]
+[ext_resource type="Texture2D" path="res://images/skills/orc_warchief.png" id="i_orc_warchief"]
 
 [sub_resource type="Resource" id="Skill_brawler"]
 script = ExtResource("2_skill")
 Name = "Brawler"
+Icon = ExtResource("i_orc_brawler")
 Description = "Grew up fighting for scraps."
 Tier = 1
 Column = 0
@@ -25,6 +34,7 @@ BonusAttack = 0
 BonusDefence = 0
 BonusHealth = 0
 BonusVision = 0.0
+BonusManaPerTick = 0.0
 FieldHealInterval = 0
 ExperienceBonus = 0.0
 ExperienceBonusAbilities = []
@@ -32,6 +42,7 @@ ExperienceBonusAbilities = []
 [sub_resource type="Resource" id="Skill_miner"]
 script = ExtResource("2_skill")
 Name = "Miner"
+Icon = ExtResource("i_orc_miner")
 Description = "Swings a pick as well as an axe. Unlocks Mine: dig ore from a field."
 Tier = 1
 Column = 1
@@ -47,6 +58,7 @@ BonusDefence = 0
 BonusHealth = 0
 BonusVision = 0.0
 GrantedAbility = ExtResource("mine")
+BonusManaPerTick = 0.0
 FieldHealInterval = 0
 ExperienceBonus = 0.0
 ExperienceBonusAbilities = []
@@ -54,6 +66,7 @@ ExperienceBonusAbilities = []
 [sub_resource type="Resource" id="Skill_berserker"]
 script = ExtResource("2_skill")
 Name = "Berserker"
+Icon = ExtResource("i_orc_berserker")
 Description = "Fights harder the angrier it gets: +2 attack in battle while below half health."
 Tier = 2
 Column = 0
@@ -69,6 +82,7 @@ BonusDefence = 0
 BonusHealth = 0
 BonusVision = 0.0
 GrantedCombatPassive = ExtResource("berserk")
+BonusManaPerTick = 0.0
 FieldHealInterval = 0
 ExperienceBonus = 0.0
 ExperienceBonusAbilities = []
@@ -91,6 +105,7 @@ BonusDefence = 0
 BonusHealth = 0
 BonusVision = 0.0
 GrantedAbility = ExtResource("raid")
+BonusManaPerTick = 0.0
 FieldHealInterval = 0
 ExperienceBonus = 0.0
 ExperienceBonusAbilities = []
@@ -98,6 +113,7 @@ ExperienceBonusAbilities = []
 [sub_resource type="Resource" id="Skill_war_cry"]
 script = ExtResource("2_skill")
 Name = "War Cry"
+Icon = ExtResource("i_orc_war_cry")
 Description = "A roar that shakes the enemy's courage. Roar becomes Roar II: +3 attack to every ally instead of +2."
 Tier = 3
 Column = 0
@@ -113,6 +129,7 @@ BonusDefence = 0
 BonusHealth = 0
 BonusVision = 0.0
 GrantedCombatAbility = ExtResource("roar2")
+BonusManaPerTick = 0.0
 FieldHealInterval = 0
 ExperienceBonus = 0.0
 ExperienceBonusAbilities = []
@@ -120,6 +137,7 @@ ExperienceBonusAbilities = []
 [sub_resource type="Resource" id="Skill_forced_march"]
 script = ExtResource("2_skill")
 Name = "Forced March"
+Icon = ExtResource("i_orc_forced_march")
 Description = "Marches day and night without rest."
 Tier = 3
 Column = 1
@@ -134,6 +152,7 @@ BonusAttack = 0
 BonusDefence = 0
 BonusHealth = 0
 BonusVision = 0.0
+BonusManaPerTick = 0.0
 FieldHealInterval = 0
 ExperienceBonus = 0.0
 ExperienceBonusAbilities = []
@@ -141,6 +160,7 @@ ExperienceBonusAbilities = []
 [sub_resource type="Resource" id="Skill_bone_crusher"]
 script = ExtResource("2_skill")
 Name = "Bone Crusher"
+Icon = ExtResource("i_orc_bone_crusher")
 Description = "Hits so hard that bones give way. Stun becomes Stun II: 35% chance instead of 20%."
 Tier = 4
 Column = 0
@@ -156,6 +176,7 @@ BonusDefence = 0
 BonusHealth = 0
 BonusVision = 0.0
 GrantedCombatPassive = ExtResource("stun2")
+BonusManaPerTick = 0.0
 FieldHealInterval = 0
 ExperienceBonus = 0.0
 ExperienceBonusAbilities = []
@@ -163,6 +184,7 @@ ExperienceBonusAbilities = []
 [sub_resource type="Resource" id="Skill_scouter"]
 script = ExtResource("2_skill")
 Name = "Scouter"
+Icon = ExtResource("i_orc_scouter")
 Description = "Learned to look before charging. Longer range of vision."
 Tier = 4
 Column = 1
@@ -177,6 +199,7 @@ BonusAttack = 0
 BonusDefence = 0
 BonusHealth = 0
 BonusVision = 60.0
+BonusManaPerTick = 0.0
 FieldHealInterval = 0
 ExperienceBonus = 0.0
 ExperienceBonusAbilities = []
@@ -184,6 +207,7 @@ ExperienceBonusAbilities = []
 [sub_resource type="Resource" id="Skill_warchief"]
 script = ExtResource("2_skill")
 Name = "Warchief"
+Icon = ExtResource("i_orc_warchief")
 Description = "Born to lead the horde."
 Tier = 5
 Column = 0
@@ -198,6 +222,7 @@ BonusAttack = 0
 BonusDefence = 0
 BonusHealth = 0
 BonusVision = 0.0
+BonusManaPerTick = 0.0
 FieldHealInterval = 0
 ExperienceBonus = 0.0
 ExperienceBonusAbilities = []

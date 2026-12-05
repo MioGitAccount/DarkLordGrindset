@@ -346,6 +346,133 @@ QUESTS = {
         reward=dict(res={"gold": 45}, xp=25)),
 }
 
+# --- Village works (docs/VILLAGES_DESIGN.md): offered only by village buildings (weight 0 = never at
+# random), never expire (deadline 0), and raise the Dark Lord's influence over the village.
+# Influence: level 1 = 8, level 2 = 12, level 3 = 18.
+WORKS = {
+    # Church
+    "work_whisper_at_mass": dict(
+        title="Whisper at Mass", level=1, biomes=["Village"], deadline=0, weight=0,
+        story="The whole village sits in the pews every morning. A few words in the right ears, and the sermon sounds hollow.",
+        stages=[roll("Sow doubt", "Murmur, nod, shrug at the right moments.", {"CLE": 1}, 3, 30, "Retry", 15)],
+        reward=dict(xp=20, influence=8)),
+    "work_bribe_the_sexton": dict(
+        title="Bribe the Sexton", level=1, biomes=["Village"], deadline=0, weight=0,
+        story="The old sexton rings the bells and hears every confession through the wall. He likes coin more than saints.",
+        stages=[roll("Strike a deal", "Find his price without scaring him off.", {"CLE": 0.6, "QUI": 0.4}, 3, 30, "Retry", 15)],
+        reward=dict(res={"gold": 10}, xp=20, influence=8)),
+    "work_desecrate_the_shrine": dict(
+        title="Desecrate the Shrine", level=2, biomes=["Village"], deadline=0, weight=0,
+        story="The villagers pray to the saint's statue by the well. If it cracks in the night, who protects them now?",
+        stages=[roll("Get in after dark", "The priest sleeps lightly.", {"QUI": 1}, 4, 25, "Retry", 15),
+                roll("Smash the saint", "Make it look like a curse, not a vandal.", {"STR": 0.5, "CLE": 0.5}, 4, 25, "EndQuest", dmg=2)],
+        reward=dict(xp=25, influence=12)),
+    "work_corrupt_the_acolyte": dict(
+        title="Corrupt the Acolyte", level=2, biomes=["Village"], deadline=0, weight=0,
+        story="The priest's young helper has doubts of his own. Feed them, and he will preach for you one day.",
+        stages=[roll("Win his trust", "Listen more than you talk.", {"CLE": 1}, 4, 30, "Retry", 15),
+                roll("Show him power", "Let him see what the Dark Lord gives his servants.", {"DEA": 0.5, "CLE": 0.5}, 4, 25, "EndQuest")],
+        reward=dict(res={"mana": 10}, xp=25, influence=12)),
+    "work_silence_the_preacher": dict(
+        title="Silence the Preacher", level=3, biomes=["Village"], deadline=0, weight=0,
+        story="The priest has started preaching against the Dark Lord by name. Catch him on the road between villages and end it.",
+        stages=[roll("Learn his route", "Which road, which day, how many guards.", {"CLE": 1}, 4, 25, "Retry", 15),
+                battle("Ambush on the road", "The priest and his escort.", ["village_priest", "villager_militia"]),
+                roll("Spread the story", "He fled in shame - that is what the village will hear.", {"CLE": 0.6, "QUI": 0.4}, 4, 25, "InjureContinue")],
+        reward=dict(res={"gold": 20}, xp=30, influence=18)),
+    # Armory
+    "work_bribe_the_quartermaster": dict(
+        title="Bribe the Quartermaster", level=1, biomes=["Village"], deadline=0, weight=0,
+        story="The man who hands out the spears and shields counts coin better than he counts weapons.",
+        stages=[roll("Make the offer", "Quietly, behind the armory.", {"CLE": 1}, 3, 30, "Retry", 15)],
+        reward=dict(res={"ore": 10}, xp=20, influence=8)),
+    "work_shame_the_militia": dict(
+        title="Shame the Militia", level=1, biomes=["Village"], deadline=0, weight=0,
+        story="The militia drills in the square every evening. Beat their best man in front of everyone.",
+        stages=[roll("Win the bout", "Shields up, then knock him flat.", {"STR": 0.5, "DUR": 0.5}, 3, 30, "Retry", 20, dmg=2)],
+        reward=dict(xp=25, influence=8)),
+    "work_smuggle_out_blades": dict(
+        title="Smuggle Out Blades", level=2, biomes=["Village"], deadline=0, weight=0,
+        story="Every blade missing from the armory is one less raised against you - and one more in your hands.",
+        stages=[roll("Slip inside", "Between the watchman's rounds.", {"QUI": 1}, 4, 25, "Retry", 15),
+                roll("Carry them out", "Heavy, and they rattle.", {"STR": 1}, 4, 25, "InjureContinue", dmg=3)],
+        reward=dict(xp=25, influence=12, itemtier=1)),
+    "work_arm_the_malcontents": dict(
+        title="Arm the Malcontents", level=2, biomes=["Village"], deadline=0, weight=0,
+        story="Some villagers hate the lord's taxes more than they fear the Dark Lord. Give them weapons and a reason.",
+        stages=[roll("Find the angry ones", "The tavern, after the third ale.", {"CLE": 1}, 4, 30, "Retry", 15),
+                roll("Hand over the arms", "Unseen by the watch.", {"QUI": 0.6, "CLE": 0.4}, 4, 25, "EndQuest", dmg=2)],
+        reward=dict(res={"gold": 15}, xp=25, influence=12)),
+    "work_duel_the_sergeant": dict(
+        title="Duel the Sergeant", level=3, biomes=["Village"], deadline=0, weight=0,
+        story="The village sergeant has never lost a fight. If he loses to your champion, his men will think twice.",
+        stages=[roll("Call him out", "In the square, in front of his men.", {"CLE": 0.5, "STR": 0.5}, 4, 20, "Retry", 15),
+                battle("The duel", "The sergeant, one on one.", ["village_sergeant"]),
+                roll("Stand tall", "Bleeding, but standing, while the village watches.", {"DUR": 1}, 4, 25, "InjureContinue", dmg=2)],
+        reward=dict(xp=35, influence=18, itemtier=2)),
+    # Town Hall
+    "work_petition_the_elder": dict(
+        title="Petition the Elder", level=1, biomes=["Village"], deadline=0, weight=0,
+        story="The village elder hears petitions every week. Bring him a reasonable request - from a very unreasonable master.",
+        stages=[roll("Plead your case", "Polite words, with a threat folded inside.", {"CLE": 1}, 3, 30, "Retry", 15)],
+        reward=dict(xp=20, influence=8)),
+    "work_collect_the_taxes": dict(
+        title="Collect the Taxes", level=1, biomes=["Village"], deadline=0, weight=0,
+        story="The tax collector is ill. Offer to make his rounds - the villagers will learn who really takes their coin.",
+        stages=[roll("Knock on every door", "Some pay, some need persuading.", {"STR": 0.5, "QUI": 0.5}, 3, 30, "Retry", 15, dmg=1)],
+        reward=dict(res={"gold": 20}, xp=20, influence=8)),
+    "work_rig_the_village_vote": dict(
+        title="Rig the Village Vote", level=2, biomes=["Village"], deadline=0, weight=0,
+        story="The village chooses a new reeve at the next moot. Make sure the right man wins.",
+        stages=[roll("Buy some votes", "Coin, ale, promises.", {"CLE": 1}, 4, 30, "Retry", 15),
+                roll("Lose the other ballots", "A quick hand in the counting room.", {"QUI": 1}, 4, 25, "EndQuest", dmg=2)],
+        reward=dict(xp=25, influence=12)),
+    "work_blackmail_the_reeve": dict(
+        title="Blackmail the Reeve", level=2, biomes=["Village"], deadline=0, weight=0,
+        story="The reeve skims from the tax rolls. Prove it, and he will keep the books the way you want them.",
+        stages=[roll("Find the second ledger", "He hides it somewhere in the hall.", {"CLE": 0.6, "QUI": 0.4}, 4, 30, "Retry", 15),
+                roll("Make him understand", "Quietly. Very clearly.", {"DEA": 0.5, "CLE": 0.5}, 4, 25, "EndQuest")],
+        reward=dict(res={"gold": 30}, xp=25, influence=12)),
+    "work_replace_the_elder": dict(
+        title="Replace the Elder", level=3, biomes=["Village"], deadline=0, weight=0,
+        story="The old elder will never bend. His nephew would, if the old man simply retired. His bodyguards disagree.",
+        stages=[roll("Win over the nephew", "Promise him the elder chair.", {"CLE": 1}, 4, 25, "Retry", 15),
+                battle("The elder guards", "Two loyal men stand in the way.", ["villager_militia", "villager_archer"]),
+                roll("Seat the new elder", "Make the village accept him.", {"CLE": 0.6, "STR": 0.4}, 4, 25, "InjureContinue")],
+        reward=dict(res={"gold": 25}, xp=30, influence=18)),
+    # Market
+    "work_corner_the_grain_trade": dict(
+        title="Corner the Grain Trade", level=1, biomes=["Village"], deadline=0, weight=0,
+        story="Buy up the grain before the harvest fair. When bread gets dear, the village learns who sets the price.",
+        stages=[roll("Buy it all", "Before the other traders notice.", {"CLE": 1}, 3, 30, "Retry", 15)],
+        reward=dict(res={"gold": 15}, xp=20, influence=8)),
+    "work_hire_market_gossips": dict(
+        title="Hire Market Gossips", level=1, biomes=["Village"], deadline=0, weight=0,
+        story="The fishwives and pie sellers talk to everyone. A few coins, and they talk about the Dark Lord and his generosity.",
+        stages=[roll("Find the loudest mouths", "Listen at every stall.", {"CLE": 0.5, "QUI": 0.5}, 3, 30, "Retry", 15)],
+        reward=dict(xp=20, influence=8)),
+    "work_protection_money": dict(
+        title="Protection Money", level=2, biomes=["Village"], deadline=0, weight=0,
+        story="Stalls burn so easily. The merchants will gladly pay to keep theirs standing.",
+        stages=[roll("Make an example", "One overturned cart is enough.", {"STR": 0.5, "DEA": 0.5}, 4, 25, "Retry", 15, dmg=2),
+                roll("Collect", "Every stall, every week.", {"CLE": 1}, 4, 25, "InjureContinue")],
+        reward=dict(res={"gold": 30}, xp=25, influence=12)),
+    "work_sell_cursed_trinkets": dict(
+        title="Sell Cursed Trinkets", level=2, biomes=["Village"], deadline=0, weight=0,
+        story="Lucky charms from a travelling peddler - each one carrying a little of the Dark Lord and his whispers.",
+        stages=[roll("Set up a stall", "Look like an honest peddler.", {"CLE": 1}, 4, 30, "Retry", 15),
+                roll("Sell them all", "Smile, haggle, move on before anyone feels the chill.", {"CLE": 0.5, "QUI": 0.5}, 4, 25, "EndQuest")],
+        reward=dict(res={"mana": 15}, xp=25, influence=12)),
+    "work_break_the_merchant_guild": dict(
+        title="Break the Merchant Guild", level=3, biomes=["Village"], deadline=0, weight=0,
+        story="The merchant guild pays the village guards to keep you out. Break the guild, and the market is yours.",
+        stages=[roll("Find their meeting", "A cellar under one of the stalls.", {"CLE": 0.5, "QUI": 0.5}, 4, 25, "Retry", 15),
+                battle("Guild thugs", "Hired muscle with clubs.", ["villager_militia", "villager_militia"]),
+                roll("Take their ledgers", "Every debt they hold is now yours.", {"CLE": 1}, 4, 25, "InjureContinue")],
+        reward=dict(res={"gold": 35}, xp=30, influence=18)),
+}
+QUESTS.update(WORKS)
+
 
 ITEMS_CS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "game", "items", "ItemCatalog.cs")
 
@@ -398,6 +525,8 @@ def write(root, qid, q):
     r = q["reward"]
     costs = [sub(['script = ExtResource("cost")', f"Type = {RES[k]}", f"Amount = {float(v)}"]) for k, v in r.get("res", {}).items()]
     lines = ['script = ExtResource("reward")', f"Resources = {array(costs)}", f'Experience = {r.get("xp", 0)}']
+    if r.get("influence"):
+        lines.append(f'Influence = {r["influence"]}')
     if "unit" in r:
         lines.append(f'JoiningUnit = {ext_ref(NEUTRALS + r["unit"] + ".tres")}')
     # An item to the inventory: a named one (id from game/items/ItemCatalog.cs) or a random one of a tier
@@ -411,7 +540,7 @@ def write(root, qid, q):
               f'RemoveNeutrals = {array(ext_ref(NEUTRALS + n + ".tres") for n in r.get("removeneutrals", []))}']
     reward = sub(lines)
 
-    main = ['script = ExtResource("def")', f'Title = "{q["title"]}"', f'Story = "{q["story"]}"',
+    main = ['script = ExtResource("def")'] + (["Arena = true"] if q.get("arena") else []) + [f'Title = "{q["title"]}"', f'Story = "{q["story"]}"',
             f'Level = {q["level"]}', f'Biomes = {array(str(BIOMES.index(b)) for b in q["biomes"])}',
             f'Deadline = {q["deadline"]}', f'SpawnWeight = {float(q["weight"])}', f'MinLevel = {q.get("minlevel", 1)}']
     if "minattr" in q:

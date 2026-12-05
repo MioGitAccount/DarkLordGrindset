@@ -93,15 +93,22 @@ public partial class map : Node2D
 				f.UpdateFog(fog.GetState(f.GlobalPosition));
 		};
 		CreateQuests();
+		DarkLord.Setup(units.FirstOrDefault(u => u.IsDarkLord), this);
+		DarkLord.SelectedUnit = () => unitManager.selectedUnit;
 
 	}
+	public override void _ExitTree()
+	{
+		DarkLord.Reset();
+	}
+
 	private void CreateQuests()
 	{
 		Quests = new QuestManager { Name = "Quests" };
 		AddChild(Quests);
 		Quests.SetFields(fields.Values);
 		Quests.SpawnUnit = SpawnUnit;
-		Quests.PlayerUnits = () => units;
+		Quests.PlayerUnits = () => units.Where(u => !u.IsDarkLord);
 		Quests.Home = StartField;
 		foreach (var data in Data.Fields)
 		{
@@ -192,6 +199,23 @@ public partial class map : Node2D
 		{
 			Vector2 mousePosition = GetGlobalMousePosition();
 			bool found = false;
+
+			// A Dark Lord field spell is armed: left-click casts it on a field (even one under fog),
+			// right-click puts it away
+			if (DarkLord.PendingFieldSpell != null)
+			{
+				if (mouseEvent.ButtonIndex == MouseButton.Right)
+				{
+					DarkLord.CancelPending();
+					return;
+				}
+				var spellTarget = fields.Values.FirstOrDefault(f => f.IsPointInside(mousePosition));
+				if (mouseEvent.ButtonIndex == MouseButton.Left && (spellTarget != null || DarkLord.PendingFieldSpell.TargetsPoint))
+				{
+					DarkLord.CastPendingAt(mousePosition, spellTarget);
+					return;
+				}
+			}
 
 			var quest = mouseEvent.ButtonIndex == MouseButton.Left ? _questMarkers?.QuestAt(mousePosition) : null;
 			if (quest != null)
@@ -317,7 +341,17 @@ public partial class map : Node2D
 				if (perk != null)
 					newField.ExtraPerks.Add(perk);
 			}
-			foreach (var neutral in data.Neutrals ?? new List<NeutralData>())
+			// A village's guards come from its buildings, not the map file
+			bool isVillage = FieldTypeManager.GetFieldType(data.Type ?? "")?.FieldTypeEnum == FieldTypeEnum.Village;
+			if (isVillage)
+			{
+				var village = global::Village.FromData(newField, data.Village, _lootRng, _villageNames);
+				newField.SetVillage(village);
+				GD.Print($"[Village] {data.Id} {village.Name} ({village.Size}): {string.Join(", ", village.Spaces.Select(b => b?.Name ?? "empty"))}");
+				foreach (var template in village.StartingGuards(_lootRng))
+					newField.presentNeutralUnits.Add(new NeutralUnit { Template = template });
+			}
+			foreach (var neutral in isVillage ? new List<NeutralData>() : data.Neutrals ?? new List<NeutralData>())
 			{
 				var template = MapCatalog.LoadUnitTemplate(neutral.Template);
 				if (template == null)
@@ -355,6 +389,7 @@ public partial class map : Node2D
 	}
 
 	private readonly RandomNumberGenerator _lootRng = new();
+	private readonly HashSet<string> _villageNames = new();
 
 	private void ConnectAllNodes()
 	{

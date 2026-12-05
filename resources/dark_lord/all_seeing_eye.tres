@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GlobalSpell" load_steps=4 format=3 uid="uid://b24apb0owyr45"]
+
+[ext_resource type="Script" path="res://game/darklord/GlobalSpell.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://images/skills/lord_all_seeing_eye.png" id="icon_tex"]
+[ext_resource type="Resource" uid="uid://daq6a0rk0632u" path="res://resources/dark_lord/eye_of_the_lord.tres" id="rep"]
+
+[resource]
+script = ExtResource("1_script")
+Name = "Lidless Eye"
+Description = "Nothing is hidden from him: click anywhere on the map to lift the fog far around it for 2 minutes."
+Icon = ExtResource("icon_tex")
+Kind = 0
+ManaCost = 10
+Cooldown = 60
+Duration = 120
+Amount = 275.0
+Replaces = ExtResource("rep")

@@ -42,8 +42,16 @@ public partial class field : Node2D
 	// The player's castle when one of the field's perks has Buildings; null on other fields
 	public Castle Castle { get; private set; }
 	public bool IsPlayerOwned => Castle != null;
+	// The village on a Village field (set by the map at game start); null elsewhere
+	public Village Village { get; private set; }
 	// Towns can be raided (see RaidAbility)
 	public bool IsTown => type?.FieldTypeEnum == FieldTypeEnum.Village;
+	public void SetVillage(Village village)
+	{
+		Village = village;
+		village.Changed += () => ContentsChanged?.Invoke();
+	}
+
 	public override void _Ready()
 	{
 		type = FieldTypeManager.GetFieldType(TypeName);
@@ -70,6 +78,7 @@ public partial class field : Node2D
 		}
 		GlobalTickManager.Instance.OnTick += TickTimedPerks;
 		GlobalTickManager.Instance.OnTick += TickHealing;
+		GlobalTickManager.Instance.OnTick += TickVillage;
 		if (Castle != null)
 			GlobalTickManager.Instance.OnTick += Castle.Tick;
 	}
@@ -80,6 +89,7 @@ public partial class field : Node2D
 		{
 			GlobalTickManager.Instance.OnTick -= TickTimedPerks;
 			GlobalTickManager.Instance.OnTick -= TickHealing;
+			GlobalTickManager.Instance.OnTick -= TickVillage;
 			if (Castle != null)
 				GlobalTickManager.Instance.OnTick -= Castle.Tick;
 		}
@@ -139,6 +149,8 @@ public partial class field : Node2D
 		UpdateGeneration();
 		ContentsChanged?.Invoke();
 	}
+
+	private void TickVillage() => Village?.Tick();
 
 	private void TickTimedPerks()
 	{

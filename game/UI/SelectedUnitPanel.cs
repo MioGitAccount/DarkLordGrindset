@@ -19,7 +19,7 @@ public partial class SelectedUnitPanel : PanelContainer
 	[Export] private Control AbilitiesSection;
 	[Export] private Container AbilitiesRow;
 
-	private const int AbilitySlotSize = 34;
+	private const int AbilitySlotSize = 28;
 
 	private unit _unit;
 	private double _refreshTimer;
@@ -28,9 +28,19 @@ public partial class SelectedUnitPanel : PanelContainer
 	private ProgressBar _experienceBar;
 	private Button _skillsButton;
 	private HBoxContainer _itemsRow;
+	// Takes the scene's StatsLabel place: stats show as icons
+	private RichTextLabel _stats;
 
 	public override void _Ready()
 	{
+		// Compact: smaller text, portrait and chart (the scene sizes are the old, bigger ones)
+		Theme = UIText.CompactTheme();
+		CustomMinimumSize = new Vector2(300, 0);
+		Portrait.CustomMinimumSize = new Vector2(48, 48);
+		AttributesChart.CustomMinimumSize = new Vector2(88, 78);
+		_stats = StatIcons.Replace(StatsLabel, 11);
+		AbilitiesRow.CustomMinimumSize = new Vector2(0, AbilitySlotSize);
+
 		// Created in code (like FieldHoverCard), so saving UI.tscn in the editor can't drop them
 		var details = NameLabel.GetParent();
 
@@ -41,7 +51,7 @@ public partial class SelectedUnitPanel : PanelContainer
 		_experienceBar = new ProgressBar
 		{
 			ShowPercentage = false,
-			CustomMinimumSize = new Vector2(0, 10),
+			CustomMinimumSize = new Vector2(0, 8),
 			SizeFlagsHorizontal = SizeFlags.ExpandFill,
 			SizeFlagsVertical = SizeFlags.ShrinkCenter,
 		};
@@ -59,19 +69,9 @@ public partial class SelectedUnitPanel : PanelContainer
 
 		var buttons = new HBoxContainer { Name = "Buttons" };
 		buttons.AddThemeConstantOverride("separation", 6);
-		var inspectButton = new Button
-		{
-			Text = "Inspect",
-			TooltipText = "Show this unit's portrait and attributes",
-			FocusMode = FocusModeEnum.None,
-		};
+		var inspectButton = StatIcons.MakeIconButton(Stat.Inspect, "Inspect - this unit's portrait, attributes and items");
 		inspectButton.Pressed += () => InspectRequested?.Invoke(_unit);
-		_skillsButton = new Button
-		{
-			Text = "Skills",
-			TooltipText = "Open this unit's skill tree",
-			FocusMode = FocusModeEnum.None,
-		};
+		_skillsButton = StatIcons.MakeIconButton(Stat.Skills, "Skills - open this unit's skill tree");
 		_skillsButton.Pressed += () => SkillsRequested?.Invoke(_unit);
 		buttons.AddChild(inspectButton);
 		buttons.AddChild(_skillsButton);
@@ -115,8 +115,9 @@ public partial class SelectedUnitPanel : PanelContainer
 			return;
 		}
 
-		StatsLabel.Text = UIText.Stats(_unit.battleStats);
-		StatsLabel.TooltipText = StatsLabel.Text; // the label clips instead of wrapping
+		string stats = UIText.Stats(_unit.battleStats);
+		if (_stats.Text != stats)
+			_stats.Text = stats;
 		RefreshAbilityStates();
 		if (_unit.Revision != _shownRevision)
 		{
@@ -126,7 +127,7 @@ public partial class SelectedUnitPanel : PanelContainer
 				AttributesChart.Attributes = _unit.Attributes;
 			RefreshAbilities();
 			RefreshProgress();
-			AgentItemsRow.Build(_itemsRow, _unit, 30);
+			AgentItemsRow.Build(_itemsRow, _unit, 28);
 		}
 		if (_unit.isMoving)
 			LocationLabel.Text = $"Moving to {_unit.RemainingPath.Last().type?.Name ?? "a field"}...";
@@ -155,7 +156,10 @@ public partial class SelectedUnitPanel : PanelContainer
 		_experienceBar.Value = progression.IsMaxLevel ? 1 : progression.Experience;
 		_experienceBar.TooltipText = progression.IsMaxLevel ? "Max level" : $"XP {progression.Experience}/{needed}";
 		_skillsButton.Visible = _unit.SkillTree != null;
-		_skillsButton.Text = progression.SkillPoints > 0 ? $"Skills ({progression.SkillPoints})" : "Skills";
+		StatIcons.SetBadge(_skillsButton, progression.SkillPoints);
+		_skillsButton.TooltipText = progression.SkillPoints > 0
+			? $"Skills - open this unit's skill tree ({progression.SkillPoints} point{(progression.SkillPoints == 1 ? "" : "s")} to spend)"
+			: "Skills - open this unit's skill tree";
 	}
 
 	private void RefreshAbilities()

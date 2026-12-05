@@ -11,7 +11,6 @@ public static class Battlegrounds
 	// Field types that fight on another type's backdrop
 	private static readonly System.Collections.Generic.Dictionary<string, string> Borrowed = new()
 	{
-		["DarkForest"] = "Swamp",
 		["SnowPlains"] = "WinterForest",
 	};
 

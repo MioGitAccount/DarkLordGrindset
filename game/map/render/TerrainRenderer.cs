@@ -93,6 +93,9 @@ public partial class TerrainRenderer : Node2D
 			Rebuild();
 	}
 
+	// Raised by Refresh (the terrain was edited)
+	public event Action Changed;
+
 	// Call after changing the terrain list (or the map size/base) of the current map
 	public void Refresh()
 	{
@@ -105,6 +108,7 @@ public partial class TerrainRenderer : Node2D
 			if (!alive.Contains(shape))
 				_meshes.Remove(shape);
 		Rebuild();
+		Changed?.Invoke();
 	}
 
 	// Call after map objects changed: the ground around them is drawn differently

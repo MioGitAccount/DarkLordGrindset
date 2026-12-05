@@ -108,6 +108,8 @@ public partial class FogOfWar : Node2D
 		{
 			if (node is unit viewer)
 				Stamp(viewer.GlobalPosition, viewer.VisibilityRadius);
+			else if (node is FogRevealer revealer)
+				Stamp(revealer.GlobalPosition, revealer.Radius);
 			else if (node is field castleField && castleField.Castle != null)
 				Stamp(castleField.GlobalPosition, castleField.Castle.VisionRadius);
 		}

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="VillageBuildingDefinition" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://game/village/VillageBuildingDefinition.cs" id="s"]
+[ext_resource type="Resource" path="res://unit_templates/neutral_unit_templates/village_priest.tres" id="g0"]
+[ext_resource type="Resource" path="res://resources/quests/work_whisper_at_mass.tres" id="w0"]
+[ext_resource type="Resource" path="res://resources/quests/work_bribe_the_sexton.tres" id="w1"]
+[ext_resource type="Resource" path="res://resources/quests/work_desecrate_the_shrine.tres" id="w2"]
+[ext_resource type="Resource" path="res://resources/quests/work_corrupt_the_acolyte.tres" id="w3"]
+[ext_resource type="Resource" path="res://resources/quests/work_silence_the_preacher.tres" id="w4"]
+[ext_resource type="Texture2D" path="res://images/village/church.png" id="l0"]
+
+[resource]
+script = ExtResource("s")
+Name = "Church"
+Description = "The village prays here every morning. While the church stands, the priest slowly turns the villagers back against you."
+Icon = ExtResource("l0")
+Looks = []
+Guards = [ExtResource("g0")]
+WorkPool = [ExtResource("w0"), ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w4")]
+InfluenceDecayPerMinute = 1.0
+RandomChance = 0.5

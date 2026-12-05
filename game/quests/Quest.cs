@@ -70,6 +70,8 @@ public class Quest
 	{
 		if (!GodotObject.IsInstanceValid(agent))
 			return "gone";
+		if (agent.IsDarkLord)
+			return "the Dark Lord stays in his tower";
 		if (agent.ActiveQuest != null && agent.ActiveQuest != this)
 			return $"on {agent.ActiveQuest.Title}";
 		if (agent.currentField != Field || agent.isMoving)

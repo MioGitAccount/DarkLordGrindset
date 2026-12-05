@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GlobalSpell" load_steps=3 format=3 uid="uid://bgbb4bi3gty6e"]
+
+[ext_resource type="Script" path="res://game/darklord/GlobalSpell.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://images/skills/lord_blight.png" id="icon_tex"]
+
+[resource]
+script = ExtResource("1_script")
+Name = "Blight"
+Description = "Corrupts a field so it yields more: click a field; its resources grow back twice as fast for 2 minutes."
+Icon = ExtResource("icon_tex")
+Kind = 2
+ManaCost = 10
+Cooldown = 120
+Duration = 120
+Amount = 2.0

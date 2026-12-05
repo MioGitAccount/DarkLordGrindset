@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CombatAbility" load_steps=4 format=3 uid="uid://b5oq7g065et4k"]
+
+[ext_resource type="Script" path="res://game/battle/CombatAbility.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://images/skills/lord_hellfire_2.png" id="icon_tex"]
+[ext_resource type="Resource" uid="uid://djip7u83lko2g" path="res://resources/dark_lord/hellfire.tres" id="rep"]
+
+[resource]
+script = ExtResource("1_script")
+Name = "Hellfire II"
+Description = "Fire from the tower at any enemy, even one behind guards: spell attack 9 + his Deadliness + Cleverness/2 against half its defence. 5 mana; ready again 1 round later."
+Icon = ExtResource("icon_tex")
+Kind = 1
+ManaCost = 5
+Cooldown = 1
+Amount = 9
+Duration = 0
+Initiative = 0
+PreventsHealing = false
+EmptyDamage = 3
+Replaces = ExtResource("rep")

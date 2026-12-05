@@ -38,7 +38,8 @@ public partial class AbilityRunner : Node
 		if (_ability == null)
 			return;
 
-		_timeAccumulator += (float)delta;
+		// Dark Tidings makes every agent work faster
+		_timeAccumulator += (float)delta * DarkLord.WorkSpeedMultiplier;
 		if (_timeAccumulator >= 1f)
 		{
 			_timeAccumulator -= 1f;

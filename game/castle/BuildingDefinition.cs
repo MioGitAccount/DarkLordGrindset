@@ -106,7 +106,7 @@ public partial class BuildingDefinition : Resource
 		if (GoldPerTick != 0)
 			lines.Add($"+{GoldPerTick:0.##} gold per tick");
 		if (HealInterval > 0)
-			lines.Add($"Units on the castle heal 1 health every {HealInterval} ticks");
+			lines.Add($"Units on the castle heal {StatIcons.Bb(Stat.Health, "1")} every {HealInterval} ticks");
 		if (QuestPool.Count > 0)
 			lines.Add($"Gives a quest every {QuestIntervalMin / 60f:0.#}-{QuestIntervalMax / 60f:0.#} min");
 		return lines;

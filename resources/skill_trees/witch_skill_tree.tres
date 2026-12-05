@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="SkillTree" load_steps=21 format=3 uid="uid://b103d78iqvnhe"]
+[gd_resource type="Resource" script_class="SkillTree" load_steps=31 format=3 uid="uid://b103d78iqvnhe"]
 
 [ext_resource type="Script" path="res://game/units/skills/SkillTree.cs" id="1_tree"]
 [ext_resource type="Script" path="res://game/units/skills/SkillDefinition.cs" id="2_skill"]
@@ -9,10 +9,21 @@
 [ext_resource type="Resource" path="res://resources/combat/heal_2.tres" id="heal2"]
 [ext_resource type="Resource" path="res://resources/combat/mending_circle.tres" id="mending"]
 [ext_resource type="Resource" path="res://resources/combat/plague.tres" id="plague"]
+[ext_resource type="Texture2D" path="res://images/skills/witch_heal.png" id="i_witch_heal"]
+[ext_resource type="Texture2D" path="res://images/skills/witch_curse.png" id="i_witch_curse"]
+[ext_resource type="Texture2D" path="res://images/skills/witch_herbalist.png" id="i_witch_herbalist"]
+[ext_resource type="Texture2D" path="res://images/skills/witch_forbidden_lore.png" id="i_witch_forbidden_lore"]
+[ext_resource type="Texture2D" path="res://images/skills/witch_dark_arts.png" id="i_witch_dark_arts"]
+[ext_resource type="Texture2D" path="res://images/skills/witch_evil_eye.png" id="i_witch_evil_eye"]
+[ext_resource type="Texture2D" path="res://images/skills/witch_heal_2.png" id="i_witch_heal_2"]
+[ext_resource type="Texture2D" path="res://images/skills/witch_curse_2.png" id="i_witch_curse_2"]
+[ext_resource type="Texture2D" path="res://images/skills/witch_mending_circle.png" id="i_witch_mending_circle"]
+[ext_resource type="Texture2D" path="res://images/skills/witch_plague.png" id="i_witch_plague"]
 
 [sub_resource type="Resource" id="Skill_heal"]
 script = ExtResource("2_skill")
 Name = "Heal"
+Icon = ExtResource("i_witch_heal")
 Description = "Herbs, spit and a whispered word. Unlocks Heal: mend one ally in battle."
 Tier = 1
 Column = 0
@@ -28,6 +39,7 @@ BonusDefence = 0
 BonusHealth = 0
 BonusVision = 0.0
 GrantedCombatAbility = ExtResource("heal")
+BonusManaPerTick = 0.0
 FieldHealInterval = 0
 ExperienceBonus = 0.0
 ExperienceBonusAbilities = []
@@ -35,6 +47,7 @@ ExperienceBonusAbilities = []
 [sub_resource type="Resource" id="Skill_curse"]
 script = ExtResource("2_skill")
 Name = "Curse"
+Icon = ExtResource("i_witch_curse")
 Description = "A crooked finger and a muttered name. Unlocks Curse: weaken one enemy's attack in battle."
 Tier = 1
 Column = 1
@@ -50,6 +63,7 @@ BonusDefence = 0
 BonusHealth = 0
 BonusVision = 0.0
 GrantedCombatAbility = ExtResource("curse")
+BonusManaPerTick = 0.0
 FieldHealInterval = 0
 ExperienceBonus = 0.0
 ExperienceBonusAbilities = []
@@ -57,6 +71,7 @@ ExperienceBonusAbilities = []
 [sub_resource type="Resource" id="Skill_herbalist"]
 script = ExtResource("2_skill")
 Name = "Herbalist"
+Icon = ExtResource("i_witch_herbalist")
 Description = "Brews poultices wherever she camps. Units on her field heal 1 HP every 10 seconds."
 Tier = 1
 Column = 2
@@ -71,6 +86,7 @@ BonusAttack = 0
 BonusDefence = 0
 BonusHealth = 0
 BonusVision = 0.0
+BonusManaPerTick = 0.0
 FieldHealInterval = 10
 ExperienceBonus = 0.0
 ExperienceBonusAbilities = []
@@ -93,6 +109,7 @@ BonusDefence = 0
 BonusHealth = 0
 BonusVision = 0.0
 GrantedAbility = ExtResource("channel")
+BonusManaPerTick = 0.0
 FieldHealInterval = 0
 ExperienceBonus = 0.0
 ExperienceBonusAbilities = []
@@ -100,6 +117,7 @@ ExperienceBonusAbilities = []
 [sub_resource type="Resource" id="Skill_lore"]
 script = ExtResource("2_skill")
 Name = "Forbidden Lore"
+Icon = ExtResource("i_witch_forbidden_lore")
 Description = "Pages no one else dares to read."
 Tier = 2
 Column = 0
@@ -114,6 +132,7 @@ BonusAttack = 0
 BonusDefence = 0
 BonusHealth = 0
 BonusVision = 0.0
+BonusManaPerTick = 0.0
 FieldHealInterval = 0
 ExperienceBonus = 0.0
 ExperienceBonusAbilities = []
@@ -121,6 +140,7 @@ ExperienceBonusAbilities = []
 [sub_resource type="Resource" id="Skill_darkarts"]
 script = ExtResource("2_skill")
 Name = "Dark Arts"
+Icon = ExtResource("i_witch_dark_arts")
 Description = "Her magic learns to bite."
 Tier = 2
 Column = 1
@@ -135,6 +155,7 @@ BonusAttack = 0
 BonusDefence = 0
 BonusHealth = 0
 BonusVision = 0.0
+BonusManaPerTick = 0.0
 FieldHealInterval = 0
 ExperienceBonus = 0.0
 ExperienceBonusAbilities = []
@@ -142,6 +163,7 @@ ExperienceBonusAbilities = []
 [sub_resource type="Resource" id="Skill_evileye"]
 script = ExtResource("2_skill")
 Name = "Evil Eye"
+Icon = ExtResource("i_witch_evil_eye")
 Description = "Nothing in the woods escapes her stare. Longer range of vision."
 Tier = 2
 Column = 2
@@ -156,6 +178,7 @@ BonusAttack = 0
 BonusDefence = 0
 BonusHealth = 0
 BonusVision = 60.0
+BonusManaPerTick = 0.0
 FieldHealInterval = 0
 ExperienceBonus = 0.0
 ExperienceBonusAbilities = []
@@ -163,6 +186,7 @@ ExperienceBonusAbilities = []
 [sub_resource type="Resource" id="Skill_heal2"]
 script = ExtResource("2_skill")
 Name = "Heal 2"
+Icon = ExtResource("i_witch_heal_2")
 Description = "Heal becomes Heal II: base healing 6 instead of 3."
 Tier = 3
 Column = 0
@@ -178,6 +202,7 @@ BonusDefence = 0
 BonusHealth = 0
 BonusVision = 0.0
 GrantedCombatAbility = ExtResource("heal2")
+BonusManaPerTick = 0.0
 FieldHealInterval = 0
 ExperienceBonus = 0.0
 ExperienceBonusAbilities = []
@@ -185,6 +210,7 @@ ExperienceBonusAbilities = []
 [sub_resource type="Resource" id="Skill_curse2"]
 script = ExtResource("2_skill")
 Name = "Curse 2"
+Icon = ExtResource("i_witch_curse_2")
 Description = "Curse becomes Curse II: -5 attack instead of -3."
 Tier = 3
 Column = 1
@@ -200,6 +226,7 @@ BonusDefence = 0
 BonusHealth = 0
 BonusVision = 0.0
 GrantedCombatAbility = ExtResource("curse2")
+BonusManaPerTick = 0.0
 FieldHealInterval = 0
 ExperienceBonus = 0.0
 ExperienceBonusAbilities = []
@@ -207,6 +234,7 @@ ExperienceBonusAbilities = []
 [sub_resource type="Resource" id="Skill_mending"]
 script = ExtResource("2_skill")
 Name = "Mending Circle"
+Icon = ExtResource("i_witch_mending_circle")
 Description = "Unlocks Mending Circle: heal every ally at once."
 Tier = 4
 Column = 0
@@ -222,6 +250,7 @@ BonusDefence = 0
 BonusHealth = 0
 BonusVision = 0.0
 GrantedCombatAbility = ExtResource("mending")
+BonusManaPerTick = 0.0
 FieldHealInterval = 0
 ExperienceBonus = 0.0
 ExperienceBonusAbilities = []
@@ -229,6 +258,7 @@ ExperienceBonusAbilities = []
 [sub_resource type="Resource" id="Skill_plague"]
 script = ExtResource("2_skill")
 Name = "Plague"
+Icon = ExtResource("i_witch_plague")
 Description = "Unlocks Plague: weaken every enemy's attack at once."
 Tier = 5
 Column = 1
@@ -244,6 +274,7 @@ BonusDefence = 0
 BonusHealth = 0
 BonusVision = 0.0
 GrantedCombatAbility = ExtResource("plague")
+BonusManaPerTick = 0.0
 FieldHealInterval = 0
 ExperienceBonus = 0.0
 ExperienceBonusAbilities = []

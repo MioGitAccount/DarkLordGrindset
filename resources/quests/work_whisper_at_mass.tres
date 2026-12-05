@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="QuestDefinition" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://game/quests/QuestDefinition.cs" id="def"]
+[ext_resource type="Script" path="res://game/quests/QuestStage.cs" id="stage"]
+[ext_resource type="Script" path="res://game/quests/QuestReward.cs" id="reward"]
+[ext_resource type="Script" path="res://game/castle/ResourceCost.cs" id="cost"]
+[ext_resource type="Script" path="res://game/units/SpecialAttributes.cs" id="attr"]
+
+[sub_resource type="Resource" id="S0"]
+script = ExtResource("stage")
+Name = "Sow doubt"
+Description = "Murmur, nod, shrug at the right moments."
+Kind = 0
+Duration = 120
+WeightDeadliness = 0.0
+WeightStrength = 0.0
+WeightDurability = 0.0
+WeightCleverness = 1.0
+WeightQuickness = 0.0
+Difficulty = 3.0
+Enemies = []
+OnFail = 1
+RetryDelay = 15
+FailDamage = 0
+DeathChance = 0.0
+
+[sub_resource type="Resource" id="S1"]
+script = ExtResource("reward")
+Resources = []
+Experience = 20
+Influence = 8
+AddPerks = []
+AddPerksSeconds = 0
+RemovePerks = []
+RemoveNeutrals = []
+
+[resource]
+script = ExtResource("def")
+Title = "Whisper at Mass"
+Story = "The whole village sits in the pews every morning. A few words in the right ears, and the sermon sounds hollow."
+Level = 1
+Biomes = [1]
+Deadline = 0
+SpawnWeight = 0.0
+MinLevel = 1
+MinAgents = 1
+MaxAgents = 1
+Stages = [SubResource("S0")]
+Reward = SubResource("S1")

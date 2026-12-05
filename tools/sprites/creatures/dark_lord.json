@@ -1,0 +1,143 @@
+{
+	"source": "res://tools/sprites/source/dark_lord_concept.webp",
+	"attack_source": "res://tools/sprites/source/dark_lord_attack_concept.webp",
+	"output_dir": "res://images/Units/sprites",
+	"size": 64,
+	"palette_size": 28,
+	"outline": [
+		18,
+		20,
+		24
+	],
+	"min_island": 16,
+	"enhance": {
+		"saturation": 1.15,
+		"value_offset": 0.03,
+		"value_gain": 1.45
+	},
+	"eyes": [
+		[
+			660,
+			142
+		],
+		[
+			688,
+			142
+		]
+	],
+	"eye_colour": [
+		255,
+		150,
+		50
+	],
+	"eye_rim": [
+		150,
+		40,
+		10
+	],
+	"parts": {
+		"hem": [
+			4,
+			58,
+			56,
+			6
+		]
+	},
+	"animations": [
+		{
+			"name": "idle",
+			"speed": 2.5,
+			"frames": [
+				{},
+				{
+					"body": [
+						0,
+						1
+					],
+					"hem": [
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"name": "walk",
+			"speed": 6.0,
+			"frames": [
+				{
+					"hem": [
+						-1,
+						0
+					]
+				},
+				{
+					"body": [
+						0,
+						1
+					],
+					"hem": [
+						0,
+						1
+					]
+				},
+				{
+					"hem": [
+						1,
+						0
+					]
+				},
+				{
+					"body": [
+						0,
+						1
+					],
+					"hem": [
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"name": "attack",
+			"speed": 8.0,
+			"loop": false,
+			"frames": [
+				{
+					"body": [
+						-1,
+						0
+					],
+					"hem": [
+						-1,
+						0
+					]
+				},
+				{
+					"body": [
+						2,
+						0
+					],
+					"hem": [
+						1,
+						0
+					]
+				},
+				{
+					"body": [
+						1,
+						0
+					],
+					"hem": [
+						1,
+						0
+					]
+				}
+			]
+		}
+	],
+	"bg_tolerance": 0.11,
+	"ground_y": 64,
+	"attack_scale": 1.0
+}

@@ -34,6 +34,8 @@ public partial class BattleFighterView : Control
 	public bool Dead { get; private set; }
 	// Extra line under the unit, e.g. "+2 ATK" or the planned order
 	public string Status = "";
+	// The Dark Lord casting from his tower: drawn without rings or health bar
+	public bool Ghost;
 
 	private AnimatedSprite2D _sprite;
 	// Painted sprite: a feet-anchored node animated with tweens (breathing, swings, knockback, falling)
@@ -336,14 +338,11 @@ public partial class BattleFighterView : Control
 		_overlay.QueueRedraw();
 	}
 
+	// BBCode with stat icons: BattleScreen shows it as a rich tooltip
 	private string Tooltip()
 	{
 		var c = Combatant;
-		string text = $"{c.Name}\nHP {c.Health}/{c.MaxHealth}   ATK {c.Attack}   DEF {c.Defence}";
-		if (c.MaxMana > 0)
-			text += $"   MP {c.Mana}/{c.MaxMana}";
-		if (c.Ranged)
-			text += "   (ranged)";
+		string text = $"{c.Name}\n{CombatStats(c)}";
 		foreach (var passive in c.Passives)
 			text += $"\n{passive.Name}: {passive.Description}";
 		foreach (var ability in c.Abilities)
@@ -351,8 +350,21 @@ public partial class BattleFighterView : Control
 		return text;
 	}
 
+	// Health, attack, defence and mana as icons (BBCode); `attack` overrides the base attack
+	public static string CombatStats(Combatant c, int? attack = null)
+	{
+		string text = $"{StatIcons.Bb(Stat.Health, $"{c.Health}/{c.MaxHealth}")}   {StatIcons.Bb(Stat.Attack, attack ?? c.Attack)}   {StatIcons.Bb(Stat.Defence, c.Defence)}";
+		if (c.MaxMana > 0)
+			text += $"   {StatIcons.Bb(Stat.Mana, $"{c.Mana}/{c.MaxMana}")}";
+		if (c.Ranged)
+			text += $"   {StatIcons.Bb(Stat.Ranged)}";
+		return text;
+	}
+
 	public override void _Draw()
 	{
+		if (Ghost)
+			return;
 		var font = ThemeDB.FallbackFont;
 		var c = Combatant;
 
@@ -374,7 +386,7 @@ public partial class BattleFighterView : Control
 
 	private void DrawOverlay()
 	{
-		if (Dead)
+		if (Dead || Ghost)
 			return;
 		var font = ThemeDB.FallbackFont;
 		var c = Combatant;
@@ -399,35 +411,50 @@ public partial class BattleFighterView : Control
 			_overlay.DrawRect(new Rect2(x, _headerY + 16, barWidth * Mathf.Clamp(c.Mana / (float)c.MaxMana, 0, 1), 3), ManaColor);
 		}
 
-		// Effects just under the bars, outlined so they read over the sprite
-		string effects = "";
+		// Effects just under the bars, outlined so they read over the sprite; stat buffs as icons
+		var parts = new System.Collections.Generic.List<(Stat? Icon, string Text)>();
 		if (c.StunnedTurns > 0)
-			effects += "STUNNED  ";
+			parts.Add((null, "STUNNED"));
 		if (c.RootedTurns > 0)
-			effects += c.RootName.Contains("web") ? "WEBBED  " : "ROOTED  ";
+			parts.Add((null, c.RootName.Contains("web") ? "WEBBED" : "ROOTED"));
 		if (c.BleedTurns > 0)
-			effects += c.Poisoned ? "POISONED  " : "BLEEDING  ";
+			parts.Add((null, c.Poisoned ? "POISONED" : "BLEEDING"));
 		if (c.TauntTurns > 0 && c.TauntedBy?.IsAlive == true)
-			effects += "TAUNTED  ";
+			parts.Add((null, "TAUNTED"));
 		if (c.BuffAttack > 0)
-			effects += $"+{c.BuffAttack} ATK  ";
+			parts.Add((Stat.Attack, $"+{c.BuffAttack}"));
 		if (c.BuffInitiative > 0)
-			effects += $"+{c.BuffInitiative} INI  ";
-		if (c.BuffDefence > 0)
-			effects += $"+{c.BuffDefence} DEF  ";
-		else if (c.BuffDefence < 0)
-			effects += $"{c.BuffDefence} DEF  ";
+			parts.Add((Stat.Initiative, $"+{c.BuffInitiative}"));
+		if (c.BuffDefence != 0)
+			parts.Add((Stat.Defence, $"{c.BuffDefence:+0;-0}"));
 		if (c.HasChampionBonus)
-			effects += "CHAMPION  ";
+			parts.Add((null, "CHAMPION"));
 		if (BattleSimulation.IsBerserk(c))
-			effects += "BERSERK  ";
+			parts.Add((null, "BERSERK"));
 		if (Status != "")
-			effects += Status;
-		if (effects != "")
+			parts.Add((null, Status));
+		if (parts.Count == 0)
+			return;
+
+		const int fontSize = 12;
+		const float iconSize = 16, gap = 8;
+		float width = -gap;
+		foreach (var (icon, text) in parts)
+			width += gap + (icon != null ? iconSize + 1 : 0) + font.GetStringSize(text, HorizontalAlignment.Left, -1, fontSize).X;
+		float px = (ViewSize.X - width) / 2;
+		float baseline = _headerY + 41;
+		foreach (var (icon, text) in parts)
 		{
-			var at = new Vector2(-20, _headerY + 41);
-			_overlay.DrawStringOutline(font, at, effects.Trim(), HorizontalAlignment.Center, ViewSize.X + 40, 12, 4, Colors.Black);
-			_overlay.DrawString(font, at, effects.Trim(), HorizontalAlignment.Center, ViewSize.X + 40, 12, SelectedColor);
+			var texture = icon != null ? StatIcons.Icon(icon.Value) : null;
+			if (texture != null)
+			{
+				_overlay.DrawTextureRect(texture, new Rect2(px, baseline - 13, iconSize, iconSize), false);
+				px += iconSize + 1;
+			}
+			var at = new Vector2(px, baseline);
+			_overlay.DrawStringOutline(font, at, text, HorizontalAlignment.Left, -1, fontSize, 4, Colors.Black);
+			_overlay.DrawString(font, at, text, HorizontalAlignment.Left, -1, fontSize, SelectedColor);
+			px += font.GetStringSize(text, HorizontalAlignment.Left, -1, fontSize).X + gap;
 		}
 	}
 

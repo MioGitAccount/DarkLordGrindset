@@ -51,10 +51,17 @@ public partial class AttributePentagon : Control
 		return points;
 	}
 
-	private string LabelText(int index)
+	// Corner labels are the attribute's icon and its value; hovering one names the attribute
+	private readonly Rect2[] _cornerRects = new Rect2[SpecialAttributes.Count];
+
+	private float IconSize => Mathf.Round(FontSize * (FullNames ? 2f : 1.6f));
+
+	private string ValueText(int index) => _attributes != null ? _attributes.Get(index).ToString() : "";
+
+	private Vector2 LabelSize(Font font, int index)
 	{
-		string name = FullNames ? SpecialAttributes.Names[index] : SpecialAttributes.ShortNames[index];
-		return _attributes != null ? $"{name} {_attributes.Get(index)}" : name;
+		float text = font.GetStringSize(ValueText(index), HorizontalAlignment.Left, -1, FontSize).X;
+		return new Vector2(IconSize + 2 + text, Mathf.Max(IconSize, font.GetHeight(FontSize)));
 	}
 
 	public override void _Draw()
@@ -66,10 +73,10 @@ public partial class AttributePentagon : Control
 		float labelWidth = 0;
 		if (font != null)
 			for (int i = 0; i < count; i++)
-				labelWidth = Mathf.Max(labelWidth, font.GetStringSize(LabelText(i), HorizontalAlignment.Left, -1, FontSize).X);
-		float labelGap = FontSize * 0.8f;
+				labelWidth = Mathf.Max(labelWidth, LabelSize(font, i).X);
+		float labelGap = FontSize * 0.5f;
 		var center = Size / 2 + new Vector2(0, FontSize * 0.4f);
-		float radius = Mathf.Max(4f, Mathf.Min(Size.X / 2 - labelWidth * 0.6f - labelGap, Size.Y / 2 - FontSize * 1.6f - labelGap));
+		float radius = Mathf.Max(4f, Mathf.Min(Size.X / 2 - labelWidth * 0.6f - labelGap, Size.Y / 2 - IconSize - labelGap));
 		float line = Mathf.Max(1f, radius / 60f);
 
 		// Maximum pentagon (all attributes at 10): faint fill and a solid outline
@@ -103,13 +110,19 @@ public partial class AttributePentagon : Control
 			return;
 		for (int i = 0; i < count; i++)
 		{
-			string text = LabelText(i);
-			var textSize = font.GetStringSize(text, HorizontalAlignment.Left, -1, FontSize);
+			var labelSize = LabelSize(font, i);
 			var corner = Corner(center, radius + labelGap, i);
 			var direction = (corner - center).Normalized();
 			// Push the label outward from its corner so it never overlaps the outline
-			var topLeft = corner - textSize / 2 + new Vector2(direction.X * textSize.X / 2, direction.Y * textSize.Y / 2);
-			DrawString(font, topLeft + new Vector2(0, font.GetAscent(FontSize)), text, HorizontalAlignment.Left, -1, FontSize, LabelColor);
+			var topLeft = corner - labelSize / 2 + new Vector2(direction.X * labelSize.X / 2, direction.Y * labelSize.Y / 2);
+			_cornerRects[i] = new Rect2(topLeft, labelSize);
+			var icon = StatIcons.Icon(StatIcons.Attribute(i));
+			float iconY = topLeft.Y + (labelSize.Y - IconSize) / 2;
+			if (icon != null)
+				DrawTextureRect(icon, new Rect2(topLeft.X, iconY, IconSize, IconSize), false);
+			float textY = topLeft.Y + (labelSize.Y - font.GetHeight(FontSize)) / 2 + font.GetAscent(FontSize);
+			string text = icon != null ? ValueText(i) : $"{SpecialAttributes.ShortNames[i]} {ValueText(i)}";
+			DrawString(font, new Vector2(topLeft.X + (icon != null ? IconSize + 2 : 0), textY), text, HorizontalAlignment.Left, -1, FontSize, LabelColor);
 		}
 	}
 
@@ -119,7 +132,24 @@ public partial class AttributePentagon : Control
 			return "";
 		var lines = new string[SpecialAttributes.Count];
 		for (int i = 0; i < lines.Length; i++)
-			lines[i] = $"{SpecialAttributes.Names[i]}: {_attributes.Get(i)}/{SpecialAttributes.MaxValue}  ({UIText.AttributeBonus(_attributes, i)})";
+			lines[i] = AttributeLine(i);
 		return string.Join("\n", lines);
 	}
+
+	// "<icon> 3/10   <attack icon> +3"
+	private string AttributeLine(int i) =>
+		$"{StatIcons.Bb(StatIcons.Attribute(i), $"{_attributes.Get(i)}/{SpecialAttributes.MaxValue}")}   {UIText.AttributeBonus(_attributes, i)}";
+
+	// Over a corner: that attribute's name and what it does; elsewhere all five with their bonuses
+	public override string _GetTooltip(Vector2 atPosition)
+	{
+		if (_attributes == null)
+			return "";
+		for (int i = 0; i < SpecialAttributes.Count; i++)
+			if (_cornerRects[i].Grow(2).HasPoint(atPosition))
+				return $"{StatIcons.Tooltip(StatIcons.Attribute(i))}\n{AttributeLine(i)}";
+		return TooltipText;
+	}
+
+	public override GodotObject _MakeCustomTooltip(string forText) => StatIcons.RichTooltip(forText);
 }

@@ -8958,18 +8958,6 @@
     },
     {
       "type": "dead_tree",
-      "pos": [511.7,1055],
-      "scale": 0.85,
-      "variant": 46
-    },
-    {
-      "type": "dead_tree",
-      "pos": [489.7,1051.7],
-      "scale": 1.05,
-      "variant": 58
-    },
-    {
-      "type": "dead_tree",
       "pos": [432,1266.4],
       "scale": 1.06,
       "variant": 83
@@ -8985,12 +8973,6 @@
       "pos": [512,1185.5],
       "scale": 0.96,
       "variant": 38
-    },
-    {
-      "type": "dead_tree",
-      "pos": [549.6,1021.7],
-      "scale": 0.92,
-      "variant": 57
     },
     {
       "type": "dead_tree",
@@ -9366,7 +9348,7 @@
     {
       "type": "pine",
       "pos": [739.2,1184.2],
-      "scale": 1.11,
+      "scale": 1.3,
       "variant": 96,
       "flip": true
     },
@@ -10363,13 +10345,6 @@
     },
     {
       "type": "pine",
-      "pos": [698.3,912.7],
-      "scale": 1.1,
-      "variant": 96,
-      "flip": true
-    },
-    {
-      "type": "pine",
       "pos": [747.7,1018.1],
       "scale": 0.88,
       "variant": 10
@@ -10543,13 +10518,6 @@
     },
     {
       "type": "dead_tree",
-      "pos": [635.2,1016.1],
-      "scale": 0.98,
-      "variant": 25,
-      "flip": true
-    },
-    {
-      "type": "dead_tree",
       "pos": [676.9,1021],
       "scale": 0.92,
       "variant": 25
@@ -10569,49 +10537,9 @@
     },
     {
       "type": "dead_tree",
-      "pos": [598.7,1010.7],
-      "scale": 1.1,
-      "variant": 79
-    },
-    {
-      "type": "dead_tree",
-      "pos": [621.6,983.9],
-      "scale": 1.13,
-      "variant": 32,
-      "flip": true
-    },
-    {
-      "type": "dead_tree",
       "pos": [591.7,987.6],
       "scale": 0.85,
       "variant": 52,
-      "flip": true
-    },
-    {
-      "type": "dead_tree",
-      "pos": [608.2,995.8],
-      "scale": 0.93,
-      "variant": 77
-    },
-    {
-      "type": "dead_tree",
-      "pos": [618.9,1022.7],
-      "scale": 1.02,
-      "variant": 97,
-      "flip": true
-    },
-    {
-      "type": "dead_tree",
-      "pos": [596.2,1027.1],
-      "scale": 0.93,
-      "variant": 61,
-      "flip": true
-    },
-    {
-      "type": "dead_tree",
-      "pos": [617.2,1060.2],
-      "scale": 1,
-      "variant": 12,
       "flip": true
     },
     {
@@ -10762,12 +10690,6 @@
     },
     {
       "type": "dead_tree",
-      "pos": [642,1046.4],
-      "scale": 0.96,
-      "variant": 22
-    },
-    {
-      "type": "dead_tree",
       "pos": [704.1,972.4],
       "scale": 0.89,
       "variant": 90,
@@ -10778,19 +10700,6 @@
       "pos": [570.4,984.1],
       "scale": 0.95,
       "variant": 62
-    },
-    {
-      "type": "dead_tree",
-      "pos": [574.2,1037.3],
-      "scale": 1.07,
-      "variant": 59,
-      "flip": true
-    },
-    {
-      "type": "dead_tree",
-      "pos": [580.4,1014.6],
-      "scale": 0.88,
-      "variant": 56
     },
     {
       "type": "dead_tree",
@@ -15026,25 +14935,6 @@
     },
     {
       "type": "dead_tree",
-      "pos": [486.4,1073.4],
-      "scale": 0.88,
-      "variant": 34
-    },
-    {
-      "type": "dead_tree",
-      "pos": [473.5,1077.3],
-      "scale": 0.91,
-      "variant": 32,
-      "flip": true
-    },
-    {
-      "type": "dead_tree",
-      "pos": [487.9,1055.7],
-      "scale": 1.04,
-      "variant": 94
-    },
-    {
-      "type": "dead_tree",
       "pos": [449.8,1114.3],
       "scale": 1.13,
       "variant": 78
@@ -15135,19 +15025,6 @@
     },
     {
       "type": "dead_tree",
-      "pos": [475.1,895.5],
-      "scale": 0.95,
-      "variant": 31,
-      "flip": true
-    },
-    {
-      "type": "dead_tree",
-      "pos": [481.5,878.1],
-      "scale": 1.02,
-      "variant": 16
-    },
-    {
-      "type": "dead_tree",
       "pos": [472.8,862.6],
       "scale": 0.99,
       "variant": 90
@@ -15188,19 +15065,6 @@
     },
     {
       "type": "dead_tree",
-      "pos": [510.2,880.4],
-      "scale": 0.87,
-      "variant": 85,
-      "flip": true
-    },
-    {
-      "type": "dead_tree",
-      "pos": [514.8,876.8],
-      "scale": 1.01,
-      "variant": 83
-    },
-    {
-      "type": "dead_tree",
       "pos": [504.3,852.5],
       "scale": 0.87,
       "variant": 95,
@@ -15219,19 +15083,6 @@
       "scale": 0.94,
       "variant": 94,
       "flip": true
-    },
-    {
-      "type": "dead_tree",
-      "pos": [536.3,884.1],
-      "scale": 0.85,
-      "variant": 57,
-      "flip": true
-    },
-    {
-      "type": "dead_tree",
-      "pos": [520.7,894.1],
-      "scale": 1.07,
-      "variant": 1
     },
     {
       "type": "dead_tree",
@@ -17996,12 +17847,6 @@
     },
     {
       "type": "dead_tree",
-      "pos": [728.2,940.3],
-      "scale": 0.94,
-      "variant": 4
-    },
-    {
-      "type": "dead_tree",
       "pos": [718.8,975.1],
       "scale": 1.09,
       "variant": 57
@@ -18026,18 +17871,6 @@
       "scale": 0.88,
       "variant": 25,
       "flip": true
-    },
-    {
-      "type": "dead_tree",
-      "pos": [739.6,932.2],
-      "scale": 1.12,
-      "variant": 12
-    },
-    {
-      "type": "dead_tree",
-      "pos": [734.8,918],
-      "scale": 0.95,
-      "variant": 71
     },
     {
       "type": "dead_tree",
@@ -18122,12 +17955,6 @@
       "scale": 1.14,
       "variant": 19,
       "flip": true
-    },
-    {
-      "type": "dead_tree",
-      "pos": [564.3,882.1],
-      "scale": 0.85,
-      "variant": 68
     },
     {
       "type": "dead_tree",
@@ -19551,13 +19378,6 @@
       "variant": 50
     },
     {
-      "type": "dead_tree",
-      "pos": [548,821.4],
-      "scale": 0.95,
-      "variant": 69,
-      "flip": true
-    },
-    {
       "type": "snow_mountain",
       "pos": [632.8,449.9],
       "scale": 0.9,
@@ -20104,6 +19924,2769 @@
       "pos": [1050.6,476.7],
       "scale": 1.01,
       "variant": 90
+    },
+    {
+      "type": "skull_and_bones",
+      "pos": [664.9,1050.8],
+      "scale": 1.01,
+      "variant": 32,
+      "flip": true
+    },
+    {
+      "type": "skull_and_bones",
+      "pos": [701.8,1105.3],
+      "scale": 0.94,
+      "variant": 4
+    },
+    {
+      "type": "skull_and_bones",
+      "pos": [554.2,1170.2],
+      "scale": 1.15,
+      "variant": 41,
+      "flip": true
+    },
+    {
+      "type": "brambles",
+      "pos": [744.7,1088.4],
+      "scale": 1.05,
+      "variant": 63,
+      "flip": true
+    },
+    {
+      "type": "brambles",
+      "pos": [727.8,1119.5],
+      "scale": 0.96,
+      "variant": 46,
+      "flip": true
+    },
+    {
+      "type": "brambles",
+      "pos": [653.2,1019.8],
+      "scale": 1.08,
+      "variant": 60,
+      "flip": true
+    },
+    {
+      "type": "ooze_pool",
+      "pos": [634.1,979.5],
+      "scale": 0.98,
+      "variant": 67,
+      "flip": true
+    },
+    {
+      "type": "withered_grass",
+      "pos": [432.4,936.6],
+      "scale": 0.98,
+      "variant": 81
+    },
+    {
+      "type": "withered_grass",
+      "pos": [565.2,906],
+      "scale": 0.96,
+      "variant": 89,
+      "flip": true
+    },
+    {
+      "type": "tattered_banner",
+      "pos": [617.3,1061.7],
+      "scale": 0.94,
+      "variant": 71
+    },
+    {
+      "type": "tattered_banner",
+      "pos": [758.8,1046],
+      "scale": 1.06,
+      "variant": 10
+    },
+    {
+      "type": "tall_grass",
+      "pos": [885.7,1145.8],
+      "scale": 0.88,
+      "variant": 86,
+      "flip": true
+    },
+    {
+      "type": "tall_grass",
+      "pos": [876.2,1149.5],
+      "scale": 1.07,
+      "variant": 73,
+      "flip": true
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [813.7,1142.4],
+      "scale": 1.08,
+      "variant": 64,
+      "flip": true
+    },
+    {
+      "type": "yellow_flowers",
+      "pos": [782,1146.5],
+      "scale": 1.09,
+      "variant": 94,
+      "flip": true
+    },
+    {
+      "type": "yellow_flowers",
+      "pos": [746.9,1143.8],
+      "scale": 0.99
+    },
+    {
+      "type": "yellow_flowers",
+      "pos": [1032.8,1141.4],
+      "scale": 1.13,
+      "variant": 28
+    },
+    {
+      "type": "stones",
+      "pos": [861.7,1054.8],
+      "scale": 0.87,
+      "variant": 73
+    },
+    {
+      "type": "stones",
+      "pos": [943.7,1146.4],
+      "scale": 1.12,
+      "variant": 15,
+      "flip": true
+    },
+    {
+      "type": "stones",
+      "pos": [861.4,1162.2],
+      "scale": 0.9,
+      "variant": 74
+    },
+    {
+      "type": "pebbles",
+      "pos": [827.3,1000.4],
+      "scale": 0.93,
+      "variant": 45
+    },
+    {
+      "type": "pebbles",
+      "pos": [869.5,1196.4],
+      "scale": 1.11,
+      "variant": 64,
+      "flip": true
+    },
+    {
+      "type": "mossy_log",
+      "pos": [841.7,1025.5],
+      "scale": 0.86,
+      "variant": 73
+    },
+    {
+      "type": "mossy_log",
+      "pos": [780.5,1112.6],
+      "scale": 1.14,
+      "variant": 67,
+      "flip": true
+    },
+    {
+      "type": "mossy_log",
+      "pos": [826,1161.3],
+      "scale": 1,
+      "variant": 60
+    },
+    {
+      "type": "mossy_log",
+      "pos": [1180.1,947.3],
+      "scale": 0.96,
+      "variant": 31,
+      "flip": true
+    },
+    {
+      "type": "mossy_log",
+      "pos": [1065.4,1231.9],
+      "scale": 0.92,
+      "variant": 78
+    },
+    {
+      "type": "mossy_log",
+      "pos": [745.2,1005.7],
+      "scale": 0.92,
+      "variant": 16,
+      "flip": true
+    },
+    {
+      "type": "mossy_log",
+      "pos": [730.9,1174.1],
+      "scale": 0.99,
+      "variant": 58,
+      "flip": true
+    },
+    {
+      "type": "mossy_log",
+      "pos": [657.2,1250.5],
+      "scale": 1.06,
+      "variant": 67
+    },
+    {
+      "type": "stump",
+      "pos": [717.5,1266.6],
+      "scale": 1.03,
+      "variant": 68
+    },
+    {
+      "type": "stump",
+      "pos": [949.6,1295.7],
+      "scale": 1.07,
+      "variant": 42
+    },
+    {
+      "type": "stump",
+      "pos": [1186.3,1189.3],
+      "scale": 0.97,
+      "variant": 51,
+      "flip": true
+    },
+    {
+      "type": "stump",
+      "pos": [794.2,1172.3],
+      "scale": 0.8,
+      "variant": 87,
+      "flip": true
+    },
+    {
+      "type": "stump",
+      "pos": [1160.2,976.7],
+      "scale": 0.98,
+      "variant": 9,
+      "flip": true
+    },
+    {
+      "type": "stump",
+      "pos": [1072.4,903.7],
+      "scale": 1.06,
+      "variant": 95
+    },
+    {
+      "type": "stump",
+      "pos": [1040.1,903.7],
+      "scale": 1.05,
+      "variant": 25,
+      "flip": true
+    },
+    {
+      "type": "cattails",
+      "pos": [880.6,1165.6],
+      "scale": 1.06,
+      "variant": 47
+    },
+    {
+      "type": "cattails",
+      "pos": [499.3,1296.5],
+      "scale": 0.97,
+      "variant": 68,
+      "flip": true
+    },
+    {
+      "type": "cattails",
+      "pos": [1273.1,845.3],
+      "scale": 1.07,
+      "variant": 34
+    },
+    {
+      "type": "cattails",
+      "pos": [1275.2,824.8],
+      "scale": 1.13,
+      "variant": 66
+    },
+    {
+      "type": "skull_and_bones",
+      "pos": [566.8,798.1],
+      "scale": 1.06,
+      "variant": 16
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1255.8,747.6],
+      "scale": 0.89,
+      "variant": 43,
+      "flip": true
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1242.6,684.2],
+      "scale": 0.96,
+      "variant": 75
+    },
+    {
+      "type": "cattails",
+      "pos": [1260.1,712.2],
+      "scale": 0.86,
+      "variant": 56,
+      "flip": true
+    },
+    {
+      "type": "icy_rocks",
+      "pos": [307.3,592.1],
+      "scale": 0.96,
+      "variant": 79
+    },
+    {
+      "type": "snowy_stump",
+      "pos": [272,591.6],
+      "scale": 1.02,
+      "variant": 41
+    },
+    {
+      "type": "snowy_stump",
+      "pos": [465.1,591.4],
+      "scale": 0.98,
+      "variant": 49
+    },
+    {
+      "type": "snowy_stump",
+      "pos": [332.3,586.4],
+      "scale": 1.02,
+      "variant": 71
+    },
+    {
+      "type": "tall_grass",
+      "pos": [596.9,723.2],
+      "scale": 1.1,
+      "flip": true
+    },
+    {
+      "type": "white_flowers",
+      "pos": [940.5,768.6],
+      "scale": 0.94,
+      "flip": true
+    },
+    {
+      "type": "icy_rocks",
+      "pos": [918.3,595.9],
+      "scale": 0.92,
+      "flip": true
+    },
+    {
+      "type": "yellow_flowers",
+      "pos": [904.7,752],
+      "scale": 0.98,
+      "flip": true
+    },
+    {
+      "type": "tall_grass",
+      "pos": [964.2,754.5],
+      "scale": 1.1
+    },
+    {
+      "type": "yellow_flowers",
+      "pos": [1094.5,759.9],
+      "scale": 0.92,
+      "flip": true
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [980.9,617.3],
+      "scale": 1.1,
+      "flip": true
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [993.3,634],
+      "scale": 1.11,
+      "flip": true
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [952.5,738.1],
+      "scale": 1,
+      "flip": true
+    },
+    {
+      "type": "pebbles",
+      "pos": [1032.9,743.4],
+      "scale": 1.07
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1033.3,618.7],
+      "scale": 1.12
+    },
+    {
+      "type": "bare_patch",
+      "pos": [1070.7,616.5],
+      "scale": 0.89
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1107.5,633.7],
+      "scale": 1.13,
+      "flip": true
+    },
+    {
+      "type": "stones",
+      "pos": [1134.8,645],
+      "scale": 0.94
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1010.2,682.4],
+      "scale": 1.11
+    },
+    {
+      "type": "yellow_flowers",
+      "pos": [1056.2,716.9],
+      "scale": 0.99
+    },
+    {
+      "type": "stones",
+      "pos": [1072.2,742.2],
+      "scale": 0.89,
+      "flip": true
+    },
+    {
+      "type": "mossy_log",
+      "pos": [967.7,631.4],
+      "scale": 0.93,
+      "flip": true
+    },
+    {
+      "type": "stones",
+      "pos": [917.1,740.4],
+      "scale": 0.94
+    },
+    {
+      "type": "white_flowers",
+      "pos": [893.8,725.4],
+      "scale": 1.02
+    },
+    {
+      "type": "white_flowers",
+      "pos": [850.6,612],
+      "scale": 1.13
+    },
+    {
+      "type": "yellow_flowers",
+      "pos": [835.3,606.5],
+      "scale": 1.07
+    },
+    {
+      "type": "white_flowers",
+      "pos": [870.3,701.3],
+      "scale": 1.01
+    },
+    {
+      "type": "yellow_flowers",
+      "pos": [788.9,610.6],
+      "scale": 1.04,
+      "flip": true
+    },
+    {
+      "type": "tall_grass",
+      "pos": [755.5,626.9],
+      "scale": 0.85,
+      "flip": true
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [790,643.3],
+      "scale": 0.97,
+      "flip": true
+    },
+    {
+      "type": "tall_grass",
+      "pos": [800.7,714.1],
+      "scale": 1.01
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [361.8,735.6],
+      "scale": 0.91,
+      "flip": true
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [344.8,731.8],
+      "scale": 1.11
+    },
+    {
+      "type": "stones",
+      "pos": [307.3,762],
+      "scale": 0.93,
+      "flip": true
+    },
+    {
+      "type": "stones",
+      "pos": [324.8,772.9],
+      "scale": 0.95,
+      "flip": true
+    },
+    {
+      "type": "snowy_log",
+      "pos": [606.8,271.6],
+      "scale": 0.96,
+      "flip": true
+    },
+    {
+      "type": "frosted_tuft",
+      "pos": [637.7,285.8],
+      "scale": 1.05,
+      "flip": true
+    },
+    {
+      "type": "icy_rocks",
+      "pos": [631,293.3],
+      "scale": 0.93,
+      "flip": true
+    },
+    {
+      "type": "low_snowdrift",
+      "pos": [594.4,317.8],
+      "scale": 1.12,
+      "flip": true
+    },
+    {
+      "type": "stones",
+      "pos": [852.7,1298],
+      "scale": 0.99,
+      "flip": true
+    },
+    {
+      "type": "dry_scrub",
+      "pos": [824.4,1340.6],
+      "scale": 0.99
+    },
+    {
+      "type": "pebbles",
+      "pos": [886.2,1377.4],
+      "scale": 1.14,
+      "flip": true
+    },
+    {
+      "type": "dirt_patch",
+      "pos": [873.2,1393.6],
+      "scale": 1.14,
+      "flip": true
+    },
+    {
+      "type": "mixed_reeds",
+      "pos": [647.1,1513.4],
+      "scale": 0.92,
+      "flip": true
+    },
+    {
+      "type": "stump",
+      "pos": [687.7,1500.1],
+      "scale": 0.97,
+      "flip": true
+    },
+    {
+      "type": "cattails",
+      "pos": [669.3,1490.9],
+      "scale": 1.13
+    },
+    {
+      "type": "tall_grass",
+      "pos": [713.2,1490.6],
+      "scale": 0.95
+    },
+    {
+      "type": "pebbles",
+      "pos": [633.3,1268.2],
+      "scale": 1.1,
+      "flip": true
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [669.7,1277.7],
+      "scale": 1.04,
+      "flip": true
+    },
+    {
+      "type": "pebbles",
+      "pos": [646.2,1310],
+      "scale": 1.06,
+      "flip": true
+    },
+    {
+      "type": "stones",
+      "pos": [693.4,1312.1],
+      "scale": 0.95
+    },
+    {
+      "type": "mossy_log",
+      "pos": [729.9,1322.1],
+      "scale": 0.94,
+      "flip": true
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [753.8,1324.9],
+      "scale": 1
+    },
+    {
+      "type": "stones",
+      "pos": [756.5,1352],
+      "scale": 0.88,
+      "flip": true
+    },
+    {
+      "type": "white_flowers",
+      "pos": [742.2,1381.7],
+      "scale": 1.12
+    },
+    {
+      "type": "bare_patch",
+      "pos": [836,1388.5],
+      "scale": 0.93,
+      "flip": true
+    },
+    {
+      "type": "white_flowers",
+      "pos": [752.1,1384.9],
+      "scale": 0.95,
+      "flip": true
+    },
+    {
+      "type": "pebbles",
+      "pos": [851.6,1425.8],
+      "scale": 1.02,
+      "flip": true
+    },
+    {
+      "type": "cattails",
+      "pos": [782.7,1448.8],
+      "scale": 0.86
+    },
+    {
+      "type": "reeds_in_water",
+      "pos": [797.7,1450.8],
+      "scale": 1.06
+    },
+    {
+      "type": "tall_grass",
+      "pos": [780.8,1475.9],
+      "scale": 0.93
+    },
+    {
+      "type": "reeds_in_water",
+      "pos": [793.1,1480],
+      "scale": 1.06,
+      "flip": true
+    },
+    {
+      "type": "reeds_in_water",
+      "pos": [739.1,1508.3],
+      "scale": 0.95
+    },
+    {
+      "type": "reeds_in_water",
+      "pos": [760.1,1489.1],
+      "scale": 1.14
+    },
+    {
+      "type": "cattails",
+      "pos": [768.3,1491.8],
+      "scale": 0.96
+    },
+    {
+      "type": "rushes_in_water",
+      "pos": [794.3,1509.7],
+      "scale": 0.86
+    },
+    {
+      "type": "cattails",
+      "pos": [953.5,1660.8],
+      "scale": 0.89
+    },
+    {
+      "type": "cattails",
+      "pos": [989,1650.1],
+      "scale": 0.87,
+      "flip": true
+    },
+    {
+      "type": "cattails",
+      "pos": [983.1,1657],
+      "scale": 0.95,
+      "flip": true
+    },
+    {
+      "type": "mossy_log",
+      "pos": [1004.5,1681.4],
+      "scale": 0.97,
+      "flip": true
+    },
+    {
+      "type": "cattails",
+      "pos": [959.4,1696],
+      "scale": 1.03
+    },
+    {
+      "type": "cattails",
+      "pos": [1006.1,1704.4],
+      "scale": 1.11
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [809.4,1776],
+      "scale": 1.07
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [830,1819],
+      "scale": 0.9
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [834.3,1834.2],
+      "scale": 0.91,
+      "flip": true
+    },
+    {
+      "type": "rushes_in_water",
+      "pos": [864.4,1743.5],
+      "scale": 1.07,
+      "flip": true
+    },
+    {
+      "type": "bare_patch",
+      "pos": [837.2,1763.7],
+      "scale": 1.05
+    },
+    {
+      "type": "yellow_flowers",
+      "pos": [837.2,1787.6],
+      "scale": 1.13
+    },
+    {
+      "type": "cattails",
+      "pos": [860.4,1775.3],
+      "scale": 1
+    },
+    {
+      "type": "mixed_reeds",
+      "pos": [893.5,1745.1],
+      "scale": 1.02
+    },
+    {
+      "type": "stump",
+      "pos": [943.3,1724.6],
+      "scale": 0.98,
+      "flip": true
+    },
+    {
+      "type": "mixed_reeds",
+      "pos": [926,1739.8],
+      "scale": 0.93,
+      "flip": true
+    },
+    {
+      "type": "reeds_in_water",
+      "pos": [966.6,1731.4],
+      "scale": 0.92
+    },
+    {
+      "type": "yellow_flowers",
+      "pos": [1062.7,1804.3],
+      "scale": 0.96
+    },
+    {
+      "type": "stones",
+      "pos": [1050.3,1813.5],
+      "scale": 1.05,
+      "flip": true
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1000.7,1849.1],
+      "scale": 1.1
+    },
+    {
+      "type": "stones",
+      "pos": [986.5,1847.4],
+      "scale": 0.86
+    },
+    {
+      "type": "reeds_in_water",
+      "pos": [896.1,1774.3],
+      "scale": 1.09,
+      "flip": true
+    },
+    {
+      "type": "cattails",
+      "pos": [935.6,1765.8],
+      "scale": 0.88
+    },
+    {
+      "type": "tall_grass",
+      "pos": [869.2,1782.7],
+      "scale": 1.06
+    },
+    {
+      "type": "stump",
+      "pos": [901.5,1777.4],
+      "scale": 0.89,
+      "flip": true
+    },
+    {
+      "type": "mixed_reeds",
+      "pos": [921,1784],
+      "scale": 1.15,
+      "flip": true
+    },
+    {
+      "type": "reeds_in_water",
+      "pos": [863.2,1809.2],
+      "scale": 0.97,
+      "flip": true
+    },
+    {
+      "type": "cattails",
+      "pos": [872.4,1801],
+      "scale": 1.12,
+      "flip": true
+    },
+    {
+      "type": "cattails",
+      "pos": [904.9,1806.2],
+      "scale": 0.99,
+      "flip": true
+    },
+    {
+      "type": "tall_grass",
+      "pos": [913.6,1812.6],
+      "scale": 1.02
+    },
+    {
+      "type": "reeds_in_water",
+      "pos": [942.3,1810.6],
+      "scale": 1.03
+    },
+    {
+      "type": "cattails",
+      "pos": [911.3,1840.1],
+      "scale": 0.94,
+      "flip": true
+    },
+    {
+      "type": "cattails",
+      "pos": [942.9,1833.1],
+      "scale": 0.97
+    },
+    {
+      "type": "bare_patch",
+      "pos": [966.4,1855.8],
+      "scale": 1.12
+    },
+    {
+      "type": "pebbles",
+      "pos": [934.9,1874.5],
+      "scale": 0.87,
+      "flip": true
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [730.3,1800],
+      "scale": 1.14,
+      "flip": true
+    },
+    {
+      "type": "cattails",
+      "pos": [705.2,1816.2],
+      "scale": 1.05
+    },
+    {
+      "type": "cattails",
+      "pos": [705.4,1828.8],
+      "scale": 0.92,
+      "flip": true
+    },
+    {
+      "type": "reeds_in_water",
+      "pos": [686.6,1857.2],
+      "scale": 1.07,
+      "flip": true
+    },
+    {
+      "type": "rushes_in_water",
+      "pos": [685.7,1829.1],
+      "scale": 0.93
+    },
+    {
+      "type": "stump",
+      "pos": [677.7,1793.1],
+      "scale": 0.92
+    },
+    {
+      "type": "reeds_in_water",
+      "pos": [650.8,1841.3],
+      "scale": 1.1,
+      "flip": true
+    },
+    {
+      "type": "reeds_in_water",
+      "pos": [634.4,1817.5],
+      "scale": 0.98,
+      "flip": true
+    },
+    {
+      "type": "mossy_log",
+      "pos": [636.6,1827],
+      "scale": 1.07
+    },
+    {
+      "type": "cattails",
+      "pos": [603.6,1847.7],
+      "scale": 0.96
+    },
+    {
+      "type": "cattails",
+      "pos": [572.7,1745.3],
+      "scale": 1.11
+    },
+    {
+      "type": "tall_grass",
+      "pos": [564,1799.7],
+      "scale": 1.09
+    },
+    {
+      "type": "rushes_in_water",
+      "pos": [577.4,1794.3],
+      "scale": 0.95
+    },
+    {
+      "type": "rushes_in_water",
+      "pos": [608.7,1796.9],
+      "scale": 1.1,
+      "flip": true
+    },
+    {
+      "type": "tall_grass",
+      "pos": [573.7,1812.9],
+      "scale": 1.03,
+      "flip": true
+    },
+    {
+      "type": "mixed_reeds",
+      "pos": [590,1801.4],
+      "scale": 0.99
+    },
+    {
+      "type": "cattails",
+      "pos": [612.5,1809.4],
+      "scale": 1
+    },
+    {
+      "type": "mixed_reeds",
+      "pos": [501,1830.8],
+      "scale": 1.12
+    },
+    {
+      "type": "tall_grass",
+      "pos": [560.1,1828],
+      "scale": 0.98
+    },
+    {
+      "type": "mixed_reeds",
+      "pos": [578.3,1824],
+      "scale": 1.11
+    },
+    {
+      "type": "pebbles",
+      "pos": [1119.7,1633.1],
+      "scale": 0.86
+    },
+    {
+      "type": "rushes_in_water",
+      "pos": [1130,1661.1],
+      "scale": 1.05,
+      "flip": true
+    },
+    {
+      "type": "stump",
+      "pos": [1203.3,1609.5],
+      "scale": 1.02
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1264.8,1466.8],
+      "scale": 1.05
+    },
+    {
+      "type": "stump",
+      "pos": [1252.8,1609.7],
+      "scale": 1.12
+    },
+    {
+      "type": "mixed_reeds",
+      "pos": [1246.9,1595.4],
+      "scale": 0.87
+    },
+    {
+      "type": "cattails",
+      "pos": [1256.6,1602.8],
+      "scale": 1.14,
+      "flip": true
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1252.6,1507.1],
+      "scale": 0.87
+    },
+    {
+      "type": "rushes_in_water",
+      "pos": [1240.4,1574.4],
+      "scale": 1.12,
+      "flip": true
+    },
+    {
+      "type": "cattails",
+      "pos": [1258.3,1579.4],
+      "scale": 0.98,
+      "flip": true
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1261.1,1552.1],
+      "scale": 0.96
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1405.4,1561.7],
+      "scale": 0.95
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1419.5,1538.8],
+      "scale": 0.96,
+      "flip": true
+    },
+    {
+      "type": "stones",
+      "pos": [1416.6,1534.4],
+      "scale": 0.91
+    },
+    {
+      "type": "white_flowers",
+      "pos": [1390.3,1397.1],
+      "scale": 0.92,
+      "flip": true
+    },
+    {
+      "type": "white_flowers",
+      "pos": [1344.7,1401.9],
+      "scale": 0.94
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1381.4,1418],
+      "scale": 0.94
+    },
+    {
+      "type": "stones",
+      "pos": [1412.4,1479.3],
+      "scale": 0.93
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1312.5,1412.8],
+      "scale": 0.92
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1333.6,1414.7],
+      "scale": 1.1
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1337.4,1425.4],
+      "scale": 1.05
+    },
+    {
+      "type": "pebbles",
+      "pos": [1344.2,1431.3],
+      "scale": 1.12
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1290.6,1445.1],
+      "scale": 1.12
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1317.2,1455.7],
+      "scale": 0.87,
+      "flip": true
+    },
+    {
+      "type": "bare_patch",
+      "pos": [1326.6,1453.8],
+      "scale": 0.95,
+      "flip": true
+    },
+    {
+      "type": "stones",
+      "pos": [1367.6,1451.6],
+      "scale": 1.14
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1396.8,1461.5],
+      "scale": 0.88,
+      "flip": true
+    },
+    {
+      "type": "white_flowers",
+      "pos": [1370,1487.9],
+      "scale": 1.15
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1369.1,1299.7],
+      "scale": 1
+    },
+    {
+      "type": "white_flowers",
+      "pos": [1434.7,1256.2],
+      "scale": 1.12,
+      "flip": true
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1400.5,1278.7],
+      "scale": 0.98
+    },
+    {
+      "type": "pebbles",
+      "pos": [1436,1282.2],
+      "scale": 1.09,
+      "flip": true
+    },
+    {
+      "type": "yellow_flowers",
+      "pos": [1383.6,1342.6],
+      "scale": 0.92
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1442.4,1295.6],
+      "scale": 1.15
+    },
+    {
+      "type": "stones",
+      "pos": [1400.6,1347.1],
+      "scale": 0.96
+    },
+    {
+      "type": "stones",
+      "pos": [1455.7,1312.4],
+      "scale": 0.99
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1410.8,1339.5],
+      "scale": 1.05
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1453,1333.9],
+      "scale": 0.85
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1483,1327.9],
+      "scale": 0.91,
+      "flip": true
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1494.2,1335],
+      "scale": 1.05
+    },
+    {
+      "type": "stones",
+      "pos": [1425.8,1361.1],
+      "scale": 1.13
+    },
+    {
+      "type": "stones",
+      "pos": [1418.1,1368.5],
+      "scale": 0.96
+    },
+    {
+      "type": "white_flowers",
+      "pos": [1408.5,1398.7],
+      "scale": 0.91
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1466,1356.5],
+      "scale": 0.93,
+      "flip": true
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1509.9,1361.4],
+      "scale": 0.97,
+      "flip": true
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1456.3,1380.9],
+      "scale": 1.09,
+      "flip": true
+    },
+    {
+      "type": "stump",
+      "pos": [1439.6,1398],
+      "scale": 1.1
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1452.4,1414.3],
+      "scale": 0.94,
+      "flip": true
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1452.7,1436],
+      "scale": 0.93,
+      "flip": true
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1323.4,1008.5],
+      "scale": 1.12,
+      "flip": true
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1318.1,1017.1],
+      "scale": 1.15,
+      "flip": true
+    },
+    {
+      "type": "rushes_in_water",
+      "pos": [1268.6,1060.9],
+      "scale": 1.11,
+      "flip": true
+    },
+    {
+      "type": "yellow_flowers",
+      "pos": [1596.3,1037.4],
+      "scale": 1,
+      "flip": true
+    },
+    {
+      "type": "stones",
+      "pos": [1603,1057.1],
+      "scale": 0.94,
+      "flip": true
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1589.5,1104.3],
+      "scale": 0.9
+    },
+    {
+      "type": "white_flowers",
+      "pos": [1625.5,1146.4],
+      "scale": 1.03,
+      "flip": true
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1640.3,1130.3],
+      "scale": 1.15,
+      "flip": true
+    },
+    {
+      "type": "dry_grass",
+      "pos": [1637,1175.4],
+      "scale": 1.13
+    },
+    {
+      "type": "dirt_patch",
+      "pos": [1662.2,1185.5],
+      "scale": 1.11,
+      "flip": true
+    },
+    {
+      "type": "stones",
+      "pos": [1690.1,1185.7],
+      "scale": 1.06
+    },
+    {
+      "type": "dirt_patch",
+      "pos": [1710.9,1185.2],
+      "scale": 1.15
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1737.6,1218.3],
+      "scale": 1.03,
+      "flip": true
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1636.9,1231.7],
+      "scale": 1.09,
+      "flip": true
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1661.8,1233.8],
+      "scale": 1.1
+    },
+    {
+      "type": "pebbles",
+      "pos": [1699.4,1236.7],
+      "scale": 1.13
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1717.9,1228],
+      "scale": 0.96,
+      "flip": true
+    },
+    {
+      "type": "yellow_flowers",
+      "pos": [1756.4,1225],
+      "scale": 1.01
+    },
+    {
+      "type": "stones",
+      "pos": [1665.9,1254.1],
+      "scale": 0.92,
+      "flip": true
+    },
+    {
+      "type": "pebbles",
+      "pos": [1070.6,1084.1],
+      "scale": 1.07
+    },
+    {
+      "type": "stones",
+      "pos": [908.1,1080.7],
+      "scale": 0.92,
+      "flip": true
+    },
+    {
+      "type": "bare_patch",
+      "pos": [903.5,1078.5],
+      "scale": 1.12
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [872.6,980.6],
+      "scale": 0.92
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1066.6,931.3],
+      "scale": 0.98
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1087.3,958.6],
+      "scale": 1.06
+    },
+    {
+      "type": "dirt_patch",
+      "pos": [904.4,936.7],
+      "scale": 0.98
+    },
+    {
+      "type": "mossy_log",
+      "pos": [992.9,920.9],
+      "scale": 1.14
+    },
+    {
+      "type": "pebbles",
+      "pos": [1019,923],
+      "scale": 1.1
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1047.5,929.6],
+      "scale": 1.1
+    },
+    {
+      "type": "pebbles",
+      "pos": [1067.3,1057.4],
+      "scale": 0.94,
+      "flip": true
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [914.1,1059.1],
+      "scale": 0.89
+    },
+    {
+      "type": "tall_grass",
+      "pos": [934.2,969.1],
+      "scale": 1.04,
+      "flip": true
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [969,935.7],
+      "scale": 0.97,
+      "flip": true
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1004.9,943.1],
+      "scale": 1.12
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1015.3,939],
+      "scale": 0.97
+    },
+    {
+      "type": "stones",
+      "pos": [1047.8,953.4],
+      "scale": 1.11,
+      "flip": true
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1066,958.5],
+      "scale": 1.15
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1072.2,982],
+      "scale": 1.13
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1080.9,982.9],
+      "scale": 0.93,
+      "flip": true
+    },
+    {
+      "type": "pebbles",
+      "pos": [1094.6,1089.4],
+      "scale": 0.95,
+      "flip": true
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1119.1,1058],
+      "scale": 1.03,
+      "flip": true
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1105.6,1082],
+      "scale": 0.94,
+      "flip": true
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1105.8,1118.6],
+      "scale": 0.98,
+      "flip": true
+    },
+    {
+      "type": "mossy_log",
+      "pos": [1132.8,1103.3],
+      "scale": 0.94,
+      "flip": true
+    },
+    {
+      "type": "stump",
+      "pos": [1150.2,1151.4],
+      "scale": 0.97
+    },
+    {
+      "type": "ice_patch",
+      "pos": [576.6,577.5],
+      "scale": 1.07,
+      "flip": true
+    },
+    {
+      "type": "snow_mound",
+      "pos": [661.4,577.9],
+      "scale": 0.87,
+      "flip": true
+    },
+    {
+      "type": "frosted_tuft",
+      "pos": [602.8,598.6],
+      "scale": 1.09,
+      "flip": true
+    },
+    {
+      "type": "low_snowdrift",
+      "pos": [623.2,620.5],
+      "scale": 0.9,
+      "flip": true
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [675.6,605.7],
+      "scale": 1.13
+    },
+    {
+      "type": "snow_mound",
+      "pos": [563,634.3],
+      "scale": 0.98,
+      "flip": true
+    },
+    {
+      "type": "frosted_tuft",
+      "pos": [592.7,643.6],
+      "scale": 1.07
+    },
+    {
+      "type": "frosted_grass",
+      "pos": [561,653.4],
+      "scale": 0.9,
+      "flip": true
+    },
+    {
+      "type": "frosted_tuft",
+      "pos": [603.2,652],
+      "scale": 1.02,
+      "flip": true
+    },
+    {
+      "type": "yellow_flowers",
+      "pos": [599.8,709.1],
+      "scale": 0.92
+    },
+    {
+      "type": "tall_grass",
+      "pos": [311.9,798.7],
+      "scale": 1.03
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [322.3,795.5],
+      "scale": 0.98
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [305.5,890.2],
+      "scale": 0.96
+    },
+    {
+      "type": "tall_grass",
+      "pos": [317.3,825.7],
+      "scale": 1.11,
+      "flip": true
+    },
+    {
+      "type": "pebbles",
+      "pos": [371.7,831.6],
+      "scale": 0.86
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [397.8,833],
+      "scale": 0.87
+    },
+    {
+      "type": "white_flowers",
+      "pos": [327.1,845.6],
+      "scale": 0.92
+    },
+    {
+      "type": "stones",
+      "pos": [396.2,868.4],
+      "scale": 1.06
+    },
+    {
+      "type": "broken_earth",
+      "pos": [452.9,881.3],
+      "scale": 1.15
+    },
+    {
+      "type": "stump",
+      "pos": [258.7,1154.7],
+      "scale": 1.03
+    },
+    {
+      "type": "rushes_in_water",
+      "pos": [280.9,1166.2],
+      "scale": 0.93,
+      "flip": true
+    },
+    {
+      "type": "cattails",
+      "pos": [287.8,1179.1],
+      "scale": 1.02
+    },
+    {
+      "type": "ooze_pool",
+      "pos": [350.5,1197.1],
+      "scale": 0.94,
+      "flip": true
+    },
+    {
+      "type": "withered_grass",
+      "pos": [308.9,1200.3],
+      "scale": 0.86,
+      "flip": true
+    },
+    {
+      "type": "thorn_bush",
+      "pos": [352.1,1244.7],
+      "scale": 1.05,
+      "flip": true
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [584.5,1412.4],
+      "scale": 0.9,
+      "flip": true
+    },
+    {
+      "type": "low_dune",
+      "pos": [554.5,1438.2],
+      "scale": 1.11,
+      "flip": true
+    },
+    {
+      "type": "reeds_in_water",
+      "pos": [623.9,1476.6],
+      "scale": 0.9
+    },
+    {
+      "type": "reeds_in_water",
+      "pos": [644.8,1464.3],
+      "scale": 0.96
+    },
+    {
+      "type": "rushes_in_water",
+      "pos": [659,1468.1],
+      "scale": 0.87,
+      "flip": true
+    },
+    {
+      "type": "tall_grass",
+      "pos": [603.5,1511.8],
+      "scale": 1.07,
+      "flip": true
+    },
+    {
+      "type": "cattails",
+      "pos": [632.7,1491.5],
+      "scale": 1.13,
+      "flip": true
+    },
+    {
+      "type": "reeds_in_water",
+      "pos": [613.8,1517.9],
+      "scale": 1.1
+    },
+    {
+      "type": "stones",
+      "pos": [1308.5,1085.6],
+      "scale": 0.93
+    },
+    {
+      "type": "dry_grass",
+      "pos": [1467.1,1154.7],
+      "scale": 1.05,
+      "flip": true
+    },
+    {
+      "type": "white_flowers",
+      "pos": [1391,1233],
+      "scale": 0.92,
+      "flip": true
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1420,1229.9],
+      "scale": 1.13,
+      "flip": true
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1417.6,1215.3],
+      "scale": 1.14,
+      "flip": true
+    },
+    {
+      "type": "white_flowers",
+      "pos": [1430.9,1184.2],
+      "scale": 0.98
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1321.7,1139.3],
+      "scale": 0.94,
+      "flip": true
+    },
+    {
+      "type": "pebbles",
+      "pos": [1326.6,1110.6],
+      "scale": 0.88
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1335.5,1081.2],
+      "scale": 1.12
+    },
+    {
+      "type": "dry_grass",
+      "pos": [1447.5,1114.5],
+      "scale": 1.02
+    },
+    {
+      "type": "pebbles",
+      "pos": [1481.1,1092],
+      "scale": 1.06
+    },
+    {
+      "type": "mossy_log",
+      "pos": [1385.5,987.7],
+      "scale": 1.08,
+      "flip": true
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1429.3,944.3],
+      "scale": 0.91,
+      "flip": true
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1437.9,978.6],
+      "scale": 1,
+      "flip": true
+    },
+    {
+      "type": "pebbles",
+      "pos": [1420.6,984],
+      "scale": 0.86,
+      "flip": true
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1514.9,812.3],
+      "scale": 0.99,
+      "flip": true
+    },
+    {
+      "type": "yellow_flowers",
+      "pos": [1449.5,872.7],
+      "scale": 0.99,
+      "flip": true
+    },
+    {
+      "type": "mossy_log",
+      "pos": [1405.5,862.4],
+      "scale": 0.92,
+      "flip": true
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1382.5,838.1],
+      "scale": 1.08,
+      "flip": true
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1450.1,758.1],
+      "scale": 1.06,
+      "flip": true
+    },
+    {
+      "type": "mossy_log",
+      "pos": [1493.9,756.9],
+      "scale": 1.07,
+      "flip": true
+    },
+    {
+      "type": "dirt_patch",
+      "pos": [1466.2,770.8],
+      "scale": 1.06
+    },
+    {
+      "type": "stump",
+      "pos": [1505.1,809.9],
+      "scale": 1.01
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1427.4,835.6],
+      "scale": 0.97
+    },
+    {
+      "type": "white_flowers",
+      "pos": [1444.9,836],
+      "scale": 0.99,
+      "flip": true
+    },
+    {
+      "type": "stones",
+      "pos": [1448.7,842.9],
+      "scale": 1.15
+    },
+    {
+      "type": "yellow_flowers",
+      "pos": [1407.6,716.1],
+      "scale": 1.15
+    },
+    {
+      "type": "stones",
+      "pos": [1375.9,706.8],
+      "scale": 0.88,
+      "flip": true
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1331.1,671.8],
+      "scale": 0.88,
+      "flip": true
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1375.3,689.9],
+      "scale": 0.99
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1396.6,689.5],
+      "scale": 1.08,
+      "flip": true
+    },
+    {
+      "type": "yellow_flowers",
+      "pos": [1433,620.6],
+      "scale": 0.98,
+      "flip": true
+    },
+    {
+      "type": "stones",
+      "pos": [1407.6,651.2],
+      "scale": 1.12,
+      "flip": true
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1360.7,645.8],
+      "scale": 0.88,
+      "flip": true
+    },
+    {
+      "type": "pebbles",
+      "pos": [1379.3,628.4],
+      "scale": 1.08,
+      "flip": true
+    },
+    {
+      "type": "dirt_patch",
+      "pos": [1419.8,568.6],
+      "scale": 0.86
+    },
+    {
+      "type": "pebbles",
+      "pos": [1411.4,574.3],
+      "scale": 1.15
+    },
+    {
+      "type": "pebbles",
+      "pos": [1369.3,572.2],
+      "scale": 1.03,
+      "flip": true
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1298,521.8],
+      "scale": 0.97
+    },
+    {
+      "type": "stones",
+      "pos": [1306.5,537],
+      "scale": 1.03,
+      "flip": true
+    },
+    {
+      "type": "pebbles",
+      "pos": [1310.6,557.1],
+      "scale": 1.06
+    },
+    {
+      "type": "dirt_patch",
+      "pos": [1251.1,474.9],
+      "scale": 0.96,
+      "flip": true
+    },
+    {
+      "type": "stones",
+      "pos": [1262.1,486.8],
+      "scale": 0.93
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1289.3,484.4],
+      "scale": 0.99
+    },
+    {
+      "type": "white_flowers",
+      "pos": [1307.3,489.8],
+      "scale": 1.1,
+      "flip": true
+    },
+    {
+      "type": "snowy_stump",
+      "pos": [1278.3,450.7],
+      "scale": 1.09,
+      "flip": true
+    },
+    {
+      "type": "cracked_ice",
+      "pos": [1297.7,355.1],
+      "scale": 0.91
+    },
+    {
+      "type": "low_snowdrift",
+      "pos": [1359.3,356.3],
+      "scale": 1
+    },
+    {
+      "type": "snow_mound",
+      "pos": [1342.9,375.4],
+      "scale": 1.12,
+      "flip": true
+    },
+    {
+      "type": "snowy_stump",
+      "pos": [1427.8,437.7],
+      "scale": 1.15
+    },
+    {
+      "type": "snow_mound",
+      "pos": [1462.1,395.3],
+      "scale": 1.06
+    },
+    {
+      "type": "snow_mound",
+      "pos": [1457.2,413.2],
+      "scale": 1.15,
+      "flip": true
+    },
+    {
+      "type": "snowdrift",
+      "pos": [1502.1,359.6],
+      "scale": 1.09,
+      "flip": true
+    },
+    {
+      "type": "ice_patch",
+      "pos": [1486.5,380.1],
+      "scale": 0.98
+    },
+    {
+      "type": "snowdrift",
+      "pos": [1472.1,411.1],
+      "scale": 0.9,
+      "flip": true
+    },
+    {
+      "type": "snow_mound",
+      "pos": [1485.4,458.1],
+      "scale": 1.08,
+      "flip": true
+    },
+    {
+      "type": "low_snowdrift",
+      "pos": [1482.6,397],
+      "scale": 1.09,
+      "flip": true
+    },
+    {
+      "type": "snowdrift",
+      "pos": [1486.9,436.9],
+      "scale": 0.98,
+      "flip": true
+    },
+    {
+      "type": "low_snowdrift",
+      "pos": [1494.7,401.4],
+      "scale": 1.06
+    },
+    {
+      "type": "snowy_log",
+      "pos": [1519.6,397.9],
+      "scale": 0.99,
+      "flip": true
+    },
+    {
+      "type": "frosted_grass",
+      "pos": [1604.3,466.7],
+      "scale": 1.08,
+      "flip": true
+    },
+    {
+      "type": "low_snowdrift",
+      "pos": [1645,331.6],
+      "scale": 1.06,
+      "flip": true
+    },
+    {
+      "type": "icy_rocks",
+      "pos": [1609.9,363.7],
+      "scale": 1.11
+    },
+    {
+      "type": "snow_mound",
+      "pos": [1626.3,453.9],
+      "scale": 1.01
+    },
+    {
+      "type": "low_snowdrift",
+      "pos": [1638.5,336.9],
+      "scale": 0.89,
+      "flip": true
+    },
+    {
+      "type": "snow_mound",
+      "pos": [1632.6,395.3],
+      "scale": 1.08,
+      "flip": true
+    },
+    {
+      "type": "snow_mound",
+      "pos": [1635.7,410.4],
+      "scale": 0.92,
+      "flip": true
+    },
+    {
+      "type": "frosted_grass",
+      "pos": [1654.5,438.6],
+      "scale": 0.86
+    },
+    {
+      "type": "cracked_ice",
+      "pos": [1637.7,379.3],
+      "scale": 0.99
+    },
+    {
+      "type": "snowy_stump",
+      "pos": [1670.3,357.7],
+      "scale": 0.95,
+      "flip": true
+    },
+    {
+      "type": "cracked_ice",
+      "pos": [1693.1,320.7],
+      "scale": 1.14
+    },
+    {
+      "type": "snowdrift",
+      "pos": [1696.9,347.1],
+      "scale": 0.93,
+      "flip": true
+    },
+    {
+      "type": "icy_rocks",
+      "pos": [1710.4,308.4],
+      "scale": 0.99
+    },
+    {
+      "type": "frosted_grass",
+      "pos": [1733.6,306],
+      "scale": 1.11,
+      "flip": true
+    },
+    {
+      "type": "broken_snowy_stump",
+      "pos": [1779.1,290.7],
+      "scale": 1.04,
+      "flip": true
+    },
+    {
+      "type": "frosted_grass",
+      "pos": [1820.6,307.7],
+      "scale": 0.85
+    },
+    {
+      "type": "frosted_grass",
+      "pos": [1712.3,332.2],
+      "scale": 1.07,
+      "flip": true
+    },
+    {
+      "type": "snow_mound",
+      "pos": [1728.9,317.6],
+      "scale": 0.9
+    },
+    {
+      "type": "snow_mound",
+      "pos": [1758.9,315.5],
+      "scale": 0.9
+    },
+    {
+      "type": "low_snowdrift",
+      "pos": [1780.1,323],
+      "scale": 0.9
+    },
+    {
+      "type": "snowdrift",
+      "pos": [1817.1,326.6],
+      "scale": 0.91,
+      "flip": true
+    },
+    {
+      "type": "frozen_skeleton",
+      "pos": [1704.8,352.8],
+      "scale": 0.88,
+      "flip": true
+    },
+    {
+      "type": "low_snowdrift",
+      "pos": [1748.3,358.2],
+      "scale": 0.97,
+      "flip": true
+    },
+    {
+      "type": "snowdrift",
+      "pos": [1768.1,341.7],
+      "scale": 1.12
+    },
+    {
+      "type": "cracked_ice",
+      "pos": [1790.5,345.3],
+      "scale": 1.11,
+      "flip": true
+    },
+    {
+      "type": "ice_patch",
+      "pos": [1804.7,338.8],
+      "scale": 0.99,
+      "flip": true
+    },
+    {
+      "type": "icy_rocks",
+      "pos": [1831.3,350.7],
+      "scale": 1.06,
+      "flip": true
+    },
+    {
+      "type": "ice_patch",
+      "pos": [1711.9,360.4],
+      "scale": 0.87,
+      "flip": true
+    },
+    {
+      "type": "snow_mound",
+      "pos": [1738.6,376.3],
+      "scale": 1.15,
+      "flip": true
+    },
+    {
+      "type": "low_snowdrift",
+      "pos": [1834.3,364.6],
+      "scale": 1.02
+    },
+    {
+      "type": "snowy_stump",
+      "pos": [1767,392.5],
+      "scale": 0.95,
+      "flip": true
+    },
+    {
+      "type": "icy_rocks",
+      "pos": [1784.8,393.8],
+      "scale": 0.91
+    },
+    {
+      "type": "snowdrift",
+      "pos": [1808.9,460.9],
+      "scale": 0.91
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1802.2,511.8],
+      "scale": 0.85,
+      "flip": true
+    },
+    {
+      "type": "frosted_grass",
+      "pos": [1749.4,414.8],
+      "scale": 1.14
+    },
+    {
+      "type": "ice_patch",
+      "pos": [1778.9,427.9],
+      "scale": 1.12,
+      "flip": true
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1776.1,516.3],
+      "scale": 0.95,
+      "flip": true
+    },
+    {
+      "type": "frosted_grass",
+      "pos": [1642.3,517.4],
+      "scale": 1.08,
+      "flip": true
+    },
+    {
+      "type": "snowy_log",
+      "pos": [1632.7,529.6],
+      "scale": 1.13,
+      "flip": true
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1621.8,571.4],
+      "scale": 0.99,
+      "flip": true
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1636.2,564.7],
+      "scale": 1.05
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1660.5,562.2],
+      "scale": 0.89
+    },
+    {
+      "type": "white_flowers",
+      "pos": [1681.5,553.9],
+      "scale": 1.15
+    },
+    {
+      "type": "pebbles",
+      "pos": [1605.4,582.1],
+      "scale": 1.01,
+      "flip": true
+    },
+    {
+      "type": "dirt_patch",
+      "pos": [1628.4,581.1],
+      "scale": 1.14,
+      "flip": true
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1633.3,576.8],
+      "scale": 0.9
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1680,582.4],
+      "scale": 0.97,
+      "flip": true
+    },
+    {
+      "type": "dry_scrub",
+      "pos": [1667.1,619.3],
+      "scale": 0.9,
+      "flip": true
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1691.9,602.3],
+      "scale": 0.9,
+      "flip": true
+    },
+    {
+      "type": "stones",
+      "pos": [1783.9,705.7],
+      "scale": 0.86
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1737.2,627.9],
+      "scale": 0.86
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1760.3,641.5],
+      "scale": 0.93
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1722.9,629.6],
+      "scale": 0.93
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1775.1,708.7],
+      "scale": 0.97,
+      "flip": true
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1755.5,685.4],
+      "scale": 0.86,
+      "flip": true
+    },
+    {
+      "type": "stones",
+      "pos": [1743.1,691.2],
+      "scale": 1.09
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1648.4,725.4],
+      "scale": 0.89,
+      "flip": true
+    },
+    {
+      "type": "bare_patch",
+      "pos": [1662.7,752.3],
+      "scale": 0.98
+    },
+    {
+      "type": "yellow_flowers",
+      "pos": [1710.8,753],
+      "scale": 1.08,
+      "flip": true
+    },
+    {
+      "type": "stones",
+      "pos": [1650.5,787.3],
+      "scale": 1.05,
+      "flip": true
+    },
+    {
+      "type": "bare_patch",
+      "pos": [1624.7,832.9],
+      "scale": 0.9
+    },
+    {
+      "type": "mossy_log",
+      "pos": [1652.4,795],
+      "scale": 0.93,
+      "flip": true
+    },
+    {
+      "type": "dirt_patch",
+      "pos": [1698,789.7],
+      "scale": 0.96
+    },
+    {
+      "type": "white_flowers",
+      "pos": [1751.5,856.5],
+      "scale": 1
+    },
+    {
+      "type": "stones",
+      "pos": [1758.2,877.1],
+      "scale": 1.04
+    },
+    {
+      "type": "dirt_patch",
+      "pos": [1744.3,894],
+      "scale": 1.11,
+      "flip": true
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1728,882.4],
+      "scale": 0.95
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1614,905.5],
+      "scale": 1.01,
+      "flip": true
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1715,877],
+      "scale": 1.07,
+      "flip": true
+    },
+    {
+      "type": "pebbles",
+      "pos": [1738.9,921.5],
+      "scale": 1.06,
+      "flip": true
+    },
+    {
+      "type": "pebbles",
+      "pos": [1711.2,927.5],
+      "scale": 1.08
+    },
+    {
+      "type": "pebbles",
+      "pos": [1692.8,1024.1],
+      "scale": 1.03
+    },
+    {
+      "type": "stones",
+      "pos": [1704.4,1030.7],
+      "scale": 1.03
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1696,1075.6],
+      "scale": 1.06,
+      "flip": true
+    },
+    {
+      "type": "tall_grass",
+      "pos": [1709.5,1076.9],
+      "scale": 1.07
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [1734.6,1069],
+      "scale": 1.07
+    },
+    {
+      "type": "grass_tuft",
+      "pos": [1684.5,1087.7],
+      "scale": 0.87,
+      "flip": true
+    },
+    {
+      "type": "snowdrift",
+      "pos": [401,471.2],
+      "scale": 0.91,
+      "flip": true
+    },
+    {
+      "type": "ice_patch",
+      "pos": [306.6,494.5],
+      "scale": 1.1,
+      "flip": true
+    },
+    {
+      "type": "snowdrift",
+      "pos": [334.5,499.8],
+      "scale": 1.04,
+      "flip": true
+    },
+    {
+      "type": "icy_rocks",
+      "pos": [348.4,495.2],
+      "scale": 1.07,
+      "flip": true
+    },
+    {
+      "type": "frosted_tuft",
+      "pos": [283.3,504.7],
+      "scale": 0.93,
+      "flip": true
+    },
+    {
+      "type": "snowy_log",
+      "pos": [292,519.2],
+      "scale": 0.87
+    },
+    {
+      "type": "snowdrift",
+      "pos": [330.8,505.9],
+      "scale": 1.07,
+      "flip": true
+    },
+    {
+      "type": "frosted_grass",
+      "pos": [293.8,531.3],
+      "scale": 1.15
+    },
+    {
+      "type": "frosted_grass",
+      "pos": [354.7,423.3],
+      "scale": 0.94,
+      "flip": true
+    },
+    {
+      "type": "snowdrift",
+      "pos": [348.7,469.6],
+      "scale": 0.91
+    },
+    {
+      "type": "icy_rocks",
+      "pos": [342.6,432],
+      "scale": 1.06,
+      "flip": true
+    },
+    {
+      "type": "snow_mound",
+      "pos": [326.7,452.1],
+      "scale": 1.03,
+      "flip": true
+    },
+    {
+      "type": "ice_patch",
+      "pos": [265.7,468.2],
+      "scale": 0.96,
+      "flip": true
+    },
+    {
+      "type": "low_snowdrift",
+      "pos": [254.6,446.4],
+      "scale": 1.05
+    },
+    {
+      "type": "snow_mound",
+      "pos": [248.3,463.4],
+      "scale": 0.86
+    },
+    {
+      "type": "frosted_grass",
+      "pos": [236.2,473.1],
+      "scale": 1.01,
+      "flip": true
+    },
+    {
+      "type": "low_snowdrift",
+      "pos": [229.4,451.9],
+      "scale": 0.92,
+      "flip": true
+    },
+    {
+      "type": "dirt_patch",
+      "pos": [158.8,459],
+      "scale": 1.04,
+      "flip": true
+    },
+    {
+      "type": "yellow_flowers",
+      "pos": [135.2,520],
+      "scale": 1.07,
+      "flip": true
+    },
+    {
+      "type": "snow_mound",
+      "pos": [171.1,505.9],
+      "scale": 1
+    },
+    {
+      "type": "low_snowdrift",
+      "pos": [210.3,572.1],
+      "scale": 0.91
+    },
+    {
+      "type": "snowy_stump",
+      "pos": [160.3,618.8],
+      "scale": 1.03,
+      "flip": true
+    },
+    {
+      "type": "snowy_log",
+      "pos": [517.6,291],
+      "scale": 0.99
+    },
+    {
+      "type": "snow_mound",
+      "pos": [510.4,343.5],
+      "scale": 0.89
+    },
+    {
+      "type": "snowdrift",
+      "pos": [480.6,370.6],
+      "scale": 1.13
+    },
+    {
+      "type": "frosted_tuft",
+      "pos": [497.7,320.1],
+      "scale": 1.02,
+      "flip": true
+    },
+    {
+      "type": "frosted_grass",
+      "pos": [487.1,347.5],
+      "scale": 1.08,
+      "flip": true
+    },
+    {
+      "type": "snowdrift",
+      "pos": [495.1,291.8],
+      "scale": 1.01
+    },
+    {
+      "type": "frosted_tuft",
+      "pos": [489.3,284],
+      "scale": 1.05
+    },
+    {
+      "type": "frosted_grass",
+      "pos": [441,257],
+      "scale": 0.92,
+      "flip": true
+    },
+    {
+      "type": "seeding_grass",
+      "pos": [410.4,276],
+      "scale": 1.01,
+      "flip": true
+    },
+    {
+      "type": "snowdrift",
+      "pos": [444.4,332.4],
+      "scale": 1.1
+    },
+    {
+      "type": "frosted_grass",
+      "pos": [477,313.3],
+      "scale": 1.06
+    },
+    {
+      "type": "snow_mound",
+      "pos": [448,348],
+      "scale": 1,
+      "flip": true
+    },
+    {
+      "type": "white_flowers",
+      "pos": [771.9,224.6],
+      "scale": 0.92
+    },
+    {
+      "type": "stones",
+      "pos": [814.4,235.2],
+      "scale": 1.04,
+      "flip": true
+    },
+    {
+      "type": "tall_grass",
+      "pos": [817.1,238.3],
+      "scale": 1.03,
+      "flip": true
+    },
+    {
+      "type": "cracked_ice",
+      "pos": [884.7,477.6],
+      "scale": 0.96,
+      "flip": true
+    },
+    {
+      "type": "snowdrift",
+      "pos": [716.5,448.5],
+      "scale": 0.96
+    },
+    {
+      "type": "broken_snowy_stump",
+      "pos": [734.4,440],
+      "scale": 0.96,
+      "flip": true
+    },
+    {
+      "type": "frosted_tuft",
+      "pos": [742,421.6],
+      "scale": 1.09
+    },
+    {
+      "type": "icy_rocks",
+      "pos": [750.4,446.9],
+      "scale": 1,
+      "flip": true
+    },
+    {
+      "type": "frosted_grass",
+      "pos": [751.4,431.5],
+      "scale": 0.87
+    },
+    {
+      "type": "snowdrift",
+      "pos": [769.4,450.2],
+      "scale": 0.91
+    },
+    {
+      "type": "broken_snowy_stump",
+      "pos": [774.6,416.6],
+      "scale": 1.04,
+      "flip": true
+    },
+    {
+      "type": "frosted_tuft",
+      "pos": [913.9,435.4],
+      "scale": 0.88
+    },
+    {
+      "type": "frosted_grass",
+      "pos": [917.2,408.2],
+      "scale": 1.14
+    },
+    {
+      "type": "snow_mound",
+      "pos": [865,448.5],
+      "scale": 1.01,
+      "flip": true
+    },
+    {
+      "type": "snowdrift",
+      "pos": [859.1,441.7],
+      "scale": 1.05
+    },
+    {
+      "type": "frosted_tuft",
+      "pos": [903,386.5],
+      "scale": 1.15
+    },
+    {
+      "type": "snowy_stump",
+      "pos": [866.5,425],
+      "scale": 1.13
+    },
+    {
+      "type": "icy_rocks",
+      "pos": [872,396.6],
+      "scale": 0.89
+    },
+    {
+      "type": "frosted_tuft",
+      "pos": [864.4,373.3],
+      "scale": 0.89,
+      "flip": true
+    },
+    {
+      "type": "frosted_grass",
+      "pos": [846.9,397.3],
+      "scale": 0.93
+    },
+    {
+      "type": "icy_rocks",
+      "pos": [798.7,416],
+      "scale": 0.92,
+      "flip": true
+    },
+    {
+      "type": "snowy_log",
+      "pos": [779.8,280.7],
+      "scale": 0.9
+    },
+    {
+      "type": "snowdrift",
+      "pos": [785.5,401.1],
+      "scale": 1.01,
+      "flip": true
+    },
+    {
+      "type": "icy_rocks",
+      "pos": [739.1,281.8],
+      "scale": 1.07
+    },
+    {
+      "type": "snow_mound",
+      "pos": [765.3,287.1],
+      "scale": 0.9,
+      "flip": true
+    },
+    {
+      "type": "icy_rocks",
+      "pos": [739.6,300.7],
+      "scale": 1.12
+    },
+    {
+      "type": "low_snowdrift",
+      "pos": [747.1,339.1],
+      "scale": 0.95,
+      "flip": true
+    },
+    {
+      "type": "frosted_grass",
+      "pos": [643.9,370.5],
+      "scale": 0.94
+    },
+    {
+      "type": "low_snowdrift",
+      "pos": [647.2,386],
+      "scale": 1.1,
+      "flip": true
     }
   ],
   "fields": [

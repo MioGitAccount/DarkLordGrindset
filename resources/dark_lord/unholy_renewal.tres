@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CombatAbility" load_steps=3 format=3 uid="uid://belwp7nbq81h5"]
+
+[ext_resource type="Script" path="res://game/battle/CombatAbility.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://images/skills/lord_unholy_renewal.png" id="icon_tex"]
+
+[resource]
+script = ExtResource("1_script")
+Name = "Unholy Renewal"
+Description = "Every one of your units in the battle gets back 3 + his Cleverness/2 health. 8 mana; ready again 4 rounds later."
+Icon = ExtResource("icon_tex")
+Kind = 5
+ManaCost = 8
+Cooldown = 4
+Amount = 3
+Duration = 0
+Initiative = 0
+PreventsHealing = false
+EmptyDamage = 3

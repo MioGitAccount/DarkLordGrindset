@@ -7,7 +7,9 @@ using System.Collections.Generic;
 // The build window's layout mode (F9, debug builds) moves the spots and saves them back here.
 public class CastleLayout
 {
-	public const string Path = "res://resources/castle/castle_layout.json";
+	public const string CastlePath = "res://resources/castle/castle_layout.json";
+	// The file it was loaded from and saves to (villages have their own, see VillageWindow)
+	public string Path = CastlePath;
 
 	public struct Spot
 	{
@@ -23,12 +25,12 @@ public class CastleLayout
 	public static string SlotKey(Faction faction, int slot) => $"{faction}/slot{slot + 1}";
 	public const string TowerKey = "tower";
 
-	public static CastleLayout Load()
+	public static CastleLayout Load(string path = CastlePath)
 	{
-		var layout = new CastleLayout();
-		if (!FileAccess.FileExists(Path))
+		var layout = new CastleLayout { Path = path };
+		if (!FileAccess.FileExists(path))
 			return layout;
-		var data = Json.ParseString(FileAccess.GetFileAsString(Path)).AsGodotDictionary();
+		var data = Json.ParseString(FileAccess.GetFileAsString(path)).AsGodotDictionary();
 		if (data.TryGetValue("background", out var background))
 			layout.Background = background.AsString();
 		if (data.TryGetValue("label_y", out var labelY))
@@ -58,6 +60,6 @@ public class CastleLayout
 		var data = new Godot.Collections.Dictionary { ["background"] = Background, ["label_y"] = LabelY, ["spots"] = spots };
 		using var file = FileAccess.Open(Path, FileAccess.ModeFlags.Write);
 		file?.StoreString(Json.Stringify(data, "\t"));
-		GD.Print($"[Castle] layout saved to {Path}");
+		GD.Print($"[Layout] saved to {Path}");
 	}
 }

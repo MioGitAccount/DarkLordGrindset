@@ -6,6 +6,7 @@ public partial class MapView : Node2D
 {
 	public TerrainRenderer Terrain { get; private set; }
 	public ObjectLayer Objects { get; private set; }
+	public DetailLayer Details { get; private set; }
 	public MapData Data { get; private set; }
 	private Sprite2D _underlay;
 	private Paper _paper;
@@ -17,7 +18,11 @@ public partial class MapView : Node2D
 		Objects = new ObjectLayer { Name = "Objects" };
 		AddChild(Terrain);
 		AddChild(_underlay);
+		Details = new DetailLayer { Name = "Details" };
+		AddChild(Details);
 		AddChild(Objects);
+		Terrain.Changed += () => Details.TerrainChanged();
+		Objects.Changed += () => Details.Refresh();
 		Objects.Changed += () => Terrain.RefreshObjects();
 		_paper = new Paper { Name = "Paper" };
 		AddChild(_paper);
@@ -31,6 +36,7 @@ public partial class MapView : Node2D
 		if (Terrain == null)
 			return; // _Ready finishes the job
 		Terrain.SetMap(data);
+		Details.SetMap(data);
 		Objects.SetMap(data);
 		_paper.SetSize(data.Size);
 		UpdateUnderlay();

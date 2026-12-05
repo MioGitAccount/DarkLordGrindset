@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="UnitTemplate" load_steps=20 format=3 uid="uid://dljx6vov4otaf"]
+
+[ext_resource type="Script" path="res://game/units/BattleStats.cs" id="1_stats"]
+[ext_resource type="Script" path="res://game/units/UnitTemplate.cs" id="1_template"]
+[ext_resource type="Texture2D" uid="uid://p3esexaq7w2n" path="res://images/Units/darkLordIcon.png" id="2_icon"]
+[ext_resource type="AudioStream" uid="uid://djn8mnlxgewb" path="res://sound/unitSound/click2.ogg" id="3_sound"]
+[ext_resource type="SpriteFrames" uid="uid://b65niosqv0gko" path="res://images/Units/sprites/dark_lord_frames.tres" id="4_frames"]
+[ext_resource type="Script" path="res://game/units/SpecialAttributes.cs" id="9_attrs"]
+[ext_resource type="Resource" path="res://resources/skill_trees/dark_lord_skill_tree.tres" id="10_skills"]
+[ext_resource type="Texture2D" uid="uid://cdn0s86el0q14" path="res://images/Units/sprites/dark_lord_battle.png" id="11_battle"]
+[ext_resource type="Texture2D" uid="uid://cktx4hwuvi8ky" path="res://images/Units/sprites/dark_lord_attack_battle.png" id="12_attack"]
+[ext_resource type="Resource" uid="uid://bgbb4bi3gty6e" path="res://resources/dark_lord/blight.tres" id="g_blight"]
+[ext_resource type="Resource" uid="uid://daq6a0rk0632u" path="res://resources/dark_lord/eye_of_the_lord.tres" id="g_eye"]
+[ext_resource type="Resource" uid="uid://b3lyjluqv0is0" path="res://resources/dark_lord/haste.tres" id="g_haste"]
+[ext_resource type="Resource" uid="uid://cs4khw86uotu7" path="res://resources/dark_lord/recall.tres" id="g_recall"]
+[ext_resource type="Resource" uid="uid://dy0qcdb7xb5n0" path="res://resources/dark_lord/dark_tidings.tres" id="g_tidings"]
+[ext_resource type="Resource" uid="uid://bc6gux01tdkcw" path="res://resources/dark_lord/dread.tres" id="s_dread"]
+[ext_resource type="Resource" uid="uid://djip7u83lko2g" path="res://resources/dark_lord/hellfire.tres" id="s_hellfire"]
+[ext_resource type="Resource" uid="uid://co85ljm1lad6x" path="res://resources/dark_lord/dark_mending.tres" id="s_mending"]
+
+[sub_resource type="Resource" id="Resource_attrs"]
+script = ExtResource("9_attrs")
+Deadliness = 4
+Strength = 5
+Durability = 5
+Cleverness = 8
+Quickness = 2
+
+[sub_resource type="Resource" id="Resource_stats"]
+script = ExtResource("1_stats")
+attack = 4
+defence = 2
+health = 40
+maxHealth = 40
+mana = 0
+maxMana = 0
+initiative = 0
+rangeUnit = true
+
+[resource]
+script = ExtResource("1_template")
+Name = "Dark Lord"
+Level = 5
+Biome = 0
+ExtraBiomes = []
+Icon = ExtResource("2_icon")
+MapSprite = ExtResource("4_frames")
+BattleSprite = ExtResource("11_battle")
+BattleAttackSprite = ExtResource("12_attack")
+SpriteScale = 1.75
+BattleSink = 0.0
+BattleAttackLean = true
+AttackProjectileColor = Color(1, 0.4, 0.1, 1)
+SelectSound = ExtResource("3_sound")
+DefaultStats = SubResource("Resource_stats")
+Attributes = SubResource("Resource_attrs")
+SkillTree = ExtResource("10_skills")
+CombatPassives = []
+CombatAbilities = []
+IsDarkLord = true
+LordBattleSpells = [ExtResource("s_hellfire"), ExtResource("s_dread"), ExtResource("s_mending")]
+GlobalSpells = [ExtResource("g_eye"), ExtResource("g_tidings"), ExtResource("g_blight"), ExtResource("g_recall"), ExtResource("g_haste")]
+ManaPerTick = 0.2

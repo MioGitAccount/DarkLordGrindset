@@ -1,0 +1,106 @@
+[gd_resource type="Resource" script_class="SkillClass" load_steps=11 format=3 uid="uid://by88ohqphtvh0"]
+
+[ext_resource type="Script" path="res://game/units/skills/SkillClass.cs" id="1_class"]
+[ext_resource type="Script" path="res://game/units/skills/SkillDefinition.cs" id="2_skill"]
+[ext_resource type="Texture2D" uid="uid://c23hw1big2q8n" path="res://images/skills/lord_dread_2.png" id="icon_dread_2"]
+[ext_resource type="Texture2D" uid="uid://c6sen3pkpgr0h" path="res://images/skills/lord_unholy_renewal.png" id="icon_unholy_renewal"]
+[ext_resource type="Resource" uid="uid://hkg4sdmmsn58" path="res://resources/dark_lord/dread_2.tres" id="r0"]
+[ext_resource type="Resource" uid="uid://belwp7nbq81h5" path="res://resources/dark_lord/unholy_renewal.tres" id="r1"]
+
+[sub_resource type="Resource" id="Skill_lord_of_fear"]
+script = ExtResource("2_skill")
+Name = "Lord of Fear"
+Description = "His name alone makes enemies falter."
+Tier = 1
+Column = 1
+Cost = 1
+Requires = []
+BonusDeadliness = 1
+BonusStrength = 0
+BonusDurability = 0
+BonusCleverness = 0
+BonusQuickness = 0
+BonusAttack = 0
+BonusDefence = 0
+BonusHealth = 0
+BonusVision = 0.0
+BonusManaPerTick = 0.0
+FieldHealInterval = 0
+ExperienceBonus = 0.0
+ExperienceBonusAbilities = []
+
+[sub_resource type="Resource" id="Skill_terror"]
+script = ExtResource("2_skill")
+Name = "Terror"
+Description = "Dread becomes unbearable terror."
+Icon = ExtResource("icon_dread_2")
+Tier = 2
+Column = 1
+Cost = 1
+Requires = [SubResource("Skill_lord_of_fear")]
+BonusDeadliness = 0
+BonusStrength = 0
+BonusDurability = 0
+BonusCleverness = 0
+BonusQuickness = 0
+BonusAttack = 0
+BonusDefence = 0
+BonusHealth = 0
+BonusVision = 0.0
+GrantedLordSpell = ExtResource("r0")
+BonusManaPerTick = 0.0
+FieldHealInterval = 0
+ExperienceBonus = 0.0
+ExperienceBonusAbilities = []
+
+[sub_resource type="Resource" id="Skill_unholy_renewal"]
+script = ExtResource("2_skill")
+Name = "Unholy Renewal"
+Description = "Dark mending for every servant at once."
+Icon = ExtResource("icon_unholy_renewal")
+Tier = 3
+Column = 1
+Cost = 1
+Requires = [SubResource("Skill_terror")]
+BonusDeadliness = 0
+BonusStrength = 0
+BonusDurability = 0
+BonusCleverness = 0
+BonusQuickness = 0
+BonusAttack = 0
+BonusDefence = 0
+BonusHealth = 0
+BonusVision = 0.0
+GrantedLordSpell = ExtResource("r1")
+BonusManaPerTick = 0.0
+FieldHealInterval = 0
+ExperienceBonus = 0.0
+ExperienceBonusAbilities = []
+
+[sub_resource type="Resource" id="Skill_shadow_throne"]
+script = ExtResource("2_skill")
+Name = "Shadow Throne"
+Description = "From his throne he sees every battle as if he stood there."
+Tier = 4
+Column = 1
+Cost = 1
+Requires = [SubResource("Skill_unholy_renewal")]
+BonusDeadliness = 0
+BonusStrength = 0
+BonusDurability = 0
+BonusCleverness = 2
+BonusQuickness = 0
+BonusAttack = 0
+BonusDefence = 0
+BonusHealth = 0
+BonusVision = 0.0
+BonusManaPerTick = 0.0
+FieldHealInterval = 0
+ExperienceBonus = 0.0
+ExperienceBonusAbilities = []
+
+[resource]
+script = ExtResource("1_class")
+Name = "Dominion"
+Description = "Fear for his enemies, dark mending for his servants."
+Skills = [SubResource("Skill_lord_of_fear"), SubResource("Skill_terror"), SubResource("Skill_unholy_renewal"), SubResource("Skill_shadow_throne")]

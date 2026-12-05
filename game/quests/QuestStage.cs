@@ -80,7 +80,7 @@ public partial class QuestStage : Resource
 		return Math.Clamp(chance, MinChance, MaxChance);
 	}
 
-	// e.g. "DEA x0.7 + QUI x0.3 vs 6"
+	// e.g. "<deadliness icon> x0.7 + <quickness icon> x0.3 vs 6" (BBCode)
 	public string CheckText()
 	{
 		if (Kind == QuestStageKind.Battle)
@@ -90,8 +90,8 @@ public partial class QuestStage : Resource
 		{
 			float weight = Weight(i);
 			if (weight != 0)
-				parts.Add(Mathf.IsEqualApprox(weight, 1) ? SpecialAttributes.ShortNames[i]
-					: $"{SpecialAttributes.ShortNames[i]} x{weight.ToString("0.##", CultureInfo.InvariantCulture)}");
+				parts.Add(Mathf.IsEqualApprox(weight, 1) ? StatIcons.Bb(StatIcons.Attribute(i))
+					: StatIcons.Bb(StatIcons.Attribute(i), $"x{weight.ToString("0.##", CultureInfo.InvariantCulture)}"));
 		}
 		return $"{string.Join(" + ", parts)} vs {Difficulty.ToString("0.#", CultureInfo.InvariantCulture)}";
 	}

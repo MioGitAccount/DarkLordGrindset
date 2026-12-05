@@ -1,0 +1,132 @@
+[gd_resource type="Resource" script_class="SkillClass" load_steps=14 format=3 uid="uid://ch1ss7fee2x8a"]
+
+[ext_resource type="Script" path="res://game/units/skills/SkillClass.cs" id="1_class"]
+[ext_resource type="Script" path="res://game/units/skills/SkillDefinition.cs" id="2_skill"]
+[ext_resource type="Texture2D" uid="uid://iqm8b75g8g0p" path="res://images/skills/lord_firestorm.png" id="icon_firestorm"]
+[ext_resource type="Texture2D" uid="uid://bk2g4sdym0wll" path="res://images/skills/lord_hellfire_2.png" id="icon_hellfire_2"]
+[ext_resource type="Texture2D" uid="uid://dgdcfkcc2e16e" path="res://images/skills/lord_rain_of_ruin.png" id="icon_rain_of_ruin"]
+[ext_resource type="Resource" uid="uid://b5oq7g065et4k" path="res://resources/dark_lord/hellfire_2.tres" id="r0"]
+[ext_resource type="Resource" uid="uid://dnypit8jwdmte" path="res://resources/dark_lord/firestorm.tres" id="r1"]
+[ext_resource type="Resource" uid="uid://dnmouwqpk6c0i" path="res://resources/dark_lord/rain_of_ruin.tres" id="r2"]
+
+[sub_resource type="Resource" id="Skill_searing_will"]
+script = ExtResource("2_skill")
+Name = "Searing Will"
+Description = "His will alone makes the air burn."
+Tier = 1
+Column = 1
+Cost = 1
+Requires = []
+BonusDeadliness = 0
+BonusStrength = 0
+BonusDurability = 0
+BonusCleverness = 1
+BonusQuickness = 0
+BonusAttack = 0
+BonusDefence = 0
+BonusHealth = 0
+BonusVision = 0.0
+BonusManaPerTick = 0.0
+FieldHealInterval = 0
+ExperienceBonus = 0.0
+ExperienceBonusAbilities = []
+
+[sub_resource type="Resource" id="Skill_hellfire_2"]
+script = ExtResource("2_skill")
+Name = "Hellfire II"
+Description = "Hotter fire from the tower."
+Icon = ExtResource("icon_hellfire_2")
+Tier = 2
+Column = 1
+Cost = 1
+Requires = [SubResource("Skill_searing_will")]
+BonusDeadliness = 0
+BonusStrength = 0
+BonusDurability = 0
+BonusCleverness = 0
+BonusQuickness = 0
+BonusAttack = 0
+BonusDefence = 0
+BonusHealth = 0
+BonusVision = 0.0
+GrantedLordSpell = ExtResource("r0")
+BonusManaPerTick = 0.0
+FieldHealInterval = 0
+ExperienceBonus = 0.0
+ExperienceBonusAbilities = []
+
+[sub_resource type="Resource" id="Skill_firestorm"]
+script = ExtResource("2_skill")
+Name = "Firestorm"
+Description = "Fire rains on the whole enemy line."
+Icon = ExtResource("icon_firestorm")
+Tier = 3
+Column = 1
+Cost = 1
+Requires = [SubResource("Skill_hellfire_2")]
+BonusDeadliness = 0
+BonusStrength = 0
+BonusDurability = 0
+BonusCleverness = 0
+BonusQuickness = 0
+BonusAttack = 0
+BonusDefence = 0
+BonusHealth = 0
+BonusVision = 0.0
+GrantedLordSpell = ExtResource("r1")
+BonusManaPerTick = 0.0
+FieldHealInterval = 0
+ExperienceBonus = 0.0
+ExperienceBonusAbilities = []
+
+[sub_resource type="Resource" id="Skill_burning_hatred"]
+script = ExtResource("2_skill")
+Name = "Burning Hatred"
+Description = "Every spell burns with his hatred of the living."
+Tier = 4
+Column = 0
+Cost = 1
+Requires = [SubResource("Skill_firestorm")]
+BonusDeadliness = 2
+BonusStrength = 0
+BonusDurability = 0
+BonusCleverness = 0
+BonusQuickness = 0
+BonusAttack = 0
+BonusDefence = 0
+BonusHealth = 0
+BonusVision = 0.0
+BonusManaPerTick = 0.0
+FieldHealInterval = 0
+ExperienceBonus = 0.0
+ExperienceBonusAbilities = []
+
+[sub_resource type="Resource" id="Skill_rain_of_ruin"]
+script = ExtResource("2_skill")
+Name = "Rain of Ruin"
+Description = "The sky itself burns over his enemies."
+Icon = ExtResource("icon_rain_of_ruin")
+Tier = 5
+Column = 1
+Cost = 1
+Requires = [SubResource("Skill_firestorm")]
+BonusDeadliness = 0
+BonusStrength = 0
+BonusDurability = 0
+BonusCleverness = 0
+BonusQuickness = 0
+BonusAttack = 0
+BonusDefence = 0
+BonusHealth = 0
+BonusVision = 0.0
+GrantedLordSpell = ExtResource("r2")
+BonusManaPerTick = 0.0
+FieldHealInterval = 0
+ExperienceBonus = 0.0
+ExperienceBonusAbilities = []
+
+[resource]
+script = ExtResource("1_class")
+Name = "Hellfire"
+Description = "Fire called down from the tower onto any battlefield."
+Skills = [SubResource("Skill_searing_will"), SubResource("Skill_hellfire_2"), SubResource("Skill_firestorm"), SubResource("Skill_burning_hatred"), SubResource("Skill_rain_of_ruin")]

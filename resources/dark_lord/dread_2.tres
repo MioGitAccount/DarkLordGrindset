@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CombatAbility" load_steps=4 format=3 uid="uid://hkg4sdmmsn58"]
+
+[ext_resource type="Script" path="res://game/battle/CombatAbility.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://images/skills/lord_dread_2.png" id="icon_tex"]
+[ext_resource type="Resource" uid="uid://bc6gux01tdkcw" path="res://resources/dark_lord/dread.tres" id="rep"]
+
+[resource]
+script = ExtResource("1_script")
+Name = "Terror"
+Description = "Unbearable dread: every enemy gets -3 attack for its next 3 turns. 6 mana; ready again 3 rounds later."
+Icon = ExtResource("icon_tex")
+Kind = 7
+ManaCost = 6
+Cooldown = 3
+Amount = 3
+Duration = 3
+Initiative = 0
+PreventsHealing = false
+EmptyDamage = 3
+Replaces = ExtResource("rep")

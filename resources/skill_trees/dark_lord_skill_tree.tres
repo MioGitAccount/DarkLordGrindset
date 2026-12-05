@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillTree" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/units/skills/SkillTree.cs" id="1_tree"]
+[ext_resource type="Resource" path="res://resources/dark_lord/class_dark_lord.tres" id="main"]
+[ext_resource type="Resource" path="res://resources/dark_lord/class_hellfire.tres" id="hellfire"]
+[ext_resource type="Resource" path="res://resources/dark_lord/class_dominion.tres" id="dominion"]
+
+[resource]
+script = ExtResource("1_tree")
+Name = "Dark Lord"
+MainClass = ExtResource("main")
+SubClasses = [ExtResource("hellfire"), ExtResource("dominion")]
+Skills = []

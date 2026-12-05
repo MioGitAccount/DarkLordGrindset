@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CombatAbility" load_steps=3 format=3 uid="uid://co85ljm1lad6x"]
+
+[ext_resource type="Script" path="res://game/battle/CombatAbility.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://images/skills/lord_dark_mending.png" id="icon_tex"]
+
+[resource]
+script = ExtResource("1_script")
+Name = "Dark Mending"
+Description = "Black sorcery knits one of your units back together: 5 + his Cleverness/2 health. 4 mana; ready again 2 rounds later."
+Icon = ExtResource("icon_tex")
+Kind = 4
+ManaCost = 4
+Cooldown = 2
+Amount = 5
+Duration = 0
+Initiative = 0
+PreventsHealing = false
+EmptyDamage = 3

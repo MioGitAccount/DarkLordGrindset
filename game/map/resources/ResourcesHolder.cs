@@ -48,6 +48,19 @@ public partial class ResourcesHolder : Node2D
 		}
 	}
 
+	// How much faster than normal the resources grow back (the Dark Lord's Blight); 1 = normal
+	public float RegenMultiplier
+	{
+		get => _regenMultiplier;
+		set
+		{
+			_regenMultiplier = value;
+			foreach (var resource in _resources.Values)
+				resource.RegenMultiplier = value;
+		}
+	}
+	private float _regenMultiplier = 1f;
+
 	// Set by the field while one of its perks stops generation
 	public bool GenerationStopped
 	{

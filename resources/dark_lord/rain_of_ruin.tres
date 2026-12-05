@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CombatAbility" load_steps=4 format=3 uid="uid://dnmouwqpk6c0i"]
+
+[ext_resource type="Script" path="res://game/battle/CombatAbility.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://images/skills/lord_rain_of_ruin.png" id="icon_tex"]
+[ext_resource type="Resource" uid="uid://dnypit8jwdmte" path="res://resources/dark_lord/firestorm.tres" id="rep"]
+
+[resource]
+script = ExtResource("1_script")
+Name = "Rain of Ruin"
+Description = "The sky burns over the whole enemy line: spell attack 9 + his Deadliness + Cleverness/2 against half of each one's defence. 12 mana; ready again 4 rounds later."
+Icon = ExtResource("icon_tex")
+Kind = 2
+ManaCost = 12
+Cooldown = 4
+Amount = 9
+Duration = 0
+Initiative = 0
+PreventsHealing = false
+EmptyDamage = 3
+Replaces = ExtResource("rep")

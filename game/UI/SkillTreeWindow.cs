@@ -45,7 +45,7 @@ public partial class SkillTreeWindow : PanelContainer
 	private Control _inspectIcon;
 	private TextureRect _inspectTexture;
 	private Control _inspectRim;
-	private Label _detailEffects;
+	private RichTextLabel _detailEffects;
 	private Label _detailStatus;
 	private Button _learnButton;
 
@@ -150,8 +150,9 @@ void fragment() {
 		_detailClass = Wrapping("MutedLabel");
 		_detailClass.HorizontalAlignment = HorizontalAlignment.Center;
 		_detailInfo = Wrapping();
-		_detailEffects = Wrapping();
-		_detailEffects.AddThemeColorOverride("font_color", BrightGold);
+		// Rich: attribute and stat bonuses show as icons
+		_detailEffects = StatIcons.MakeLabel(14, BrightGold, wrap: true);
+		_detailEffects.CustomMinimumSize = new Vector2(InspectWidth - 12, 0);
 		_detailStatus = Wrapping("MutedLabel");
 		panel.AddChild(_detailName);
 		panel.AddChild(_detailClass);
@@ -309,7 +310,7 @@ void fragment() {
 		foreach (var skill in skills)
 		{
 			// A flat button takes the click; the disc, icon, rim and name are its children
-			var button = new Button
+			var button = new RichButton
 			{
 				Position = NodePosition(skill),
 				Size = _nodeSize,

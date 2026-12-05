@@ -13,7 +13,7 @@ public partial class MapEditor : Node2D
 {
 	public enum Layer { Terrain, Objects, Fields }
 	private enum TerrainTool { Brush, Fill, Polygon, Pick }
-	private enum ObjectTool { Place, Scatter, Select, Erase }
+	private enum ObjectTool { Place, Scatter, Details, Select, Erase }
 	private enum FieldTool { Select, Add, Connect, Delete }
 
 	private const int MaxUndo = 100;
@@ -402,7 +402,9 @@ public partial class MapEditor : Node2D
 		}
 		if (_painting)
 		{
-			if (_objectTool == ObjectTool.Scatter && !_strokeErases)
+			if (_objectTool == ObjectTool.Details)
+				FillDetailsAt(pos, _strokeErases);
+			else if (_objectTool == ObjectTool.Scatter && !_strokeErases)
 				ScatterAt(pos);
 			else
 				EraseObjectsAt(pos);
@@ -564,12 +566,13 @@ public partial class MapEditor : Node2D
 				}
 				else
 				{
-					var hit = _view.Objects.ObjectAt(pos);
+					var hit = _view.Objects.ObjectAt(pos, _view.Details.Visible);
 					if (hit != null)
 						RemoveObjects(new[] { hit });
 				}
 				break;
 			case ObjectTool.Scatter:
+			case ObjectTool.Details:
 			case ObjectTool.Erase:
 				PushUndo();
 				_painting = true;
@@ -577,7 +580,7 @@ public partial class MapEditor : Node2D
 				OnDrag(pos);
 				break;
 			case ObjectTool.Select:
-				_selectedObject = _view.Objects.ObjectAt(pos);
+				_selectedObject = _view.Objects.ObjectAt(pos, _view.Details.Visible);
 				StartDrag(pos, _selectedObject != null && left);
 				if (!left && _selectedObject != null)
 					DeleteSelection();
@@ -589,7 +592,7 @@ public partial class MapEditor : Node2D
 	private MapObject NewObject(Vector2 pos)
 	{
 		var type = MapCatalog.ObjectTypes[_objectType];
-		bool nature = type.Category == "Nature";
+		bool nature = type.Category == "Nature" || type.Flat;
 		return new MapObject
 		{
 			Type = _objectType,
@@ -605,7 +608,8 @@ public partial class MapEditor : Node2D
 		var type = MapCatalog.ObjectTypes[_objectType];
 		float spacing = (type.ScatterSpacing > 0 ? type.ScatterSpacing : type.Size * 0.8f) * _objectScale / _density;
 		int attempts = Math.Clamp((int)(_brushRadius * _brushRadius / (spacing * spacing) * 0.3f), 1, 30);
-		var nearby = _data.Objects.Where(o => MapData.V(o.Pos).DistanceTo(center) < _brushRadius + spacing).ToList();
+		// Ground details only keep their distance from other details, trees only from standing things
+		var nearby = _data.Objects.Where(o => ObjectLayer.IsFlat(o) == type.Flat && MapData.V(o.Pos).DistanceTo(center) < _brushRadius + spacing).ToList();
 		float minY = float.MaxValue, maxY = float.MinValue;
 		for (int i = 0; i < attempts; i++)
 		{
@@ -624,13 +628,36 @@ public partial class MapEditor : Node2D
 
 	private void EraseObjectsAt(Vector2 center)
 	{
-		var hits = _data.Objects.Where(o => MapData.V(o.Pos).DistanceTo(center) <= _brushRadius && (!_eraseOnlyType || o.Type == _objectType)).ToList();
+		// Hidden ground details are left alone
+		var hits = _data.Objects.Where(o => MapData.V(o.Pos).DistanceTo(center) <= _brushRadius && (!_eraseOnlyType || o.Type == _objectType)
+			&& (_view.Details.Visible || !ObjectLayer.IsFlat(o))).ToList();
 		if (hits.Count > 0)
 		{
 			foreach (var o in hits)
 				_data.Objects.Remove(o);
 			_view.Objects.Refresh(center.Y - _brushRadius, center.Y + _brushRadius);
 		}
+	}
+
+	// Details brush: the ground under the brush gets the details that suit its terrain (replacing
+	// the details already there), or with erase just loses its details
+	private void FillDetailsAt(Vector2 center, bool erase)
+	{
+		_data.Objects.RemoveAll(o => ObjectLayer.IsFlat(o) && MapData.V(o.Pos).DistanceTo(center) <= _brushRadius);
+		if (!erase)
+			_data.Objects.AddRange(_view.Details.Generate(center, _brushRadius));
+		_view.Objects.Refresh(center.Y - _brushRadius, center.Y + _brushRadius);
+	}
+
+	// Whole map at once (Details tool buttons)
+	private void FillAllDetails(bool erase)
+	{
+		PushUndo();
+		_data.Objects.RemoveAll(ObjectLayer.IsFlat);
+		if (!erase)
+			_data.Objects.AddRange(_view.Details.Generate(Vector2.Zero, float.PositiveInfinity));
+		_view.Objects.Refresh();
+		SetStatus(erase ? "Removed all ground details" : $"Filled the map with {_data.Objects.Count(ObjectLayer.IsFlat)} ground details");
 	}
 
 	private void RemoveObjects(IEnumerable<MapObject> objects)
@@ -841,7 +868,7 @@ public partial class MapEditor : Node2D
 			case Layer.Objects:
 				if (_objectTool == ObjectTool.Place)
 					ObjectArt.Draw(ci, new MapObject { Type = _objectType, Pos = MapData.P(mouse), Scale = _objectScale }, 0.55f);
-				else if (_objectTool is ObjectTool.Scatter or ObjectTool.Erase)
+				else if (_objectTool is ObjectTool.Scatter or ObjectTool.Details or ObjectTool.Erase)
 					ci.DrawArc(mouse, _brushRadius, 0, Mathf.Tau, 64, _objectTool == ObjectTool.Erase || _strokeErases ? new Color(1, 0.4f, 0.3f) : Accent, 1.5f * px, true);
 				if (_selectedObject != null)
 				{

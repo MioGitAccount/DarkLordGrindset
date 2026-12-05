@@ -11,6 +11,8 @@ public partial class FieldInfoPanel : PanelContainer
 	public event Action<unit> UnitClicked;
 	// The "Enter castle" button of a castle field
 	public event Action<Castle> CastleRequested;
+	// The "Enter village" button of a village field
+	public event Action<Village> VillageRequested;
 	// A quest button of the field was clicked
 	public event Action<Quest> QuestRequested;
 
@@ -69,7 +71,13 @@ public partial class FieldInfoPanel : PanelContainer
 		perksRow.AddChild(_perksLabel);
 		// Shown on fields with the Castle perk; opens the build window
 		_castleButton = new Button { Name = "CastleButton", Text = "Enter castle", FocusMode = FocusModeEnum.None, SizeFlagsVertical = SizeFlags.ShrinkCenter };
-		_castleButton.Pressed += () => CastleRequested?.Invoke(_field?.Castle);
+		_castleButton.Pressed += () =>
+		{
+			if (_field?.Castle != null)
+				CastleRequested?.Invoke(_field.Castle);
+			else if (_field?.Village != null)
+				VillageRequested?.Invoke(_field.Village);
+		};
 		perksRow.AddChild(_castleButton);
 		ResourcesRow.GetParent().AddChild(perksRow);
 		ResourcesRow.GetParent().MoveChild(perksRow, ResourcesRow.GetIndex() + 1);
@@ -125,12 +133,18 @@ public partial class FieldInfoPanel : PanelContainer
 
 	private void Refresh()
 	{
-		TitleLabel.Text = (_field.type?.Name ?? _field.Name) + (_field.IsPlayerOwned ? " (yours)" : InSight ? "" : " (last seen)");
-		_castleButton.Visible = _field.Castle != null;
+		string name = _field.Village != null ? $"{_field.Village.Name} ({_field.type?.Name})" : _field.type?.Name ?? _field.Name;
+		TitleLabel.Text = name + (_field.IsPlayerOwned ? " (yours)" : InSight ? "" : " (last seen)");
+		_castleButton.Visible = _field.Castle != null || _field.Village != null;
 		if (_field.Castle != null)
 		{
 			_castleButton.Text = "Enter castle";
 			_castleButton.TooltipText = $"Tower {_field.Castle.TowerLevel}";
+		}
+		else if (_field.Village != null)
+		{
+			_castleButton.Text = $"Enter village ({_field.Village.InfluenceShown})";
+			_castleButton.TooltipText = $"Your influence: {_field.Village.InfluenceShown}/100" + (_field.Village.GuardsStandDown ? " - the guards stand down" : "");
 		}
 		RefreshResources();
 		RefreshPerks();
@@ -216,7 +230,7 @@ public partial class FieldInfoPanel : PanelContainer
 		UIText.ClearChildren(NeutralUnitsRow);
 		var neutrals = InSight ? _field.presentNeutralUnits : _field.LastSeenNeutrals;
 		bool any = neutrals != null && neutrals.Count > 0;
-		_neutralHeader.Text = (InSight ? "Hostiles" : "Hostiles (last seen)") + (any ? $": {neutrals.Count}" : ": none");
+		_neutralHeader.Text = (_field.Village?.GuardsStandDown == true ? "Guards (stand down)" : InSight ? "Hostiles" : "Hostiles (last seen)") + (any ? $": {neutrals.Count}" : ": none");
 		if (!any)
 			return;
 

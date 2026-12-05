@@ -51,6 +51,22 @@ public partial class BattleScreen : Control
 	private readonly Dictionary<Combatant, BattleFighterView> _views = new();
 	private Combatant _selected;
 	private CombatAbility _armedAbility;
+
+	// --- The Dark Lord's spell bar (see DarkLord) ---
+	// Casts his battle spells: his own combatant when he fights here, otherwise a copy outside the slots
+	private Combatant _lordCaster;
+	// That copy, shown faintly above the battlefield while he casts from his tower
+	private BattleFighterView _lordGhost;
+	// A spell picked on the bar, waiting for a click on its target
+	private CombatAbility _armedLordSpell;
+	// Spells cast before the next turn, in order (Mana is paid when they go off)
+	private readonly List<(CombatAbility Spell, Combatant Target)> _lordQueue = new();
+	// Rounds until each spell is ready again
+	private readonly Dictionary<CombatAbility, int> _lordCooldowns = new();
+	private int _lordRound;
+	private VBoxContainer _lordBox;
+	private Label _lordLabel;
+	private HBoxContainer _lordRow;
 	// Move was pressed: the next click on one of your positions queues the selected unit's move
 	private bool _armingMove;
 	private Combatant _activeActor;
@@ -83,13 +99,13 @@ public partial class BattleScreen : Control
 	private HBoxContainer _bench;
 	private Control _benchBox;
 	private Control _orderBox;
-	private Label _orderLabel;
+	private RichTextLabel _orderLabel;
 	private HBoxContainer _abilityRow;
 	private Label _log;
 	private readonly List<string> _logLines = new();
 	private PanelContainer _resultPanel;
 	private Label _resultTitle;
-	private Label _resultText;
+	private RichTextLabel _resultText;
 
 	public override void _Ready()
 	{
@@ -175,12 +191,22 @@ public partial class BattleScreen : Control
 		// Fighting: orders for the selected unit
 		var orderBox = new VBoxContainer();
 		_orderBox = orderBox;
-		_orderLabel = new Label();
+		_orderLabel = StatIcons.MakeLabel(14); // stats as icons
 		_abilityRow = new HBoxContainer();
 		_abilityRow.AddThemeConstantOverride("separation", 6);
 		orderBox.AddChild(_orderLabel);
 		orderBox.AddChild(_abilityRow);
 		left.AddChild(orderBox);
+
+		// Fighting: the Dark Lord's spells, cast from his tower into this battle
+		_lordBox = new VBoxContainer { Visible = false };
+		_lordLabel = new Label();
+		_lordLabel.AddThemeColorOverride("font_color", new Color(1f, 0.6f, 0.35f));
+		_lordRow = new HBoxContainer();
+		_lordRow.AddThemeConstantOverride("separation", 6);
+		_lordBox.AddChild(_lordLabel);
+		_lordBox.AddChild(_lordRow);
+		left.AddChild(_lordBox);
 
 		_log = new Label
 		{
@@ -202,7 +228,8 @@ public partial class BattleScreen : Control
 		_resultTitle = new Label { HorizontalAlignment = HorizontalAlignment.Center };
 		_resultTitle.LabelSettings = new LabelSettings { FontSize = 30, FontColor = Gold, OutlineSize = 4, OutlineColor = Colors.Black };
 		box.AddChild(_resultTitle);
-		_resultText = new Label { CustomMinimumSize = new Vector2(340, 0), AutowrapMode = TextServer.AutowrapMode.WordSmart };
+		_resultText = StatIcons.MakeLabel(14, wrap: true); // loot and health show stat icons
+		_resultText.CustomMinimumSize = new Vector2(340, 0);
 		box.AddChild(_resultText);
 		box.AddChild(MakeButton("Return to map", FinishAndClose));
 	}
@@ -225,6 +252,8 @@ public partial class BattleScreen : Control
 			reason = "None of your units stand on this field";
 		else if (!battleField.presentNeutralUnits.Any(n => (n.GetEffectiveStats()?.health ?? 0) > 0))
 			reason = "No enemies on this field";
+		else if (battleField.Village?.GuardsStandDown == true)
+			reason = $"The guards of {battleField.Village.Name} stand down: your influence is {battleField.Village.InfluenceShown} (75+)";
 		return reason == "";
 	}
 
@@ -241,7 +270,10 @@ public partial class BattleScreen : Control
 	{
 		if (quest?.Field == null || quest.Agents.Count == 0 || quest.Enemies.Count == 0)
 			return;
-		Open(quest.Field, quest.Agents, quest.Enemies, onFinished);
+		var players = quest.Agents.AsEnumerable();
+		if (DarkLord.IsAlive && DarkLord.Unit.currentField == quest.Field && !quest.Agents.Contains(DarkLord.Unit))
+			players = players.Append(DarkLord.Unit);
+		Open(quest.Field, players, quest.Enemies, onFinished);
 		_sim.Arena = quest.Definition.Arena;
 		_title.Text = $"{quest.Title} - {quest.CurrentStage?.Name}";
 	}
@@ -261,10 +293,19 @@ public partial class BattleScreen : Control
 			if ((neutral.GetEffectiveStats()?.health ?? 0) > 0)
 				_allEnemies.Add(Combatant.FromNeutral(neutral));
 
+		// The Dark Lord always takes a place in a battle at his castle
+		var lord = _playerUnits.FirstOrDefault(c => IsInstanceValid(c.PlayerUnit) && c.PlayerUnit.IsDarkLord);
+		if (lord != null)
+		{
+			_playerUnits.Remove(lord);
+			_playerUnits.Insert(0, lord);
+		}
+
 		_sim = new BattleSimulation(_allEnemies) { AutoCastPlayerAbilities = AutoCastPlayerAbilities };
 		BattleFormation.AutoPlace(_sim.PlayerSlots, _playerUnits.Take(BattleFormation.SlotCount));
 		foreach (var combatant in _sim.All)
 			AddView(combatant);
+		SetUpLord(lord);
 
 		_phase = Phase.Positioning;
 		_title.Text = $"Battle - {battleField.type?.Name ?? battleField.Name}";
@@ -294,6 +335,14 @@ public partial class BattleScreen : Control
 		foreach (var view in _views.Values)
 			view.QueueFree();
 		_views.Clear();
+		if (_lordGhost != null)
+			_lordGhost.QueueFree();
+		_lordGhost = null;
+		_lordCaster = null;
+		_armedLordSpell = null;
+		_lordQueue.Clear();
+		_lordCooldowns.Clear();
+		_lordRound = 0;
 		_playerUnits.Clear();
 		_allEnemies.Clear();
 		_logLines.Clear();
@@ -342,6 +391,13 @@ public partial class BattleScreen : Control
 		foreach (var (combatant, view) in _views)
 			if (combatant.Slot >= 0)
 				view.Position = HomePosition(combatant);
+		if (_lordGhost != null)
+		{
+			// In the empty middle between the two sides, halfway down
+			float top = _topBar.Size.Y + BattleFighterView.Feet.Y + 6;
+			float bottom = Size.Y - _bottomBar.Size.Y - 20;
+			_lordGhost.Position = new Vector2(Size.X / 2, (top + bottom) / 2) - BattleFighterView.Feet;
+		}
 		SortFighters();
 		_resultPanel.ResetSize();
 		_resultPanel.Position = (Size - _resultPanel.Size) / 2;
@@ -481,7 +537,7 @@ public partial class BattleScreen : Control
 		var waiting = _playerUnits.Where(c => c.Slot < 0).ToList();
 		foreach (var combatant in waiting)
 		{
-			var button = new Button
+			var button = new RichButton
 			{
 				Text = combatant.Name,
 				Icon = combatant.Icon,
@@ -490,7 +546,7 @@ public partial class BattleScreen : Control
 				ToggleMode = true,
 				ButtonPressed = combatant == _selected,
 				FocusMode = FocusModeEnum.None,
-				TooltipText = $"HP {combatant.Health}/{combatant.MaxHealth}   ATK {combatant.Attack}   DEF {combatant.Defence}\nClick, then click a position",
+				TooltipText = $"{BattleFighterView.CombatStats(combatant)}\nClick, then click a position",
 			};
 			button.AddThemeConstantOverride("icon_max_width", 36);
 			// Deferred: the refresh rebuilds this row, button included
@@ -610,6 +666,7 @@ public partial class BattleScreen : Control
 
 	// Fighter views ignore the mouse, so their tooltips are shown from here
 	public override string _GetTooltip(Vector2 atPosition) => FighterAt(atPosition)?.TooltipText ?? "";
+	public override GodotObject _MakeCustomTooltip(string forText) => StatIcons.RichTooltip(forText);
 
 	public override void _UnhandledInput(InputEvent @event)
 	{
@@ -644,6 +701,18 @@ public partial class BattleScreen : Control
 		}
 		if (_phase != Phase.Planning && _phase != Phase.Fighting)
 			return;
+		if (_armedLordSpell != null)
+		{
+			if (button == MouseButton.Right)
+				_armedLordSpell = null;
+			else if (_sim.ValidTargets(_lordCaster, _armedLordSpell).Contains(clicked))
+			{
+				QueueLordSpell(_armedLordSpell, clicked);
+				_armedLordSpell = null;
+			}
+			RefreshAll();
+			return;
+		}
 		if (button == MouseButton.Right)
 		{
 			Select(null);
@@ -768,8 +837,7 @@ public partial class BattleScreen : Control
 		var target = _sim.PlannedTarget(unit);
 		string targetText = target == null ? "nobody in reach"
 			: target.Name + (unit.OrderedTarget == target ? " (your order)" : " (closest)");
-		_orderLabel.Text = $"{unit.Name}   HP {unit.Health}/{unit.MaxHealth}   ATK {_sim.EffectiveAttack(unit)}   DEF {unit.Defence}"
-			+ (unit.MaxMana > 0 ? $"   MP {unit.Mana}/{unit.MaxMana}" : "") + $"   -   attacks {targetText}";
+		_orderLabel.Text = $"{unit.Name}   {BattleFighterView.CombatStats(unit, _sim.EffectiveAttack(unit))}   -   attacks {targetText}";
 
 		bool moving = unit.QueuedMove >= 0;
 		var move = new Button
@@ -791,16 +859,18 @@ public partial class BattleScreen : Control
 		{
 			string why = _sim.WhyCantUse(unit, ability);
 			bool queued = unit.QueuedAbility == ability;
-			var button = new Button
+			var button = new RichButton
 			{
-				Text = ability.Name + (ability.ManaCost > 0 ? $" ({ability.ManaCost} MP)" : "") + (queued ? " - queued" : ""),
+				Text = ability.Icon != null ? "" : ability.Name + (queued ? " - queued" : ""),
 				Icon = ability.Icon,
+				ExpandIcon = true,
 				ToggleMode = true,
 				ButtonPressed = queued || _armedAbility == ability,
 				Disabled = why != "" && !queued,
 				FocusMode = FocusModeEnum.None,
-				CustomMinimumSize = new Vector2(0, 34),
-				TooltipText = ability.Description + (why != "" ? $"\n{why}" : queued ? "\nClick to cancel" : ""),
+				CustomMinimumSize = ability.Icon != null ? new Vector2(44, 44) : new Vector2(0, 34),
+				TooltipText = ability.Name + (ability.ManaCost > 0 ? $"   {StatIcons.Bb(Stat.Mana, ability.ManaCost)}" : "") + (queued ? " - queued" : "")
+					+ "\n" + ability.Description + (why != "" ? $"\n{why}" : queued ? "\nClick to cancel" : ""),
 			};
 			button.Pressed += () => Callable.From(() => OnAbilityPressed(ability)).CallDeferred();
 			_abilityRow.AddChild(button);
@@ -828,7 +898,9 @@ public partial class BattleScreen : Control
 		_hint.Text = HintText();
 
 		var reachable = new HashSet<Combatant>();
-		if (fighting && _selected != null && _selected.IsAlive)
+		if (fighting && _armedLordSpell != null && _lordCaster != null)
+			reachable.UnionWith(_sim.ValidTargets(_lordCaster, _armedLordSpell));
+		else if (fighting && _selected != null && _selected.IsAlive)
 			reachable.UnionWith(_armedAbility != null ? _sim.ValidTargets(_selected, _armedAbility) : _sim.ReachableTargets(_selected));
 		foreach (var (combatant, view) in _views)
 		{
@@ -847,6 +919,7 @@ public partial class BattleScreen : Control
 			RefreshBench();
 		else
 			RefreshOrders();
+		RefreshLordSpells();
 		RefreshTurnStrip();
 		QueueRedraw();
 	}
@@ -862,6 +935,8 @@ public partial class BattleScreen : Control
 					: $"Click a position for {_selected.Name}.") + bench;
 			case Phase.Planning:
 			case Phase.Fighting:
+				if (_armedLordSpell != null)
+					return $"Pick a target for the Dark Lord's {_armedLordSpell.Name} (right-click to cancel)";
 				if (_armingMove && _selected != null)
 					return $"Click the position {_selected.Name} should move to (an ally there swaps places)";
 				if (_armedAbility != null)
@@ -930,7 +1005,17 @@ public partial class BattleScreen : Control
 		await PlanningCountdown(battleId);
 		while (battleId == _battleId)
 		{
+			await CastLordSpells(battleId);
+			if (battleId != _battleId)
+				return;
 			var actor = _sim.NextActor();
+			if (_sim.Round != _lordRound)
+			{
+				_lordRound = _sim.Round;
+				foreach (var spell in _lordCooldowns.Keys.ToList())
+					if (--_lordCooldowns[spell] <= 0)
+						_lordCooldowns.Remove(spell);
+			}
 			if (actor == null)
 			{
 				if (_sim.SideDefeated(BattleSide.Enemy) && _sim.HasMoreWaves)
@@ -1027,6 +1112,161 @@ public partial class BattleScreen : Control
 		_speedButton.Text = $"Speed {_speed}x";
 		foreach (var view in _views.Values)
 			view.SetAnimationSpeed(Pace);
+		_lordGhost?.SetAnimationSpeed(Pace);
+	}
+
+	// --- The Dark Lord's spells ------------------------------------------------
+
+	private void SetUpLord(Combatant present)
+	{
+		_lordCaster = present ?? (DarkLord.IsAlive ? Combatant.FromUnit(DarkLord.Unit) : null);
+		if (_lordCaster == null || present != null)
+			return;
+		_lordGhost = new BattleFighterView(_lordCaster) { Ghost = true, Visible = false };
+		_fighters.AddChild(_lordGhost);
+		_lordGhost.SetAnimationSpeed(Pace);
+	}
+
+	private bool LordCanCast => _lordCaster != null && _lordCaster.IsAlive && DarkLord.IsAlive;
+
+	private int ReservedLordMana => _lordQueue.Sum(queued => queued.Spell.ManaCost);
+
+	// Empty when the spell can be queued now
+	private string WhyLordCantCast(CombatAbility spell)
+	{
+		if (!LordCanCast)
+			return "The Dark Lord has fallen";
+		if (_lordCooldowns.GetValueOrDefault(spell) > 0)
+			return $"Ready in {_lordCooldowns[spell]} round{(_lordCooldowns[spell] == 1 ? "" : "s")}";
+		if (PlayerResources.Get(ResourceType.Mana) - ReservedLordMana < spell.ManaCost)
+			return $"Needs {spell.ManaCost} mana (you have {(int)PlayerResources.Get(ResourceType.Mana) - ReservedLordMana})";
+		return "";
+	}
+
+	private void RefreshLordSpells()
+	{
+		UIText.ClearChildren(_lordRow);
+		bool fighting = _phase == Phase.Planning || _phase == Phase.Fighting;
+		var spells = DarkLord.BattleSpells.ToList();
+		_lordBox.Visible = fighting && LordCanCast && spells.Count > 0;
+		if (!_lordBox.Visible)
+			return;
+		int mana = (int)PlayerResources.Get(ResourceType.Mana);
+		int reserved = ReservedLordMana;
+		_lordLabel.Text = $"Dark Lord's spells   -   Mana {mana}" + (reserved > 0 ? $" ({reserved} for queued spells)" : "");
+		foreach (var spell in spells)
+		{
+			bool queued = _lordQueue.Any(q => q.Spell == spell);
+			string why = queued ? "" : WhyLordCantCast(spell);
+			int cooldown = _lordCooldowns.GetValueOrDefault(spell);
+			var button = new RichButton
+			{
+				// Just the painted icon; the name shows on hover (text only for a spell without art)
+				Text = spell.Icon != null ? "" : spell.Name + (queued ? " - queued" : cooldown > 0 ? $" - {cooldown}" : ""),
+				Icon = spell.Icon,
+				ExpandIcon = true,
+				ToggleMode = true,
+				ButtonPressed = queued || _armedLordSpell == spell,
+				Disabled = why != "",
+				FocusMode = FocusModeEnum.None,
+				CustomMinimumSize = spell.Icon != null ? new Vector2(44, 44) : new Vector2(0, 34),
+				TooltipText = $"{spell.Name}   {StatIcons.Bb(Stat.Mana, spell.ManaCost)}" + (queued ? " - queued" : cooldown > 0 ? $" - ready in {cooldown}" : "")
+					+ "\n" + spell.Description + "\nCast from the tower before the next turn, paid from your Mana."
+					+ (why != "" ? $"\n{why}" : queued ? "\nClick to cancel" : ""),
+			};
+			button.Pressed += () => Callable.From(() => OnLordSpellPressed(spell)).CallDeferred();
+			_lordRow.AddChild(button);
+		}
+	}
+
+	private void OnLordSpellPressed(CombatAbility spell)
+	{
+		int queuedAt = _lordQueue.FindIndex(q => q.Spell == spell);
+		_armingMove = false;
+		_armedAbility = null;
+		if (queuedAt >= 0)
+		{
+			_lordQueue.RemoveAt(queuedAt);
+			_armedLordSpell = null;
+		}
+		else if (spell.NeedsTarget)
+			_armedLordSpell = _armedLordSpell == spell ? null : spell;
+		else
+		{
+			_armedLordSpell = null;
+			QueueLordSpell(spell, null);
+		}
+		RefreshAll();
+	}
+
+	private void QueueLordSpell(CombatAbility spell, Combatant target)
+	{
+		if (WhyLordCantCast(spell) != "")
+			return;
+		_lordQueue.Add((spell, target));
+		Log($"The Dark Lord will cast {spell.Name}" + (target != null ? $" {(spell.TargetsAlly ? "on" : "at")} {target.Name}" : "") + " before the next turn");
+	}
+
+	// Everything queued goes off now, one spell after another
+	private async Task CastLordSpells(int battleId)
+	{
+		while (_lordQueue.Count > 0 && battleId == _battleId)
+		{
+			var (spell, target) = _lordQueue[0];
+			_lordQueue.RemoveAt(0);
+			if (!LordCanCast || _sim.SideDefeated(BattleSide.Enemy))
+				continue;
+			if (!DarkLord.PayForBattleSpell(spell))
+			{
+				Log($"Not enough mana for the Dark Lord's {spell.Name}");
+				continue;
+			}
+			var events = _sim.CastFromAfar(_lordCaster, spell, target);
+			if (events.Count == 0)
+			{
+				PlayerResources.Add(ResourceType.Mana, spell.ManaCost); // nobody to cast it at
+				continue;
+			}
+			if (spell.Cooldown > 0)
+				_lordCooldowns[spell] = spell.Cooldown;
+			RefreshAll();
+			await ShowLordGhost(true, spell);
+			foreach (var battleEvent in events)
+			{
+				Log(battleEvent.Message);
+				await Animate(battleEvent, battleId);
+				if (battleId != _battleId)
+					return;
+			}
+			await ShowLordGhost(false, spell);
+			foreach (var (combatant, view) in _views)
+				view.ShownHealth = combatant.Health;
+			RefreshAll();
+			await Wait(TurnPause, battleId);
+		}
+	}
+
+	// Fades the Dark Lord in above the battle (only when he isn't fighting in it)
+	private async Task ShowLordGhost(bool show, CombatAbility spell)
+	{
+		if (_lordGhost == null)
+			return;
+		if (show)
+		{
+			Layout();
+			_lordGhost.Modulate = new Color(1f, 0.85f, 0.8f, 0f);
+			_lordGhost.Visible = true;
+			_fighters.MoveChild(_lordGhost, -1);
+			Popup(_lordGhost, "THE DARK LORD", new Color(1f, 0.45f, 0.2f), 16);
+			if (spell.Kind == CombatAbilityKind.Firebolt)
+				Popup(_lordGhost, spell.Name.ToUpper() + "!", FireColor, 22, 0.2f);
+		}
+		var tween = _lordGhost.CreateTween();
+		tween.SetSpeedScale(Pace);
+		tween.TweenProperty(_lordGhost, "modulate:a", show ? 0.85f : 0f, 0.35);
+		await ToSignal(tween, Tween.SignalName.Finished);
+		if (!show)
+			_lordGhost.Visible = false;
 	}
 
 	// --- Animations ----------------------------------------------------------
@@ -1034,7 +1274,12 @@ public partial class BattleScreen : Control
 	private async Task Animate(BattleEvent battleEvent, int battleId)
 	{
 		if (!_views.TryGetValue(battleEvent.Actor, out var actorView))
-			return;
+		{
+			// The Dark Lord casting from his tower
+			if (battleEvent.Actor != _lordCaster || _lordGhost == null)
+				return;
+			actorView = _lordGhost;
+		}
 		switch (battleEvent)
 		{
 			case HitEvent hit:
@@ -1049,7 +1294,7 @@ public partial class BattleScreen : Control
 				bool taunt = buff.Ability.Kind == CombatAbilityKind.Taunt;
 				bool fortify = buff.Ability.Kind == CombatAbilityKind.Fortify;
 				Color buffColor = curse ? CurseColor : regrowth ? HealColor : taunt ? TauntColor : Gold;
-				string effect = buff.Effect != "" ? buff.Effect : curse ? $"-{buff.Ability.Amount} ATK" : regrowth ? $"+{buff.Ability.Amount} HP/turn" : taunt ? "Taunted!" : fortify ? $"+{buff.Ability.Amount} DEF" : $"+{buff.Ability.Amount} ATK";
+				string effect = buff.Effect != "" ? buff.Effect : curse ? StatIcons.Bb(Stat.Attack, $"-{buff.Ability.Amount}", 18) : regrowth ? StatIcons.Bb(Stat.Health, $"+{buff.Ability.Amount}", 18) + "/turn" : taunt ? "Taunted!" : fortify ? StatIcons.Bb(Stat.Defence, $"+{buff.Ability.Amount}", 18) : StatIcons.Bb(Stat.Attack, $"+{buff.Ability.Amount}", 18);
 				Popup(actorView, buff.Ability.Name.ToUpper() + "!", buffColor, 22);
 				actorView.PlayAttack();
 				await actorView.Pulse(Pace);
@@ -1243,6 +1488,8 @@ public partial class BattleScreen : Control
 	private static Color ProjectileColor(HitEvent hit) => hit.Ability?.Kind switch
 	{
 		null or CombatAbilityKind.AimedShot => hit.Actor.ProjectileColor,
+		// The Dark Lord's Hellfire burns in his own colour
+		CombatAbilityKind.Firebolt when hit.Actor.PlayerUnit?.IsDarkLord == true => FireColor,
 		CombatAbilityKind.Fireball => FireColor,
 		CombatAbilityKind.Blizzard => FrostColor,
 		CombatAbilityKind.ManaSteal => ManaColor,
@@ -1306,10 +1553,10 @@ public partial class BattleScreen : Control
 		target.ShownHealth = hit.Target.Health;
 		if (hit.ManaStolen > 0)
 		{
-			Popup(target, $"-{hit.ManaStolen} MP", ManaColor, 22);
+			Popup(target, StatIcons.Bb(Stat.Mana, $"-{hit.ManaStolen}", 24), ManaColor, 22);
 			if (_views.TryGetValue(hit.Actor, out var casterView))
 			{
-				Popup(casterView, $"+{hit.ManaStolen} MP", ManaColor, 18, 0.2f);
+				Popup(casterView, StatIcons.Bb(Stat.Mana, $"+{hit.ManaStolen}", 20), ManaColor, 18, 0.2f);
 				casterView.Refresh();
 			}
 		}
@@ -1349,8 +1596,12 @@ public partial class BattleScreen : Control
 
 	private void Popup(BattleFighterView over, string text, Color color, int size, float delay = 0)
 	{
-		var label = new Label { Text = text, HorizontalAlignment = HorizontalAlignment.Center, MouseFilter = MouseFilterEnum.Ignore };
-		label.LabelSettings = new LabelSettings { FontSize = size, FontColor = color, OutlineSize = 5, OutlineColor = Colors.Black };
+		// Rich text: buffs and mana show as stat icons
+		var label = new RichTextLabel { BbcodeEnabled = true, Text = $"[center]{text}[/center]", ScrollActive = false, MouseFilter = MouseFilterEnum.Ignore };
+		label.AddThemeFontSizeOverride("normal_font_size", size);
+		label.AddThemeColorOverride("default_color", color);
+		label.AddThemeConstantOverride("outline_size", 5);
+		label.AddThemeColorOverride("font_outline_color", Colors.Black);
 		label.Size = new Vector2(220, 40);
 		label.Position = over.Position + new Vector2(BattleFighterView.ViewSize.X / 2 - 110, 30);
 		label.Modulate = delay > 0 ? Colors.Transparent : Colors.White;
@@ -1399,7 +1650,7 @@ public partial class BattleScreen : Control
 		var lines = new List<string> { $"Enemies slain: {killed.Count} of {_allEnemies.Count}" };
 		foreach (var combatant in fought)
 			lines.Add(combatant.IsAlive
-				? $"{combatant.Name}: {combatant.Health}/{combatant.MaxHealth} HP" + (experience > 0 ? $", +{experience} XP" : "")
+				? $"{combatant.Name}: {StatIcons.Bb(Stat.Health, $"{combatant.Health}/{combatant.MaxHealth}")}" + (experience > 0 ? $"  {StatIcons.Bb(Stat.Experience, $"+{experience}")}" : "")
 				: $"{combatant.Name} has fallen");
 		// Clearing a field's guards wins what they sat on (see field.ClaimLoot)
 		if (Won && _onFinished == null && _field != null)

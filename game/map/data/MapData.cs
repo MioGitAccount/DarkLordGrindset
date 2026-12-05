@@ -169,6 +169,9 @@ public class MapData
 			foreach (var perk in f.Perks ?? new())
 				if (!MapCatalog.PerkNames.Contains(perk))
 					problems.Add($"field {f.Id}: unknown perk '{perk}'");
+			foreach (var b in f.Village?.Buildings ?? new())
+				if (!string.IsNullOrEmpty(b) && global::Village.LoadBuilding(b) == null)
+					problems.Add($"field {f.Id}: unknown village building '{b}'");
 			foreach (var n in f.Neutrals ?? new())
 				if (MapCatalog.LoadUnitTemplate(n.Template) == null)
 					problems.Add($"field {f.Id}: unknown unit template '{n.Template}'");
@@ -230,6 +233,18 @@ public class FieldData
 	// Castle fields only: which faction bases stand at the start ("Chaos", "Stronghold",
 	// "DarkHumans", "Undead"); null = all of them
 	public List<string> Factions { get; set; }
+	// Village fields only: name, size and buildings (see docs/VILLAGES_DESIGN.md); null = all random
+	public VillageData Village { get; set; }
+}
+
+// A village's setup in the map file. Anything left out is rolled at game start.
+public class VillageData
+{
+	public string Name { get; set; }
+	// "small" (4 spaces) or "large" (6); null = random
+	public string Size { get; set; }
+	// One entry per space: a file in resources/village_buildings without .tres, "" = empty; null = random fill
+	public List<string> Buildings { get; set; }
 }
 
 public class NeutralData

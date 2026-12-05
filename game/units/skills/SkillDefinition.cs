@@ -39,6 +39,10 @@ public partial class SkillDefinition : Resource
 	// Battle trait or battle action the unit gets once this skill is unlocked
 	[Export] public CombatPassive GrantedCombatPassive;
 	[Export] public CombatAbility GrantedCombatAbility;
+	// Dark Lord only: a battle spell for his spell bar, a global spell, and Mana per tick
+	[Export] public CombatAbility GrantedLordSpell;
+	[Export] public GlobalSpell GrantedGlobalSpell;
+	[Export] public float BonusManaPerTick;
 	// Every this many seconds (ticks), each player unit on this unit's field gets 1 health back
 	// (0 = no healing). Several healers on one field don't stack; the fastest counts.
 	[Export] public int FieldHealInterval;
@@ -65,13 +69,13 @@ public partial class SkillDefinition : Resource
 		var lines = new List<string>();
 		for (int i = 0; i < SpecialAttributes.Count; i++)
 			if (BonusAttribute(i) != 0)
-				lines.Add($"+{BonusAttribute(i)} {SpecialAttributes.Names[i]}");
+				lines.Add(StatIcons.Bb(StatIcons.Attribute(i), $"+{BonusAttribute(i)}"));
 		if (BonusAttack != 0)
-			lines.Add($"+{BonusAttack} attack");
+			lines.Add(StatIcons.Bb(Stat.Attack, $"+{BonusAttack}"));
 		if (BonusDefence != 0)
-			lines.Add($"+{BonusDefence} defence");
+			lines.Add(StatIcons.Bb(Stat.Defence, $"+{BonusDefence}"));
 		if (BonusHealth != 0)
-			lines.Add($"+{BonusHealth} health");
+			lines.Add(StatIcons.Bb(Stat.Health, $"+{BonusHealth}"));
 		if (BonusVision != 0)
 			lines.Add($"+{BonusVision:0} vision range");
 		if (GrantedAbility != null)
@@ -80,10 +84,16 @@ public partial class SkillDefinition : Resource
 			lines.Add($"Battle passive: {GrantedCombatPassive.Name}");
 		if (GrantedCombatAbility != null)
 			lines.Add($"Battle ability: {GrantedCombatAbility.Name}");
+		if (GrantedLordSpell != null)
+			lines.Add($"Battle spell: {GrantedLordSpell.Name}");
+		if (GrantedGlobalSpell != null)
+			lines.Add($"World spell: {GrantedGlobalSpell.Name}");
+		if (BonusManaPerTick != 0)
+			lines.Add($"{StatIcons.Bb(Stat.Mana, $"+{BonusManaPerTick * 60:0.#}")} per minute");
 		if (FieldHealInterval > 0)
-			lines.Add($"Heals units on its field: 1 HP every {FieldHealInterval}s");
+			lines.Add($"Heals units on its field: {StatIcons.Bb(Stat.Health, "1")} every {FieldHealInterval}s");
 		if (ExperienceBonus != 0)
-			lines.Add($"+{ExperienceBonus * 100:0}% XP from {string.Join(", ", ExperienceBonusAbilities.Where(a => a != null && a.Replaces == null).Select(a => a.Name))}");
+			lines.Add($"{StatIcons.Bb(Stat.Experience, $"+{ExperienceBonus * 100:0}%")} from {string.Join(", ", ExperienceBonusAbilities.Where(a => a != null && a.Replaces == null).Select(a => a.Name))}");
 		return lines;
 	}
 }

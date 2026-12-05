@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="VillageBuildingDefinition" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://game/village/VillageBuildingDefinition.cs" id="s"]
+[ext_resource type="Resource" path="res://unit_templates/neutral_unit_templates/night_watchman.tres" id="g0"]
+[ext_resource type="Resource" path="res://unit_templates/neutral_unit_templates/village_sergeant.tres" id="g1"]
+[ext_resource type="Resource" path="res://resources/quests/work_bribe_the_quartermaster.tres" id="w0"]
+[ext_resource type="Resource" path="res://resources/quests/work_shame_the_militia.tres" id="w1"]
+[ext_resource type="Resource" path="res://resources/quests/work_smuggle_out_blades.tres" id="w2"]
+[ext_resource type="Resource" path="res://resources/quests/work_arm_the_malcontents.tres" id="w3"]
+[ext_resource type="Resource" path="res://resources/quests/work_duel_the_sergeant.tres" id="w4"]
+[ext_resource type="Texture2D" path="res://images/village/armory.png" id="l0"]
+
+[resource]
+script = ExtResource("s")
+Name = "Armory"
+Description = "Spears, shields and the men who drill with them. The armory keeps tougher guards in the village."
+Icon = ExtResource("l0")
+Looks = []
+Guards = [ExtResource("g0"), ExtResource("g1")]
+WorkPool = [ExtResource("w0"), ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w4")]
+InfluenceDecayPerMinute = 0.0
+RandomChance = 0.35

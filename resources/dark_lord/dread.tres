@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CombatAbility" load_steps=3 format=3 uid="uid://bc6gux01tdkcw"]
+
+[ext_resource type="Script" path="res://game/battle/CombatAbility.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://images/skills/lord_dread.png" id="icon_tex"]
+
+[resource]
+script = ExtResource("1_script")
+Name = "Dread"
+Description = "The Dark Lord's gaze falls on the battle: every enemy gets -2 attack for its next 2 turns. 5 mana; ready again 3 rounds later."
+Icon = ExtResource("icon_tex")
+Kind = 7
+ManaCost = 5
+Cooldown = 3
+Amount = 2
+Duration = 2
+Initiative = 0
+PreventsHealing = false
+EmptyDamage = 3

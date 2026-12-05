@@ -45,11 +45,11 @@ public partial class QuestDefinition : Resource
 		if (MinAttributes != null)
 			for (int i = 0; i < SpecialAttributes.Count; i++)
 				if (agent.Attributes.Get(i) < MinAttributes.Get(i))
-					return $"needs {SpecialAttributes.ShortNames[i]} {MinAttributes.Get(i)}";
+					return $"needs {StatIcons.Bb(StatIcons.Attribute(i), MinAttributes.Get(i))}";
 		return null;
 	}
 
-	// e.g. "Level 2, DEA 4+, 1-3 agents"
+	// e.g. "Level 2, <deadliness icon> 4+, 1-3 agents" (BBCode)
 	public string GatesText()
 	{
 		var parts = new List<string>();
@@ -58,7 +58,7 @@ public partial class QuestDefinition : Resource
 		if (MinAttributes != null)
 			for (int i = 0; i < SpecialAttributes.Count; i++)
 				if (MinAttributes.Get(i) > 0)
-					parts.Add($"{SpecialAttributes.ShortNames[i]} {MinAttributes.Get(i)}+");
+					parts.Add(StatIcons.Bb(StatIcons.Attribute(i), $"{MinAttributes.Get(i)}+"));
 		parts.Add(MinAgents == MaxAgents
 			? (MinAgents == 1 ? "1 agent" : $"{MinAgents} agents")
 			: $"{MinAgents}-{MaxAgents} agents");

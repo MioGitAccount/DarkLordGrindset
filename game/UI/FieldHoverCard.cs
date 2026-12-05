@@ -79,6 +79,8 @@ public partial class FieldHoverCard : PanelContainer
 	{
 		var lines = new System.Collections.Generic.List<string>();
 		bool visible = _field.Fog == FogState.Visible;
+		if (_field.Village != null)
+			lines.Add($"Influence {_field.Village.InfluenceShown}/100" + (_field.Village.GuardsStandDown ? " - guards stand down" : ""));
 		string loot = UIText.Loot(_field, (visible ? _field.presentNeutralUnits : _field.LastSeenNeutrals).Count > 0);
 		if (loot != null)
 			lines.Add(loot.Replace(" - move an agent here or next to it to scout", ""));
@@ -96,7 +98,7 @@ public partial class FieldHoverCard : PanelContainer
 	private void Rebuild()
 	{
 		bool visible = _field.Fog == FogState.Visible;
-		_title.Text = (_field.type?.Name ?? _field.Name) + (visible ? "" : " (last seen)");
+		_title.Text = (_field.Village?.Name ?? _field.type?.Name ?? _field.Name) + (visible ? "" : " (last seen)");
 		UIText.ClearChildren(_icons);
 		if (visible)
 		{

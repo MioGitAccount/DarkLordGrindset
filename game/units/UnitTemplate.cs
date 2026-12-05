@@ -40,4 +40,14 @@ public partial class UnitTemplate : Resource
 	// Battle traits and actions every unit of this type has; skills can add more
 	[Export] public Godot.Collections.Array<CombatPassive> CombatPassives = new();
 	[Export] public Godot.Collections.Array<CombatAbility> CombatAbilities = new();
+
+	// --- The Dark Lord (see DarkLord) ---
+	// The player's Dark Lord: never leaves the castle field, isn't an agent, and his death loses the game
+	[Export] public bool IsDarkLord;
+	// Spells he casts into any battle from the battle screen's spell bar (paid with stockpiled Mana)
+	[Export] public Godot.Collections.Array<CombatAbility> LordBattleSpells = new();
+	// Spells he casts on the world map
+	[Export] public Godot.Collections.Array<GlobalSpell> GlobalSpells = new();
+	// Mana he adds to the stockpile every tick
+	[Export] public float ManaPerTick;
 }

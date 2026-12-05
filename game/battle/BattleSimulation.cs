@@ -349,6 +349,34 @@ public class BattleSimulation
 
 	public bool CanUse(Combatant caster, CombatAbility ability) => WhyCantUse(caster, ability) == "";
 
+	// The Dark Lord casts `spell` from his tower between two turns (see BattleScreen); the screen has
+	// paid its mana from the stockpile already. The caster may be him standing in the battle, or a
+	// copy outside any slot. A target that died meanwhile is replaced by the weakest enemy (or the
+	// most wounded ally). His own mana and cooldowns in the battle stay as they were.
+	public List<BattleEvent> CastFromAfar(Combatant caster, CombatAbility spell, Combatant target)
+	{
+		var events = new List<BattleEvent>();
+		if (spell.NeedsTarget)
+		{
+			var valid = ValidTargets(caster, spell);
+			if (target == null || !valid.Contains(target))
+				target = spell.TargetsAlly ? MostWounded(caster) : valid.OrderBy(enemy => enemy.Health).FirstOrDefault();
+			if (target == null)
+				return events;
+		}
+		int mana = caster.Mana;
+		bool hadCooldown = caster.Cooldowns.TryGetValue(spell, out int cooldown);
+		caster.Mana = spell.ManaCost;
+		Use(caster, spell, target, events);
+		caster.Mana = mana;
+		if (hadCooldown)
+			caster.Cooldowns[spell] = cooldown;
+		else
+			caster.Cooldowns.Remove(spell);
+		HandleDeaths(events);
+		return events;
+	}
+
 	public List<BattleEvent> TakeTurn(Combatant actor)
 	{
 		var events = new List<BattleEvent>();
@@ -650,7 +678,7 @@ public class BattleSimulation
 				}
 				string gain = $"+{ability.Amount} {(fortify ? "defence" : "attack")}" + (!fortify && ability.Initiative > 0 ? $" and +{ability.Initiative} initiative" : "");
 				if (!fortify && ability.Initiative > 0)
-					buff.Effect = $"+{ability.Amount} ATK  +{ability.Initiative} INI";
+					buff.Effect = $"{StatIcons.Bb(Stat.Attack, $"+{ability.Amount}", 18)}  {StatIcons.Bb(Stat.Initiative, $"+{ability.Initiative}", 18)}";
 				buff.Message = $"{Label(actor)} uses {ability.Name}: {gain} to {buff.Affected.Count} allies for {ability.Duration} turns";
 				events.Add(buff);
 				break;
@@ -725,7 +753,7 @@ public class BattleSimulation
 				int doubled = Math.Max(0, actor.Defence);
 				actor.Buffs.RemoveAll(b => b.Source == ability.Name); // refresh, don't stack
 				actor.Buffs.Add(new CombatBuff { Source = ability.Name, DefenceBonus = doubled, TurnsLeft = ability.Duration, SkipNextCountdown = true });
-				var shell = new BuffEvent { Actor = actor, Ability = ability, Effect = $"+{doubled} DEF" };
+				var shell = new BuffEvent { Actor = actor, Ability = ability, Effect = StatIcons.Bb(Stat.Defence, $"+{doubled}", 18) };
 				shell.Affected.Add(actor);
 				shell.Message = $"{Label(actor)} uses {ability.Name}: defence doubled (+{doubled}) for {ability.Duration} turns";
 				events.Add(shell);

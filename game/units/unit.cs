@@ -32,6 +32,11 @@ public partial class unit : Node2D
 	// Battle traits and actions from the template plus unlocked skills, see RecalculateStats
 	public List<CombatPassive> CombatPassives { get; private set; } = new();
 	public List<CombatAbility> CombatAbilities { get; private set; } = new();
+	// The Dark Lord's spells (template plus skills) and Mana income, see DarkLord
+	public bool IsDarkLord => Template?.IsDarkLord == true;
+	public List<CombatAbility> LordBattleSpells { get; private set; } = new();
+	public List<GlobalSpell> GlobalSpells { get; private set; } = new();
+	public float ManaPerTick { get; private set; }
 	// Seconds between the 1 HP this unit heals every player unit on its field (0 = doesn't heal), see field
 	public int FieldHealInterval { get; private set; }
 	// Experience multiplier per ability from skills like Greed (missing = 1)
@@ -124,8 +129,13 @@ public partial class unit : Node2D
 		var combatAbilities = new List<CombatAbility>();
 		var experienceMultipliers = new Dictionary<Ability, float>();
 		int fieldHealInterval = 0;
+		var lordSpells = new List<CombatAbility>();
+		var globalSpells = new List<GlobalSpell>();
+		float manaPerTick = Template?.ManaPerTick ?? 0;
 		if (Template != null)
 		{
+			lordSpells.AddRange(Template.LordBattleSpells.Where(s => s != null));
+			globalSpells.AddRange(Template.GlobalSpells.Where(s => s != null));
 			foreach (var passive in Template.CombatPassives)
 				if (passive != null)
 					combatPassives.Add(passive);
@@ -144,6 +154,11 @@ public partial class unit : Node2D
 				combatPassives.Add(skill.GrantedCombatPassive);
 			if (skill.GrantedCombatAbility != null && !combatAbilities.Contains(skill.GrantedCombatAbility))
 				combatAbilities.Add(skill.GrantedCombatAbility);
+			if (skill.GrantedLordSpell != null && !lordSpells.Contains(skill.GrantedLordSpell))
+				lordSpells.Add(skill.GrantedLordSpell);
+			if (skill.GrantedGlobalSpell != null && !globalSpells.Contains(skill.GrantedGlobalSpell))
+				globalSpells.Add(skill.GrantedGlobalSpell);
+			manaPerTick += skill.BonusManaPerTick;
 			if (skill.FieldHealInterval > 0 && (fieldHealInterval == 0 || skill.FieldHealInterval < fieldHealInterval))
 				fieldHealInterval = skill.FieldHealInterval;
 			foreach (var ability in skill.ExperienceBonusAbilities)
@@ -157,6 +172,8 @@ public partial class unit : Node2D
 		RemoveReplaced(abilities, a => a.Replaces);
 		RemoveReplaced(combatPassives, p => p.Replaces);
 		RemoveReplaced(combatAbilities, a => a.Replaces);
+		RemoveReplaced(lordSpells, a => a.Replaces);
+		RemoveReplaced(globalSpells, s => s.Replaces);
 
 		var stats = attributes.ApplyTo(_baseStats);
 		int levelHealth = UnitProgression.HealthPerLevel * (Progression.Level - 1);
@@ -192,6 +209,9 @@ public partial class unit : Node2D
 		CombatAbilities = combatAbilities;
 		_experienceMultipliers = experienceMultipliers;
 		FieldHealInterval = fieldHealInterval;
+		LordBattleSpells = lordSpells;
+		GlobalSpells = globalSpells;
+		ManaPerTick = manaPerTick;
 		_statsLevel = Progression.Level;
 		Revision++;
 	}
@@ -352,7 +372,7 @@ public partial class unit : Node2D
 		UpdateAnimation();
 		if (!isMoving) return;
 
-		moveTimer += (float)delta;
+		moveTimer += (float)delta * DarkLord.MoveSpeedMultiplierFor(this); // Haste
 		float t = Mathf.Clamp(moveTimer / FieldTravelTime, 0f, 1f);
 
 		// Interpolate between start and target
@@ -416,6 +436,24 @@ public partial class unit : Node2D
 		}
 	}
 
+	// Pulled straight onto `destination` (the Dark Lord's Recall): stops walking and working
+	public void TeleportTo(field destination)
+	{
+		if (destination == null)
+			return;
+		abilityRunner?.StopAbility();
+		if (isMoving)
+		{
+			isMoving = false;
+			path = null;
+			currentField = null; // fields passed on the way were never entered
+		}
+		else
+			leaveCurrentField();
+		Position = destination.Position;
+		EnterField(destination, fade: false);
+	}
+
 	public void EnterField(field newField, bool fade = true)
 	{
 		if (newField != null)
@@ -428,6 +466,7 @@ public partial class unit : Node2D
 	public void MoveAlongPath(List<field> newPath)
 	{
 		if (newPath == null || newPath.Count < 2) return;
+		if (IsDarkLord) return; // he never leaves his tower
 
 		path = newPath;
 		pathIndex = 1; // Start from the second node (first is current position)
@@ -448,7 +487,7 @@ public partial class unit : Node2D
 	// so `newPath` starts there; just [NextField] (ordering it to the next field) stops it there.
 	public void Redirect(List<field> newPath)
 	{
-		if (!isMoving || newPath == null || newPath.Count == 0 || newPath[0] != NextField)
+		if (IsDarkLord || !isMoving || newPath == null || newPath.Count == 0 || newPath[0] != NextField)
 			return;
 		path = newPath;
 		pathIndex = 0; // the leg to path[0] carries on as it is

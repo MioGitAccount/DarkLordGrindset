@@ -1,5 +1,6 @@
 # Cuts the castle screen art out of the raw generated images.
 # Run from the project root: python tools/castle/cut_buildings.py
+# Village art: python tools/castle/cut_buildings.py --folder village (art_src/village -> images/village)
 #
 # Reads art_src/castle/*.(png|webp|jpg) and writes images/castle/<id>.png:
 # - castle_background: copied as it is (only converted to PNG)
@@ -19,7 +20,7 @@ from PIL import Image
 from scipy import ndimage
 
 SHEETS = {"plots_sheet": ["plot_empty", "plot_locked", "plot_scaffold"]}
-BACKGROUNDS = {"castle_background"}
+BACKGROUNDS = {"castle_background", "village_background"}
 MAX_SIDE = 512
 MAX_SIDE_TOWER = 768
 # Colour distance to the key: below KEY_NEAR is background, above KEY_FAR is solid
@@ -75,6 +76,20 @@ def key_alpha(rgb):
     return rgb.astype(np.uint8), (alpha * 255).astype(np.uint8), key
 
 
+def grey_smoke(rgba):
+    # Chimney smoke painted on magenta comes out pink: in the top 30% of the picture, pale
+    # pink-purple pixels (green clearly below red and blue, but still bright) become grey
+    rgba = rgba.copy()
+    top = int(rgba.shape[0] * 0.3)
+    part = rgba[:top, :, :3].astype(int)
+    r, g, b = part[..., 0], part[..., 1], part[..., 2]
+    smoke = (r - g > 20) & (b - g > 20) & (g > 110)
+    grey = ((r + b) / 2 * 0.8 + g * 0.2).astype(np.uint8)
+    for c in range(3):
+        rgba[:top, :, c] = np.where(smoke, grey, rgba[:top, :, c])
+    return rgba
+
+
 def cut(image):
     rgba = np.array(image.convert("RGBA"))
     rgb, alpha = rgba[..., :3], rgba[..., 3]
@@ -123,10 +138,16 @@ def trim_and_scale(rgba, max_side, frame=None):
 
 def main():
     root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    src = os.path.join(root, "art_src", "castle")
-    out = os.path.join(root, "images", "castle")
+    args = sys.argv[1:]
+    folder = "castle"
+    if "--folder" in args:
+        i = args.index("--folder")
+        folder = args[i + 1]
+        del args[i:i + 2]
+    src = os.path.join(root, "art_src", folder)
+    out = os.path.join(root, "images", folder)
     os.makedirs(out, exist_ok=True)
-    only = set(sys.argv[1:])
+    only = set(args)
     # A frame group is cut whole when any of it is asked for
     for group in FRAMES:
         if only & set(group):
@@ -142,6 +163,8 @@ def main():
             print(f"{stem}: background {image.size}")
             continue
         rgba = cut(image)
+        if folder == "village":
+            rgba = grey_smoke(rgba)
         parts = split_columns(rgba, len(SHEETS[stem])) if stem in SHEETS else [rgba]
         cuts.update(zip(SHEETS.get(stem, [stem]), parts))
     frames = {}

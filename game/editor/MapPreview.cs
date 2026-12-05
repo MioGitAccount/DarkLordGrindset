@@ -5,6 +5,8 @@ using System;
 // see what a map looks like without opening the editor. Needs a window (not --headless):
 //   Godot --path . res://game/editor/map_preview.tscn -- --map maps/x.json --out preview.png [--width 2048] [--scale 2.3] [--no-fields]
 // --scale renders at that many pixels per world pixel instead (2.3 is about the in-game zoom)
+// --fill-details replaces the map's ground details with fresh ones that suit its terrain (like the
+// editor's "Fill the whole map") and saves the map file before rendering
 public partial class MapPreview : Node
 {
 	private SubViewport _viewport;
@@ -24,6 +26,12 @@ public partial class MapPreview : Node
 		{
 			GetTree().Quit(1);
 			return;
+		}
+		if (Array.IndexOf(args, "--fill-details") >= 0)
+		{
+			data.Objects.RemoveAll(ObjectLayer.IsFlat);
+			data.Objects.AddRange(DetailLayer.GenerateAll(data));
+			GD.Print(data.Save(mapPath) ? $"filled {data.Objects.FindAll(ObjectLayer.IsFlat).Count} details into {mapPath}" : $"can't save {mapPath}");
 		}
 		foreach (var problem in data.Validate())
 			GD.PrintErr("map problem: " + problem);

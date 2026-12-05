@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="VillageBuildingDefinition" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://game/village/VillageBuildingDefinition.cs" id="s"]
+[ext_resource type="Resource" path="res://resources/quests/work_corner_the_grain_trade.tres" id="w0"]
+[ext_resource type="Resource" path="res://resources/quests/work_hire_market_gossips.tres" id="w1"]
+[ext_resource type="Resource" path="res://resources/quests/work_protection_money.tres" id="w2"]
+[ext_resource type="Resource" path="res://resources/quests/work_sell_cursed_trinkets.tres" id="w3"]
+[ext_resource type="Resource" path="res://resources/quests/work_break_the_merchant_guild.tres" id="w4"]
+[ext_resource type="Texture2D" path="res://images/village/market.png" id="l0"]
+
+[resource]
+script = ExtResource("s")
+Name = "Market"
+Description = "Stalls of bread, cheese and gossip. Whoever controls the market controls what the village eats - and hears."
+Icon = ExtResource("l0")
+Looks = []
+Guards = []
+WorkPool = [ExtResource("w0"), ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w4")]
+InfluenceDecayPerMinute = 0.0
+RandomChance = 0.4

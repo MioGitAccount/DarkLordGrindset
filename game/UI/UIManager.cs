@@ -20,16 +20,21 @@ public partial class UIManager : CanvasLayer
 	private FieldHoverCard FieldHoverCard;
 	// Top bar counter for every ResourceType; the player always sees all of them
 	private readonly System.Collections.Generic.Dictionary<ResourceType, ResourceCounter> _playerCounters = new();
-	// "Agents 4/6" after the resource counters; the tooltip lists each unit type
+	// Agents icon + "4/6" after the resource counters; the tooltip lists each unit type
 	private Label _agentsLabel;
+	// Agents icon + count; carries the tooltip
+	private HBoxContainer _agentsBox;
 	private UnitInspectWindow UnitInspect;
 	private SkillTreeWindow SkillTree;
 	private BuildWindow Build;
+	private VillageWindow VillageView;
+	private QuestManager _quests;
 	private QuestWindow QuestView;
 	private QuestToasts Toasts;
 	private BattleScreen Battle;
 	private InventoryWindow Inventory;
 	private Button _itemsButton;
+	private Button _questsButton;
 	// The unit shown in the unit panel; right-clicking an item gives it to this one
 	private unit _selectedUnit;
 	// The field shown in the field panel; the Battle button fights there
@@ -52,6 +57,10 @@ public partial class UIManager : CanvasLayer
 		SelectedUnit.InspectRequested += selected => { CloseWindows(); UnitInspect.Open(selected); };
 		SelectedUnit.SkillsRequested += selected => { CloseWindows(); SkillTree.Open(selected); };
 		FieldInfo.CastleRequested += castle => { CloseWindows(); Build.Open(castle); };
+		VillageView = new VillageWindow { Name = "Village" };
+		FieldInfo.GetParent().AddChild(VillageView);
+		FieldInfo.VillageRequested += village => { CloseWindows(); VillageView.Open(village, _quests); };
+		VillageView.QuestRequested += ShowQuest;
 		QuestView = new QuestWindow { Name = "Quest" };
 		FieldInfo.GetParent().AddChild(QuestView);
 		FieldInfo.QuestRequested += ShowQuest;
@@ -66,11 +75,29 @@ public partial class UIManager : CanvasLayer
 		Inventory.Beside = UnitInspect;
 		UnitInspect.ItemsRequested += Inventory.Toggle;
 		CreateItemsButton();
+		CreateQuestsButton();
 		PlayerInventory.ItemFound += OnItemFound;
+		// The Dark Lord's portrait and world spells, bottom right
+		var lordPanel = new DarkLordPanel();
+		FieldInfo.GetParent().AddChild(lordPanel);
+		FieldInfo.GetParent().MoveChild(lordPanel, SelectedUnit.GetIndex() + 1); // under the centre windows
+		lordPanel.LordClicked += lord => UnitSelected?.Invoke(lord);
+		lordPanel.SkillsRequested += lord => { CloseWindows(); SkillTree.Open(lord); };
+		DarkLord.Notice += Toasts.AddMessage;
+		DarkLord.Fallen += ShowGameOver;
 		// Last child, so the full-screen battle covers the rest of the HUD
 		Battle = new BattleScreen { Name = "Battle" };
 		FieldInfo.GetParent().AddChild(Battle);
 		Battle.VisibilityChanged += () => BattleShownChanged?.Invoke(Battle.Visible);
+		if (BattleButton is Button battle)
+		{
+			// Icon only (crossed axes); the tooltip names it
+			battle.Text = "";
+			battle.Icon = StatIcons.Icon(Stat.Battle);
+			battle.ExpandIcon = true;
+			battle.IconAlignment = HorizontalAlignment.Center;
+			battle.CustomMinimumSize = new Vector2(36, 36);
+		}
 		BattleButton.Pressed += () => { CloseWindows(); Battle.Open(_shownField); };
 		QuestView.FightRequested += quest =>
 		{
@@ -85,6 +112,7 @@ public partial class UIManager : CanvasLayer
 		UnitInspect.Close();
 		SkillTree.Close();
 		Build.Close();
+		VillageView.Close();
 		QuestView.Close();
 	}
 
@@ -92,7 +120,13 @@ public partial class UIManager : CanvasLayer
 	public void SetQuests(QuestManager quests)
 	{
 		FieldInfo.Quests = quests;
+		_quests = quests;
 		FieldHoverCard.Quests = quests;
+		QuestView.SetQuests(quests);
+		quests.QuestAdded += _ => UpdateQuestsButton();
+		quests.QuestRemoved += _ => UpdateQuestsButton();
+		quests.QuestChanged += _ => UpdateQuestsButton();
+		UpdateQuestsButton();
 		quests.Notified += Toasts.AddToast;
 	}
 
@@ -118,6 +152,8 @@ public partial class UIManager : CanvasLayer
 		PlayerAgents.Changed -= UpdateAgentsCounter;
 		PlayerInventory.Changed -= UpdateItemsButton;
 		PlayerInventory.ItemFound -= OnItemFound;
+		DarkLord.Notice -= Toasts.AddMessage;
+		DarkLord.Fallen -= ShowGameOver;
 		if (_shownField != null)
 			_shownField.ContentsChanged -= UpdateBattleButton;
 	}
@@ -126,7 +162,7 @@ public partial class UIManager : CanvasLayer
 	{
 		bool canFight = BattleScreen.CanFightOn(_shownField, out string reason);
 		BattleButton.Disabled = !canFight;
-		BattleButton.TooltipText = canFight ? "Fight the enemies on the selected field with your units there" : reason;
+		BattleButton.TooltipText = "Battle - " + (canFight ? "fight the enemies on the selected field with your units there" : reason);
 	}
 
 	public void ShowFieldHover(field hoveredField)
@@ -184,27 +220,71 @@ public partial class UIManager : CanvasLayer
 
 	private void CreateAgentsCounter()
 	{
-		_agentsLabel = new Label { Name = "PlayerAgents", MouseFilter = Control.MouseFilterEnum.Stop };
+		_agentsBox = new HBoxContainer { Name = "PlayerAgents", MouseFilter = Control.MouseFilterEnum.Stop };
+		_agentsBox.AddThemeConstantOverride("separation", 6);
+		_agentsBox.AddChild(new TextureRect
+		{
+			Texture = StatIcons.Icon(Stat.Agents),
+			CustomMinimumSize = new Vector2(26, 26),
+			ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+			StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+			MouseFilter = Control.MouseFilterEnum.Ignore,
+		});
+		_agentsLabel = new Label { MouseFilter = Control.MouseFilterEnum.Ignore };
+		_agentsBox.AddChild(_agentsLabel);
 		var bar = PlayerGold.GetParent();
-		bar.AddChild(_agentsLabel);
-		bar.MoveChild(_agentsLabel, _playerCounters.Values.Max(c => c.GetIndex()) + 1);
+		bar.AddChild(_agentsBox);
+		bar.MoveChild(_agentsBox, _playerCounters.Values.Max(c => c.GetIndex()) + 1);
 		PlayerAgents.Changed += UpdateAgentsCounter;
 		UpdateAgentsCounter();
 	}
 
-	// "Items (3)" after the agents counter; opens the inventory
+	// Items icon (with the item count) after the agents counter; opens the inventory
 	private void CreateItemsButton()
 	{
-		_itemsButton = new Button { Name = "ItemsButton", FocusMode = Control.FocusModeEnum.None, TooltipText = "Your items: loot and quest rewards (I)" };
+		_itemsButton = StatIcons.MakeIconButton(Stat.Items, null, 36);
+		_itemsButton.Name = "ItemsButton";
 		_itemsButton.Pressed += Inventory.Toggle;
 		var bar = PlayerGold.GetParent();
 		bar.AddChild(_itemsButton);
-		bar.MoveChild(_itemsButton, _agentsLabel.GetIndex() + 1);
+		bar.MoveChild(_itemsButton, _agentsBox.GetIndex() + 1);
 		PlayerInventory.Changed += UpdateItemsButton;
 		UpdateItemsButton();
 	}
 
-	private void UpdateItemsButton() => _itemsButton.Text = $"Items ({PlayerInventory.Count})";
+	// Quests icon (with the count still to start) after the items button; opens the Quests view
+	private void CreateQuestsButton()
+	{
+		_questsButton = StatIcons.MakeIconButton(Stat.Quests, null, 36);
+		_questsButton.Name = "QuestsButton";
+		_questsButton.Pressed += ToggleQuests;
+		var bar = PlayerGold.GetParent();
+		bar.AddChild(_questsButton);
+		bar.MoveChild(_questsButton, _itemsButton.GetIndex() + 1);
+		UpdateQuestsButton();
+	}
+
+	// The count is what can still be started
+	private void UpdateQuestsButton()
+	{
+		if (_questsButton == null)
+			return;
+		int available = QuestView.Listed.Count(q => !q.IsStarted);
+		StatIcons.SetBadge(_questsButton, available); // quests that can still be started
+	}
+
+	private void ToggleQuests()
+	{
+		if (QuestView.Visible)
+			QuestView.Close();
+		else
+		{
+			CloseWindows();
+			QuestView.OpenList();
+		}
+	}
+
+	private void UpdateItemsButton() => StatIcons.SetBadge(_itemsButton, PlayerInventory.Count);
 
 	private void OnItemFound(Item item, string source)
 	{
@@ -218,17 +298,50 @@ public partial class UIManager : CanvasLayer
 			Inventory.Toggle();
 			GetViewport().SetInputAsHandled();
 		}
+		else if (@event is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Q } && !Battle.Visible)
+		{
+			ToggleQuests();
+			GetViewport().SetInputAsHandled();
+		}
 	}
 
 	private void UpdateAgentsCounter()
 	{
 		int count = PlayerAgents.Count, cap = PlayerAgents.Cap;
-		_agentsLabel.Text = $"Agents {count}/{cap}";
-		_agentsLabel.Modulate = count >= cap ? new Color(1f, 0.55f, 0.45f) : Colors.White;
+		_agentsLabel.Text = $"{count}/{cap}";
+		_agentsBox.Modulate = count >= cap ? new Color(1f, 0.55f, 0.45f) : Colors.White;
 		var lines = new System.Collections.Generic.List<string> { $"Agents: {count} of {cap} (raise the cap by upgrading the Tower)" };
 		foreach (var type in PlayerAgents.Types.OrderBy(t => t.Name))
 			lines.Add($"{type.Name}: {PlayerAgents.CountOf(type)}/{PlayerAgents.CapFor(type)}");
-		_agentsLabel.TooltipText = string.Join("\n", lines);
+		_agentsBox.TooltipText = string.Join("\n", lines);
+	}
+
+	// The Dark Lord died: the game is lost. Covers everything (the battle screen too) and pauses the world.
+	private void ShowGameOver()
+	{
+		var screen = new ColorRect { Name = "GameOver", Color = new Color(0.05f, 0, 0, 0.85f), MouseFilter = Control.MouseFilterEnum.Stop };
+		screen.ProcessMode = ProcessModeEnum.Always;
+		screen.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
+		var box = new VBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
+		box.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
+		box.AddThemeConstantOverride("separation", 18);
+		screen.AddChild(box);
+		var title = new Label { Text = "The Dark Lord has fallen", HorizontalAlignment = HorizontalAlignment.Center };
+		title.LabelSettings = new LabelSettings { FontSize = 48, FontColor = new Color(1f, 0.35f, 0.2f), OutlineSize = 8, OutlineColor = Colors.Black };
+		box.AddChild(title);
+		box.AddChild(new Label { Text = "His tower stands empty. The land forgets his name.", HorizontalAlignment = HorizontalAlignment.Center, ThemeTypeVariation = "MutedLabel" });
+		var again = new Button { Text = "Rise again (restart)", FocusMode = Control.FocusModeEnum.None, CustomMinimumSize = new Vector2(240, 40), SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter };
+		again.Pressed += () =>
+		{
+			GetTree().Paused = false;
+			GetTree().ReloadCurrentScene();
+		};
+		box.AddChild(again);
+		// Above the battle screen: shown once its result closes it, or right away on the map
+		var hud = FieldInfo.GetParent();
+		hud.AddChild(screen);
+		hud.MoveChild(screen, -1);
+		Callable.From(() => GetTree().Paused = true).CallDeferred();
 	}
 
 	public void SetPlayerResource(ResourceType type, float amount)

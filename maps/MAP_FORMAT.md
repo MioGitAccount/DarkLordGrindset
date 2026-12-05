@@ -84,6 +84,10 @@ only) are optional. Objects are drawn sorted by `y`, so lower objects cover high
 | `snow_mountain` | 70 | grey, snowy: for cold regions                               |
 | `blight_mountain` | 70 | dark, purple-veined: inside `blight` areas                |
 | `green_mountain` | 70 | grass-covered: green highlands, mix with `hill`            |
+| `ridge`      | 45  | long low grassy ridge (~150 px wide): ends of ranges, highlands     |
+| `mountain_pass` | 70 | two peaks with a path between: where a road crosses a range     |
+| `cliff`      | 62  | steep rock wall with a grassy top (~105 px wide)                    |
+| `foothills`  | 45  | cluster of small grassy peaks (~110 px wide): at the foot of ranges |
 | `hill`       | 22  |                                                                     |
 | `rocks`      | 12  | cluster of boulders                                                 |
 | `mossy_rocks`| 14  | flat mossy stones, for grassland and hills                          |
@@ -105,6 +109,18 @@ grass into dirt (MapCatalog `Ground*`). Dense clusters show more than single obj
 `images/map_objects/<type>.png` replaces it, and `images/terrain/<type>.png` replaces a
 terrain texture (one tile covers 512 world px). Run new textures through
 `tools/sprites/make_tileable.gd` first: it makes them tile and matches their colors to the palette. Land terrain (grass, meadow, dirt, desert, snow, road) fades softly into what's under it.
+
+**Ground details** are small flat objects (grass tufts, flowers, stones, reeds, bones, dunes,
+snowdrifts, rocks off the coast...) listed in the objects like any other, but drawn lying on the
+ground under every other object. They are sized by width (about 16-45 px wide). The editor's
+Objects → **Details** brush fills an area with the ones that suit its terrain; to do the same for a
+whole map file, run the preview with `--fill-details` (it replaces all details and saves the file).
+Types (set in `game/map/render/DetailCatalog.cs`):
+- Grass details: `tall_grass`, `grass_tuft`, `seeding_grass`, `yellow_flowers`, `white_flowers`, `stones`, `pebbles`, `dirt_patch`, `bare_patch`, `mossy_log`, `stump`, `cattails`
+- Blight details: `cracked_earth`, `veined_earth`, `broken_earth`, `skull_and_bones`, `bone_pile`, `brambles`, `thorn_bush`, `black_ooze`, `ooze_pool`, `broken_sword`, `tattered_banner`, `withered_grass`
+- Desert details: `dune`, `high_dune`, `low_dune`, `dry_scrub`, `thornbush`, `horned_skull`, `ribcage`, `cracked_clay`, `sandstone_blocks`, `sandstone_rocks`, `oasis`, `dry_grass`
+- Water details: `reeds_in_water`, `rushes_in_water`, `mixed_reeds`, `lily_pads`, `lily_pond`, `rock_in_water`, `rocks_in_water`, `low_rocks_in_water`, `sea_stack`, `pier`, `shipwreck`, `sandbar`
+- Snow details: `snowdrift`, `snow_mound`, `low_snowdrift`, `frosted_grass`, `frosted_tuft`, `ice_patch`, `cracked_ice`, `icy_rocks`, `snowy_stump`, `broken_snowy_stump`, `snowy_log`, `frozen_skeleton`
 
 ## Layer 3: fields and connections
 
@@ -142,7 +158,8 @@ connections across open sea unless a `Bridge` field or a ship justifies it.
   ```
   Godot_v4.2.1-stable_mono_win64_console.exe --path . res://game/editor/map_preview.tscn -- --map res://maps/x.json --out C:/tmp/x.png --width 2000
   ```
-  It prints any problems and saves the picture. `--no-fields` hides layer 3.
+  It prints any problems and saves the picture. `--no-fields` hides layer 3. `--fill-details`
+  first fills the map with ground details and saves the map file.
 - Trace a painted image into terrain shapes (rough first draft):
   ```
   Godot_..._console.exe --path . --headless -s res://tools/maps/trace_image.gd -- <image> <out.json> <world_width> <world_height>

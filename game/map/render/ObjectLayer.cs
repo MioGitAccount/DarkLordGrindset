@@ -46,6 +46,9 @@ public partial class ObjectLayer : Node2D
 			band.Objects.Clear();
 		foreach (var obj in _data.Objects)
 		{
+			// Ground details are drawn by the DetailLayer, under everything
+			if (IsFlat(obj))
+				continue;
 			int index = Math.Clamp((int)(MapData.V(obj.Pos).Y / BandHeight), 0, _bands.Count - 1);
 			_bands[index].Objects.Add(obj);
 		}
@@ -62,21 +65,34 @@ public partial class ObjectLayer : Node2D
 		Changed?.Invoke();
 	}
 
-	// Topmost object whose picture covers the point, or null
-	public MapObject ObjectAt(Vector2 point)
+	public static bool IsFlat(MapObject obj) => MapCatalog.ObjectTypes.TryGetValue(obj.Type ?? "", out var t) && t.Flat;
+
+	// Topmost object whose picture covers the point, or null. Ground details only when nothing
+	// standing covers it (they lie underneath), and only with includeFlat.
+	public MapObject ObjectAt(Vector2 point, bool includeFlat = true)
 	{
-		MapObject best = null;
+		MapObject best = null, bestFlat = null;
 		if (_data == null)
 			return null;
 		foreach (var obj in _data.Objects)
 		{
+			bool flat = IsFlat(obj);
+			if (flat && !includeFlat)
+				continue;
 			var rect = ObjectArt.Bounds(obj);
 			rect.Position += MapData.V(obj.Pos);
+			if (!rect.HasPoint(point))
+				continue;
 			// Lower objects are drawn in front
-			if (rect.HasPoint(point) && (best == null || obj.Pos[1] >= best.Pos[1]))
+			if (flat)
+			{
+				if (bestFlat == null || obj.Pos[1] >= bestFlat.Pos[1])
+					bestFlat = obj;
+			}
+			else if (best == null || obj.Pos[1] >= best.Pos[1])
 				best = obj;
 		}
-		return best;
+		return best ?? bestFlat;
 	}
 
 	private partial class Band : Node2D

@@ -19,4 +19,7 @@ public partial class IconSlot : Button
 	{
 		return _tooltipProvider?.Invoke() ?? TooltipText;
 	}
+
+	// Unit tooltips carry stat icons
+	public override GodotObject _MakeCustomTooltip(string forText) => StatIcons.RichTooltip(forText);
 }

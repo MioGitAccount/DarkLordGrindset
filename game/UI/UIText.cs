@@ -3,46 +3,50 @@ using Godot;
 // Shared text formatting for UI labels and tooltips
 public static class UIText
 {
+	// Health, attack, defence, mana and initiative as icons + numbers (BBCode for a RichTextLabel or a
+	// rich tooltip, see StatIcons)
 	public static string Stats(BattleStats stats)
 	{
 		if (stats == null)
 			return "No stats";
 
 		string hp = stats.maxHealth > 0 ? $"{stats.health}/{stats.maxHealth}" : stats.health.ToString();
-		string text = $"HP {hp}   ATK {stats.attack}   DEF {stats.defence}";
+		string text = $"{StatIcons.Bb(Stat.Health, hp)}   {StatIcons.Bb(Stat.Attack, stats.attack)}   {StatIcons.Bb(Stat.Defence, stats.defence)}";
 		if (stats.maxMana > 0)
-			text += $"   MP {stats.mana}/{stats.maxMana}";
+			text += $"   {StatIcons.Bb(Stat.Mana, $"{stats.mana}/{stats.maxMana}")}";
 		if (stats.initiative != 0)
-			text += $"   INI {stats.initiative}";
+			text += $"   {StatIcons.Bb(Stat.Initiative, stats.initiative)}";
 		if (stats.rangeUnit)
-			text += "   (ranged)";
+			text += $"   {StatIcons.Bb(Stat.Ranged)}";
 		return text;
 	}
 
+	// The five attributes as icons + numbers (BBCode)
 	public static string Attributes(SpecialAttributes attributes)
 	{
 		if (attributes == null)
 			return "";
 		var parts = new string[SpecialAttributes.Count];
 		for (int i = 0; i < parts.Length; i++)
-			parts[i] = $"{SpecialAttributes.ShortNames[i]} {attributes.Get(i)}";
+			parts[i] = StatIcons.Bb(StatIcons.Attribute(i), attributes.Get(i));
 		return string.Join("  ", parts);
 	}
 
-	// What one attribute adds to the unit, e.g. "+6 HP" or "+30% speed"
+	// What one attribute adds to the unit, e.g. "+6 <health icon>" or "+30% <speed icon>" (BBCode)
 	public static string AttributeBonus(SpecialAttributes attributes, int index)
 	{
 		int value = attributes.Get(index);
 		return index switch
 		{
-			0 => $"+{value * SpecialAttributes.AttackPerDeadliness} ATK",
-			1 => $"+{value * SpecialAttributes.HealthPerStrength} HP",
-			2 => $"+{SpecialAttributes.DefenceFrom(value)} DEF",
-			3 => $"+{value * SpecialAttributes.ManaPerCleverness} MP",
-			_ => $"+{Mathf.RoundToInt(value * SpecialAttributes.MoveSpeedPerQuickness * 100)}% speed",
+			0 => StatIcons.Bb(Stat.Attack, $"+{value * SpecialAttributes.AttackPerDeadliness}"),
+			1 => StatIcons.Bb(Stat.Health, $"+{value * SpecialAttributes.HealthPerStrength}"),
+			2 => StatIcons.Bb(Stat.Defence, $"+{SpecialAttributes.DefenceFrom(value)}"),
+			3 => StatIcons.Bb(Stat.Mana, $"+{value * SpecialAttributes.ManaPerCleverness}"),
+			_ => StatIcons.Bb(Stat.Speed, $"+{Mathf.RoundToInt(value * SpecialAttributes.MoveSpeedPerQuickness * 100)}%"),
 		};
 	}
 
+	// Name, stats and attributes (BBCode: show it with a rich tooltip, see IconSlot)
 	public static string UnitTooltip(string name, BattleStats stats, SpecialAttributes attributes = null)
 	{
 		string text = $"{name}\n{Stats(stats)}";
@@ -74,6 +78,23 @@ public static class UIText
 			return "Loot: none";
 		return "Loot: " + string.Join(", ", System.Linq.Enumerable.Select(f.Loot, i => i.Name));
 	}
+
+	// Smaller text for the compact HUD panels (unit panel, Dark Lord panel). Anything not set here
+	// still comes from the HUD theme.
+	public static Theme CompactTheme()
+	{
+		if (_compactTheme != null)
+			return _compactTheme;
+		var theme = new Theme();
+		theme.SetTypeVariation("HeaderLabel", "Label");
+		theme.SetTypeVariation("MutedLabel", "Label");
+		theme.SetFontSize("font_size", "Label", 12);
+		theme.SetFontSize("font_size", "HeaderLabel", 14);
+		theme.SetFontSize("font_size", "MutedLabel", 11);
+		theme.SetFontSize("font_size", "Button", 12);
+		return _compactTheme = theme;
+	}
+	private static Theme _compactTheme;
 
 	public static void ClearChildren(Node node)
 	{

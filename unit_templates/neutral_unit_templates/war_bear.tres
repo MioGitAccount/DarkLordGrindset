@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="UnitTemplate" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://game/units/UnitTemplate.cs" id="1_template"]
+[ext_resource type="Script" path="res://game/units/BattleStats.cs" id="1_stats"]
+[ext_resource type="Script" path="res://game/units/SpecialAttributes.cs" id="9_attrs"]
+[ext_resource type="Texture2D" uid="uid://ciqay4blqhmso" path="res://images/Units/war_bearIcon.png" id="2_icon"]
+[ext_resource type="SpriteFrames" path="res://images/Units/sprites/war_bear_frames.tres" id="10_sprite"]
+[ext_resource type="Texture2D" uid="uid://hvkecg3420qg" path="res://images/Units/sprites/war_bear_battle.png" id="11_battle"]
+[ext_resource type="Texture2D" uid="uid://dlnb0qo8e6lk2" path="res://images/Units/sprites/war_bear_attack_battle.png" id="12_attack"]
+[ext_resource type="Resource" path="res://resources/combat/mauling_swipe.tres" id="p_mauling"]
+[ext_resource type="Resource" path="res://resources/combat/rage.tres" id="p_rage"]
+
+[sub_resource type="Resource" id="Resource_attrs"]
+script = ExtResource("9_attrs")
+Deadliness = 4
+Strength = 6
+Durability = 4
+Cleverness = 1
+Quickness = 2
+
+[sub_resource type="Resource" id="Resource_stats"]
+script = ExtResource("1_stats")
+attack = 2
+defence = 1
+health = 22
+maxHealth = 22
+mana = 0
+maxMana = 0
+initiative = 0
+rangeUnit = false
+
+[resource]
+script = ExtResource("1_template")
+Name = "War Bear"
+Level = 2
+Biome = 2
+ExtraBiomes = Array[int]([9])
+Icon = ExtResource("2_icon")
+MapSprite = ExtResource("10_sprite")
+BattleSprite = ExtResource("11_battle")
+BattleAttackSprite = ExtResource("12_attack")
+BattleAttackLean = false
+SpriteScale = 1.25
+DefaultStats = SubResource("Resource_stats")
+Attributes = SubResource("Resource_attrs")
+CombatPassives = [ExtResource("p_mauling"), ExtResource("p_rage")]
+CombatAbilities = []

@@ -32,7 +32,7 @@ public partial class BuildWindow : PanelContainer
 	private Button _layoutButton;
 	private Label _detailName;
 	private Label _detailInfo;
-	private Label _detailEffects;
+	private RichTextLabel _detailEffects;
 	private Label _detailStatus;
 	// The building picker for an empty slot: a tab for the slot's faction and one for neutral
 	// buildings, each a row of picture cards
@@ -114,8 +114,9 @@ public partial class BuildWindow : PanelContainer
 		// Wrapping labels need a width, or they wrap after every word and the window grows very tall
 		_detailName = new Label { ThemeTypeVariation = "HeaderLabel", AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(DetailsWidth, 0) };
 		_detailInfo = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(DetailsWidth, 0) };
-		_detailEffects = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(DetailsWidth, 0) };
-		_detailEffects.AddThemeColorOverride("font_color", BrightGold);
+		// Rich: effects can name stats (icons)
+		_detailEffects = StatIcons.MakeLabel(14, BrightGold, wrap: true);
+		_detailEffects.CustomMinimumSize = new Vector2(DetailsWidth, 0);
 		_detailStatus = new Label { ThemeTypeVariation = "MutedLabel", AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(DetailsWidth, 0) };
 		_picker = new VBoxContainer { CustomMinimumSize = new Vector2(DetailsWidth, 0) };
 		_picker.AddThemeConstantOverride("separation", 6);

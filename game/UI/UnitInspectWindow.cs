@@ -8,7 +8,7 @@ public partial class UnitInspectWindow : PanelContainer
 
 	private Label _title;
 	private TextureRect _portrait;
-	private Label _stats;
+	private RichTextLabel _stats;
 	private GridContainer _attributeRows;
 	private AttributePentagon _pentagon;
 	private HBoxContainer _itemsRow;
@@ -55,7 +55,9 @@ public partial class UnitInspectWindow : PanelContainer
 			MouseFilter = MouseFilterEnum.Ignore,
 		};
 		left.AddChild(_portrait);
-		_stats = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(PortraitSize, 0) };
+		// Rich: stats show as icons
+		_stats = StatIcons.MakeLabel(14, wrap: true);
+		_stats.CustomMinimumSize = new Vector2(PortraitSize, 0);
 		left.AddChild(_stats);
 		left.AddChild(new Label { Text = "Special attributes", ThemeTypeVariation = "MutedLabel" });
 		_attributeRows = new GridContainer { Columns = 3 };
@@ -134,8 +136,10 @@ public partial class UnitInspectWindow : PanelContainer
 	private void Refresh()
 	{
 		var progression = _unit.Progression;
-		string xp = progression.IsMaxLevel ? "max level" : $"XP {progression.Experience}/{UnitProgression.ExperienceToNextLevel(progression.Level)}";
-		_stats.Text = $"Level {progression.Level}  ({xp})\n{UIText.Stats(_unit.battleStats)}";
+		string xp = progression.IsMaxLevel ? "max level" : StatIcons.Bb(Stat.Experience, $"{progression.Experience}/{UnitProgression.ExperienceToNextLevel(progression.Level)}");
+		string text = $"Level {progression.Level}  {xp}\n{UIText.Stats(_unit.battleStats)}";
+		if (_stats.Text != text)
+			_stats.Text = text;
 		if (_unit.Revision != _shownRevision)
 		{
 			// New skills can change attributes
@@ -164,9 +168,9 @@ public partial class UnitInspectWindow : PanelContainer
 			return;
 		for (int i = 0; i < SpecialAttributes.Count; i++)
 		{
-			_attributeRows.AddChild(new Label { Text = SpecialAttributes.Names[i] });
+			_attributeRows.AddChild(StatIcons.MakeLabel(StatIcons.Bb(StatIcons.Attribute(i), null, 22), 14));
 			_attributeRows.AddChild(new Label { Text = $"{attributes.Get(i)}/{SpecialAttributes.MaxValue}", HorizontalAlignment = HorizontalAlignment.Right });
-			_attributeRows.AddChild(new Label { Text = UIText.AttributeBonus(attributes, i), ThemeTypeVariation = "MutedLabel" });
+			_attributeRows.AddChild(StatIcons.MakeLabel(UIText.AttributeBonus(attributes, i), 13, StatIcons.MutedColor));
 		}
 	}
 }

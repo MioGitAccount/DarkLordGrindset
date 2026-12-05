@@ -38,6 +38,11 @@ public static class MapCatalog
 		public GroundKind Ground;
 		public float GroundRadius = 1f;
 		public float GroundStrength = 0.5f;
+		// Ground details (DetailCatalog): lie flat on the ground, drawn under all other objects,
+		// sized by Width (world px) instead of Size, picture from Picture
+		public bool Flat;
+		public float Width;
+		public string Picture;
 	}
 
 	public enum GroundKind { None, Forest, Rock, Settlement }
@@ -75,6 +80,10 @@ public static class MapCatalog
 		new ObjectType { Id = "snow_mountain", Name = "Snowy mountain", Category = "Nature", Size = 70, ScatterSpacing = 45, Ground = GroundKind.Rock, GroundRadius = 1.45f, GroundStrength = 0.9f },
 		new ObjectType { Id = "blight_mountain", Name = "Blighted mountain", Category = "Nature", Size = 70, ScatterSpacing = 45, Ground = GroundKind.Rock, GroundRadius = 1.45f, GroundStrength = 0.9f },
 		new ObjectType { Id = "green_mountain", Name = "Grassy mountain", Category = "Nature", Size = 70, ScatterSpacing = 45, Ground = GroundKind.Rock, GroundRadius = 1.3f, GroundStrength = 0.45f },
+		new ObjectType { Id = "ridge", Name = "Ridge", Category = "Nature", Size = 45, ScatterSpacing = 0, Ground = GroundKind.Rock, GroundRadius = 1.6f, GroundStrength = 0.45f },
+		new ObjectType { Id = "mountain_pass", Name = "Mountain pass", Category = "Nature", Size = 70, ScatterSpacing = 0, Ground = GroundKind.Rock, GroundRadius = 1.3f, GroundStrength = 0.45f },
+		new ObjectType { Id = "cliff", Name = "Cliff", Category = "Nature", Size = 62, ScatterSpacing = 0, Ground = GroundKind.Rock, GroundRadius = 1.3f, GroundStrength = 0.45f },
+		new ObjectType { Id = "foothills", Name = "Foothills", Category = "Nature", Size = 45, ScatterSpacing = 0, Ground = GroundKind.Rock, GroundRadius = 1.6f, GroundStrength = 0.4f },
 		new ObjectType { Id = "hill", Name = "Hill", Category = "Nature", Size = 22, ScatterSpacing = 40, Ground = GroundKind.Rock, GroundRadius = 1.3f, GroundStrength = 0.5f },
 		new ObjectType { Id = "rocks", Name = "Rocks", Category = "Nature", Size = 12, ScatterSpacing = 20, Ground = GroundKind.Rock, GroundRadius = 1.6f, GroundStrength = 0.5f },
 		new ObjectType { Id = "mossy_rocks", Name = "Mossy rocks", Category = "Nature", Size = 14, ScatterSpacing = 22, Ground = GroundKind.Rock, GroundRadius = 1.5f, GroundStrength = 0.45f },
@@ -88,7 +97,12 @@ public static class MapCatalog
 		new ObjectType { Id = "cave", Name = "Cave", Category = "Buildings", Size = 26, SuggestsField = "Cave", Ground = GroundKind.Rock, GroundRadius = 1.3f, GroundStrength = 0.6f },
 		new ObjectType { Id = "bridge", Name = "Bridge", Category = "Buildings", Size = 14, SuggestsField = "Bridge", Turnable = true },
 		new ObjectType { Id = "ship", Name = "Ship", Category = "Buildings", Size = 40 },
-	}.ToDictionary(t => t.Id);
+	}.Concat(DetailCatalog.All.Select(d => new ObjectType
+	{
+		Id = d.Id, Name = d.Name, Category = DetailCatalog.CategoryOf(d), Flat = true, Picture = DetailCatalog.Picture(d),
+		Width = d.Width * DetailCatalog.WidthScale, Size = d.Width * DetailCatalog.WidthScale * 0.6f,
+		ScatterSpacing = d.Width * DetailCatalog.WidthScale * 0.8f,
+	})).ToDictionary(t => t.Id);
 
 	public static TerrainType Terrain(string id) => TerrainTypes.GetValueOrDefault(id ?? "") ?? TerrainTypes["grass"];
 

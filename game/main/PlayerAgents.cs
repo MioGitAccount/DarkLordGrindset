@@ -38,7 +38,8 @@ public static class PlayerAgents
 
 	public static void AddUnit(unit agent)
 	{
-		if (agent == null || _units.Contains(agent))
+		// The Dark Lord isn't an agent: he doesn't count against the caps
+		if (agent == null || agent.IsDarkLord || _units.Contains(agent))
 			return;
 		_units.Add(agent);
 		Changed?.Invoke();

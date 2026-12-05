@@ -1,0 +1,198 @@
+[gd_resource type="Resource" script_class="SkillClass" load_steps=17 format=3 uid="uid://deqivj26dx5fx"]
+
+[ext_resource type="Script" path="res://game/units/skills/SkillClass.cs" id="1_class"]
+[ext_resource type="Script" path="res://game/units/skills/SkillDefinition.cs" id="2_skill"]
+[ext_resource type="Texture2D" uid="uid://b66rf4tdg8bfg" path="res://images/skills/lord_all_seeing_eye.png" id="icon_all_seeing_eye"]
+[ext_resource type="Texture2D" uid="uid://cgwh2hv70qfp7" path="res://images/skills/lord_black_tidings.png" id="icon_black_tidings"]
+[ext_resource type="Texture2D" uid="uid://dcpvjvirky7r4" path="res://images/skills/lord_withering_blight.png" id="icon_withering_blight"]
+[ext_resource type="Resource" uid="uid://b24apb0owyr45" path="res://resources/dark_lord/all_seeing_eye.tres" id="r0"]
+[ext_resource type="Resource" uid="uid://c4cmi4ueprr1n" path="res://resources/dark_lord/black_tidings.tres" id="r1"]
+[ext_resource type="Resource" uid="uid://bexgryido5vg0" path="res://resources/dark_lord/withering_blight.tres" id="r2"]
+
+[sub_resource type="Resource" id="Skill_font_of_malice"]
+script = ExtResource("2_skill")
+Name = "Font of Malice"
+Description = "Malice wells up in the tower as mana."
+Tier = 1
+Column = 0
+Cost = 1
+Requires = []
+BonusDeadliness = 0
+BonusStrength = 0
+BonusDurability = 0
+BonusCleverness = 0
+BonusQuickness = 0
+BonusAttack = 0
+BonusDefence = 0
+BonusHealth = 0
+BonusVision = 0.0
+BonusManaPerTick = 0.1
+FieldHealInterval = 0
+ExperienceBonus = 0.0
+ExperienceBonusAbilities = []
+
+[sub_resource type="Resource" id="Skill_iron_crown"]
+script = ExtResource("2_skill")
+Name = "Iron Crown"
+Description = "A crown forged in the deep fires."
+Tier = 1
+Column = 2
+Cost = 1
+Requires = []
+BonusDeadliness = 0
+BonusStrength = 0
+BonusDurability = 1
+BonusCleverness = 0
+BonusQuickness = 0
+BonusAttack = 0
+BonusDefence = 0
+BonusHealth = 5
+BonusVision = 0.0
+BonusManaPerTick = 0.0
+FieldHealInterval = 0
+ExperienceBonus = 0.0
+ExperienceBonusAbilities = []
+
+[sub_resource type="Resource" id="Skill_all_seeing_eye"]
+script = ExtResource("2_skill")
+Name = "Lidless Eye"
+Description = "The All Seeing Eye sees farther and longer."
+Icon = ExtResource("icon_all_seeing_eye")
+Tier = 2
+Column = 0
+Cost = 1
+Requires = [SubResource("Skill_font_of_malice")]
+BonusDeadliness = 0
+BonusStrength = 0
+BonusDurability = 0
+BonusCleverness = 0
+BonusQuickness = 0
+BonusAttack = 0
+BonusDefence = 0
+BonusHealth = 0
+BonusVision = 0.0
+GrantedGlobalSpell = ExtResource("r0")
+BonusManaPerTick = 0.0
+FieldHealInterval = 0
+ExperienceBonus = 0.0
+ExperienceBonusAbilities = []
+
+[sub_resource type="Resource" id="Skill_black_armour"]
+script = ExtResource("2_skill")
+Name = "Black Armour"
+Description = "Plates of black iron, spiked and cruel."
+Tier = 2
+Column = 2
+Cost = 1
+Requires = [SubResource("Skill_iron_crown")]
+BonusDeadliness = 0
+BonusStrength = 0
+BonusDurability = 0
+BonusCleverness = 0
+BonusQuickness = 0
+BonusAttack = 0
+BonusDefence = 2
+BonusHealth = 0
+BonusVision = 0.0
+BonusManaPerTick = 0.0
+FieldHealInterval = 0
+ExperienceBonus = 0.0
+ExperienceBonusAbilities = []
+
+[sub_resource type="Resource" id="Skill_black_tidings"]
+script = ExtResource("2_skill")
+Name = "Black Tidings"
+Description = "His displeasure makes the agents work twice as hard."
+Icon = ExtResource("icon_black_tidings")
+Tier = 3
+Column = 1
+Cost = 1
+Requires = [SubResource("Skill_font_of_malice")]
+BonusDeadliness = 0
+BonusStrength = 0
+BonusDurability = 0
+BonusCleverness = 0
+BonusQuickness = 0
+BonusAttack = 0
+BonusDefence = 0
+BonusHealth = 0
+BonusVision = 0.0
+GrantedGlobalSpell = ExtResource("r1")
+BonusManaPerTick = 0.0
+FieldHealInterval = 0
+ExperienceBonus = 0.0
+ExperienceBonusAbilities = []
+
+[sub_resource type="Resource" id="Skill_withering_blight"]
+script = ExtResource("2_skill")
+Name = "Withering Blight"
+Description = "The blight sinks deeper into the land."
+Icon = ExtResource("icon_withering_blight")
+Tier = 4
+Column = 0
+Cost = 1
+Requires = [SubResource("Skill_black_tidings")]
+BonusDeadliness = 0
+BonusStrength = 0
+BonusDurability = 0
+BonusCleverness = 0
+BonusQuickness = 0
+BonusAttack = 0
+BonusDefence = 0
+BonusHealth = 0
+BonusVision = 0.0
+GrantedGlobalSpell = ExtResource("r2")
+BonusManaPerTick = 0.0
+FieldHealInterval = 0
+ExperienceBonus = 0.0
+ExperienceBonusAbilities = []
+
+[sub_resource type="Resource" id="Skill_tithe_of_souls"]
+script = ExtResource("2_skill")
+Name = "Tithe of Souls"
+Description = "Every soul in his lands pays him in mana."
+Tier = 4
+Column = 1
+Cost = 1
+Requires = [SubResource("Skill_black_tidings")]
+BonusDeadliness = 0
+BonusStrength = 0
+BonusDurability = 0
+BonusCleverness = 0
+BonusQuickness = 0
+BonusAttack = 0
+BonusDefence = 0
+BonusHealth = 0
+BonusVision = 0.0
+BonusManaPerTick = 0.2
+FieldHealInterval = 0
+ExperienceBonus = 0.0
+ExperienceBonusAbilities = []
+
+[sub_resource type="Resource" id="Skill_undying_will"]
+script = ExtResource("2_skill")
+Name = "Undying Will"
+Description = "While the tower stands, he cannot truly die."
+Tier = 5
+Column = 2
+Cost = 1
+Requires = [SubResource("Skill_black_armour")]
+BonusDeadliness = 0
+BonusStrength = 0
+BonusDurability = 3
+BonusCleverness = 0
+BonusQuickness = 0
+BonusAttack = 0
+BonusDefence = 0
+BonusHealth = 10
+BonusVision = 0.0
+BonusManaPerTick = 0.0
+FieldHealInterval = 0
+ExperienceBonus = 0.0
+ExperienceBonusAbilities = []
+
+[resource]
+script = ExtResource("1_class")
+Name = "Dark Lord"
+Description = "The master of the tower: his power over the land, his mana and his iron body. His own class."
+Skills = [SubResource("Skill_font_of_malice"), SubResource("Skill_iron_crown"), SubResource("Skill_all_seeing_eye"), SubResource("Skill_black_armour"), SubResource("Skill_black_tidings"), SubResource("Skill_withering_blight"), SubResource("Skill_tithe_of_souls"), SubResource("Skill_undying_will")]

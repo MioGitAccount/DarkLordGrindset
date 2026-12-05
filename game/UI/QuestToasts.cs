@@ -23,13 +23,23 @@ public partial class QuestToasts : VBoxContainer
 
 	public void AddToast(Quest quest, string message)
 	{
+		bool rich = message.Contains("[img") || message.Contains("[hint");
 		var toast = new Button
 		{
-			Text = message,
+			Text = rich ? "" : message,
 			FocusMode = FocusModeEnum.None,
 			Alignment = HorizontalAlignment.Left,
 			TooltipText = quest?.IsOpen == true ? "Click to open the quest" : "",
 		};
+		if (rich)
+		{
+			// Stat icons (e.g. a found item's bonuses): a rich label inside, the button sized to it
+			var label = StatIcons.MakeLabel(message, 14);
+			label.MouseFilter = MouseFilterEnum.Ignore;
+			label.Position = new Vector2(8, 4);
+			toast.AddChild(label);
+			label.MinimumSizeChanged += () => toast.CustomMinimumSize = label.GetCombinedMinimumSize() + new Vector2(16, 8);
+		}
 		toast.Pressed += () =>
 		{
 			if (quest?.IsOpen == true)

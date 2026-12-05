@@ -94,6 +94,9 @@ public partial class MapEditor
 		var objects = new CheckBox { Text = "Objects", ButtonPressed = true, TooltipText = "Show layer 2" };
 		objects.Toggled += on => _view.Objects.Visible = on;
 		row.AddChild(objects);
+		var details = new CheckBox { Text = "Details", ButtonPressed = true, TooltipText = "Show the small ground details (grass tufts, stones, reeds...) scattered over the terrain by themselves" };
+		details.Toggled += on => _view.Details.Visible = on;
+		row.AddChild(details);
 		var fields = new CheckBox { Text = "Fields", ButtonPressed = true, TooltipText = "Show layer 3" };
 		fields.Toggled += on => _fieldOverlay.Visible = on;
 		row.AddChild(fields);
@@ -298,8 +301,9 @@ public partial class MapEditor
 		ToolButtons(_leftBox, _objectTool, t => { _objectTool = t; _selectedObject = null; RebuildSidePanels(); },
 			(ObjectTool.Place, "Place", "Click to place one. Right-click removes the object under the mouse."),
 			(ObjectTool.Scatter, "Scatter", "Drag to scatter many (forests, mountain ranges). Right-drag erases."),
+			(ObjectTool.Details, "Details", "Drag to fill the ground with small details (grass tufts, stones, reeds...) that suit its terrain. Replaces the details already under the brush. Right-drag removes details only."),
 			(ObjectTool.Select, "Select", "Click to select, drag to move, Delete to remove."),
-			(ObjectTool.Erase, "Erase", "Drag to remove objects under the brush."));
+			(ObjectTool.Erase, "Erase", "Drag to remove objects under the brush. Uncheck Details at the top to leave ground details alone."));
 
 		_leftBox.AddChild(new Label { Text = "Object" });
 		var list = new ItemList { AutoHeight = true };
@@ -324,10 +328,20 @@ public partial class MapEditor
 		_leftBox.AddChild(list);
 
 		Slider(_leftBox, "Size", 0.2, 4, 0.05, _objectScale, v => _objectScale = (float)v);
-		if (_objectTool is ObjectTool.Scatter or ObjectTool.Erase)
+		if (_objectTool is ObjectTool.Scatter or ObjectTool.Details or ObjectTool.Erase)
 			Slider(_leftBox, "Brush radius", 8, 600, 1, _brushRadius, v => _brushRadius = (float)v, exponential: true);
 		if (_objectTool == ObjectTool.Scatter)
 			Slider(_leftBox, "Density", 0.2, 3, 0.05, _density, v => _density = (float)v);
+		if (_objectTool == ObjectTool.Details)
+		{
+			var fill = new Button { Text = "Fill the whole map", TooltipText = "Replace all ground details with fresh ones that suit the terrain (undo with Ctrl+Z)" };
+			fill.Pressed += () => FillAllDetails(false);
+			_leftBox.AddChild(fill);
+			var clear = new Button { Text = "Remove all details", TooltipText = "Remove every ground detail from the map (undo with Ctrl+Z)" };
+			clear.Pressed += () => FillAllDetails(true);
+			_leftBox.AddChild(clear);
+			Hint(_leftBox, "Details are ordinary objects: select, move or remove single ones with Select, or place them one by one from the Details groups in the list.");
+		}
 		if (_objectTool == ObjectTool.Erase)
 		{
 			var only = new CheckBox { Text = "Only the selected type", ButtonPressed = _eraseOnlyType };
@@ -497,10 +511,13 @@ public partial class MapEditor
 			PushUndo();
 			field.Type = type;
 			_fieldOverlay.QueueRedraw();
+			RebuildRightPanel(); // the Village section comes and goes with the type
 		}));
 		var fieldType = FieldTypeManager.GetFieldType(field.Type ?? "");
 		if (fieldType != null && fieldType.Perks.Count > 0)
 			_rightBox.AddChild(new Label { Text = "Type gives: " + string.Join(", ", fieldType.Perks.Select(p => p.ResourcePath.GetFile().GetBaseName())), ThemeTypeVariation = "MutedLabel", AutowrapMode = TextServer.AutowrapMode.WordSmart });
+		if (fieldType?.FieldTypeEnum == FieldTypeEnum.Village)
+			BuildVillageProperties(field);
 
 		_rightBox.AddChild(new HSeparator());
 		_rightBox.AddChild(new Label { Text = "Extra perks" });
@@ -594,6 +611,90 @@ public partial class MapEditor
 		var links = _data.Connections.Where(c => c[0] == field.Id || c[1] == field.Id).Select(c => c[0] == field.Id ? c[1] : c[0]).ToList();
 		_rightBox.AddChild(new Label { Text = links.Count == 0 ? "Not connected" : "Connected to: " + string.Join(", ", links), AutowrapMode = TextServer.AutowrapMode.WordSmart });
 		_rightBox.AddChild(MakeButton("Delete field", "Delete", DeleteSelection));
+	}
+
+	// A village's name, size and buildings (docs/VILLAGES_DESIGN.md); whatever is left blank is rolled
+	// at game start. Its guards come from the buildings, so the neutrals listed below are ignored.
+	private void BuildVillageProperties(FieldData field)
+	{
+		_rightBox.AddChild(new HSeparator());
+		_rightBox.AddChild(new Label { Text = "Village" });
+		void Clean()
+		{
+			if (field.Village != null && string.IsNullOrEmpty(field.Village.Name) && field.Village.Size == null && field.Village.Buildings == null)
+				field.Village = null;
+		}
+		var name = new LineEdit { Text = field.Village?.Name ?? "", PlaceholderText = "random name" };
+		void SetName()
+		{
+			string text = name.Text.Trim();
+			if (text == (field.Village?.Name ?? ""))
+				return;
+			PushUndo();
+			field.Village ??= new VillageData();
+			field.Village.Name = text.Length == 0 ? null : text;
+			Clean();
+		}
+		name.TextSubmitted += _ => SetName();
+		name.FocusExited += SetName;
+		Row(_rightBox, "Name", name);
+		Row(_rightBox, "Size", Options(new[] { "random", "small", "large" }, field.Village?.Size ?? "random", size =>
+		{
+			PushUndo();
+			field.Village ??= new VillageData();
+			field.Village.Size = size == "random" ? null : size;
+			// A list of buildings follows the size
+			if (field.Village.Buildings != null)
+				ResizeBuildings(field.Village);
+			Clean();
+			RebuildRightPanel();
+		}));
+		var pick = new CheckBox { Text = "Choose buildings (else random)", ButtonPressed = field.Village?.Buildings != null };
+		pick.Toggled += on =>
+		{
+			PushUndo();
+			field.Village ??= new VillageData();
+			if (on)
+			{
+				field.Village.Size ??= "small";
+				field.Village.Buildings = new List<string>();
+				ResizeBuildings(field.Village);
+			}
+			else
+				field.Village.Buildings = null;
+			Clean();
+			RebuildRightPanel();
+		};
+		_rightBox.AddChild(pick);
+		if (field.Village?.Buildings != null)
+		{
+			var choices = new List<string> { "(empty)" }.Concat(Village.BuildingNames).ToList();
+			for (int i = 0; i < field.Village.Buildings.Count; i++)
+			{
+				int space = i;
+				string current = string.IsNullOrEmpty(field.Village.Buildings[i]) ? "(empty)" : field.Village.Buildings[i];
+				Row(_rightBox, $"Space {i + 1}", Options(choices, current, b =>
+				{
+					PushUndo();
+					field.Village.Buildings[space] = b == "(empty)" ? "" : b;
+				}));
+			}
+		}
+		_rightBox.AddChild(new Label
+		{
+			Text = "Guards come from the buildings at game start (militia + archer, Church adds a priest, Armory a watchman and a sergeant); neutral units set below are ignored.",
+			ThemeTypeVariation = "MutedLabel",
+			AutowrapMode = TextServer.AutowrapMode.WordSmart,
+		});
+	}
+
+	private static void ResizeBuildings(VillageData village)
+	{
+		int count = Village.SpaceCount(Village.ParseSize(village.Size) ?? VillageSize.Small);
+		while (village.Buildings.Count < count)
+			village.Buildings.Add(village.Buildings.Count == 0 ? "house" : "");
+		if (village.Buildings.Count > count)
+			village.Buildings.RemoveRange(count, village.Buildings.Count - count);
 	}
 
 	// ---------------------------------------------------------------- dialogs

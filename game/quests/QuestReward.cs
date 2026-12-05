@@ -21,6 +21,8 @@ public partial class QuestReward : Resource
 	// An item for the inventory: this one (id from ItemCatalog), else a random one of ItemTier (0 = none)
 	[Export] public string ItemId = "";
 	[Export(PropertyHint.Range, "0,3")] public int ItemTier;
+	// Village works: influence gained over the quest's village (not scaled by level)
+	[Export] public int Influence;
 
 	public ItemDefinition Item => ItemCatalog.Get(ItemId);
 	public bool GivesItem => Item != null || ItemTier > 0;
@@ -46,8 +48,10 @@ public partial class QuestReward : Resource
 			lines.Add(string.Join(", ", parts));
 		if (Experience > 0)
 			lines.Add(stages > 1
-				? $"{ExperiencePerStage(multiplier, stages) * stages} XP to each agent ({ExperiencePerStage(multiplier, stages)} per stage)"
-				: $"{ExperienceFor(multiplier)} XP to each agent");
+				? $"{StatIcons.Bb(Stat.Experience, ExperiencePerStage(multiplier, stages) * stages)} to each agent ({ExperiencePerStage(multiplier, stages)} per stage)"
+				: $"{StatIcons.Bb(Stat.Experience, ExperienceFor(multiplier))} to each agent");
+		if (Influence != 0)
+			lines.Add($"{Influence:+0;-0} influence in the village");
 		if (Item != null)
 			lines.Add($"Item: {Item.Name} ({Item.StatsText()})");
 		else if (ItemTier > 0)

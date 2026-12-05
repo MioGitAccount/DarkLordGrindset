@@ -13,9 +13,9 @@ public static class ObjectArt
 	public static Rect2 Bounds(MapObject obj)
 	{
 		var type = MapCatalog.ObjectTypes.GetValueOrDefault(obj.Type ?? "");
-		float s = (type?.Size ?? 20f) * obj.Scale;
-		var custom = type != null ? CustomTexture(type.Id, obj.Variant) : null;
-		var units = custom != null ? CustomRect(custom, type.Turnable) : ObjectSprites.UnitsOf(obj.Type);
+		var custom = type != null ? CustomTexture(type, obj.Variant) : null;
+		float s = (type != null ? Height(type, custom) : 20f) * obj.Scale;
+		var units = custom != null ? CustomRect(custom, type.Turnable, type.Flat) : ObjectSprites.UnitsOf(obj.Type);
 		if (type?.Turnable == true)
 		{
 			// It turns, so be generous
@@ -33,12 +33,12 @@ public static class ObjectArt
 			ci.DrawCircle(MapData.V(obj.Pos), 6, new Color(1, 0, 1, alpha));
 			return;
 		}
-		float s = type.Size * obj.Scale;
+		var custom = CustomTexture(type, obj.Variant);
+		float s = Height(type, custom) * obj.Scale;
 		ci.DrawSetTransform(MapData.V(obj.Pos), type.Turnable ? Mathf.DegToRad(obj.Rot) : 0f, new Vector2(obj.Flip ? -s : s, s));
-		var custom = CustomTexture(type.Id, obj.Variant);
 		if (custom != null)
 		{
-			ci.DrawTextureRect(custom, CustomRect(custom, type.Turnable), false, new Color(1, 1, 1, alpha));
+			ci.DrawTextureRect(custom, CustomRect(custom, type.Turnable, type.Flat), false, new Color(1, 1, 1, alpha));
 		}
 		else
 		{
@@ -50,21 +50,27 @@ public static class ObjectArt
 
 	// Where an image is drawn, in units of the type's Size: standing on the position (bottom middle),
 	// or centred on it for things that lie flat and turn (bridges)
-	private static Rect2 CustomRect(Texture2D texture, bool centred)
+	// Flat things (ground details) lie around the position, a bit more below it than above
+	private static Rect2 CustomRect(Texture2D texture, bool centred, bool flat = false)
 	{
 		float aspect = texture.GetWidth() / (float)texture.GetHeight();
-		return new Rect2(-aspect / 2f, centred ? -0.5f : -1f, aspect, 1f);
+		return new Rect2(-aspect / 2f, centred ? -0.5f : flat ? -0.75f : -1f, aspect, 1f);
 	}
 
-	private static Texture2D CustomTexture(string id, int variant)
+	// Drawn height at scale 1: the type's Size, or for details the height that gives their Width
+	private static float Height(MapCatalog.ObjectType type, Texture2D texture) =>
+		type.Width > 0 && texture != null ? type.Width * texture.GetHeight() / texture.GetWidth() : type.Size;
+
+	private static Texture2D CustomTexture(MapCatalog.ObjectType type, int variant)
 	{
+		string id = type.Id;
 		if (!Textures.TryGetValue(id, out var looks))
 		{
 			var found = new List<Texture2D>();
-			string path = $"res://images/map_objects/{id}.png";
+			string path = type.Picture ?? $"res://images/map_objects/{id}.png";
 			if (ResourceLoader.Exists(path))
 				found.Add(GD.Load<Texture2D>(path));
-			for (int i = 1; ResourceLoader.Exists($"res://images/map_objects/{id}_{i}.png"); i++)
+			for (int i = 1; type.Picture == null && ResourceLoader.Exists($"res://images/map_objects/{id}_{i}.png"); i++)
 				found.Add(GD.Load<Texture2D>($"res://images/map_objects/{id}_{i}.png"));
 			looks = found.ToArray();
 			Textures[id] = looks;

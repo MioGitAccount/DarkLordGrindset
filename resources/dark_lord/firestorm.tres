@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CombatAbility" load_steps=3 format=3 uid="uid://dnypit8jwdmte"]
+
+[ext_resource type="Script" path="res://game/battle/CombatAbility.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://images/skills/lord_firestorm.png" id="icon_tex"]
+
+[resource]
+script = ExtResource("1_script")
+Name = "Firestorm"
+Description = "Fire rains on every enemy at once: spell attack 5 + his Deadliness + Cleverness/2 against half of each one's defence. 9 mana; ready again 4 rounds later."
+Icon = ExtResource("icon_tex")
+Kind = 2
+ManaCost = 9
+Cooldown = 4
+Amount = 5
+Duration = 0
+Initiative = 0
+PreventsHealing = false
+EmptyDamage = 3

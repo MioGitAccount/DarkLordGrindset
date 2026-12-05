@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GlobalSpell" load_steps=3 format=3 uid="uid://b3lyjluqv0is0"]
+
+[ext_resource type="Script" path="res://game/darklord/GlobalSpell.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://images/skills/lord_haste.png" id="icon_tex"]
+
+[resource]
+script = ExtResource("1_script")
+Name = "Haste"
+Description = "Shadows carry a servant's feet: select an agent, then cast; it moves 70% faster for 40 seconds."
+Icon = ExtResource("icon_tex")
+Kind = 4
+ManaCost = 8
+Cooldown = 60
+Duration = 40
+Amount = 1.7

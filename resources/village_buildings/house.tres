@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VillageBuildingDefinition" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/village/VillageBuildingDefinition.cs" id="s"]
+[ext_resource type="Texture2D" path="res://images/village/house_1.png" id="l0"]
+[ext_resource type="Texture2D" path="res://images/village/house_2.png" id="l1"]
+[ext_resource type="Texture2D" path="res://images/village/house_3.png" id="l2"]
+[ext_resource type="Texture2D" path="res://images/village/house_4.png" id="l3"]
+
+[resource]
+script = ExtResource("s")
+Name = "House"
+Description = "A villager's home. Nothing here for the Dark Lord - yet."
+Icon = ExtResource("l0")
+Looks = [ExtResource("l1"), ExtResource("l2"), ExtResource("l3")]
+Guards = []
+WorkPool = []
+InfluenceDecayPerMinute = 0.0
+RandomChance = 0.0

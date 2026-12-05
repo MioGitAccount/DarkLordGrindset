@@ -37,6 +37,10 @@ public partial class QuestManager : Node
 	private readonly Dictionary<BuildingDefinition, int> _buildingTimers = new();
 	// Castle building -> its open quest
 	private readonly Dictionary<BuildingDefinition, Quest> _buildingQuests = new();
+	// Village works: (village, building) -> ticks until it offers its next work, and its open work
+	private readonly Dictionary<(Village, VillageBuildingDefinition), int> _workTimers = new();
+	private readonly Dictionary<(Village, VillageBuildingDefinition), Quest> _works = new();
+	private readonly Dictionary<(Village, VillageBuildingDefinition), HashSet<QuestDefinition>> _workBags = new();
 
 	// Open quests (available or in progress)
 	public IReadOnlyList<Quest> Quests => _quests;
@@ -114,6 +118,17 @@ public partial class QuestManager : Node
 		foreach (var (building, open) in _buildingQuests.ToList())
 			if (open == quest)
 				_buildingQuests.Remove(building);
+		foreach (var (key, open) in _works.ToList())
+			if (open == quest)
+			{
+				_works.Remove(key);
+				_workTimers[key] = WorkDelay(key.Item2);
+				if (quest.State == QuestState.Failed)
+				{
+					key.Item1.AddInfluence(-Village.FailedWorkInfluence);
+					Notify(quest, $"{key.Item1.Name}: -{Village.FailedWorkInfluence:0} influence");
+				}
+			}
 		QuestRemoved?.Invoke(quest);
 		quest.Field.NotifyContentsChanged();
 	}
@@ -129,6 +144,7 @@ public partial class QuestManager : Node
 		foreach (var quest in _quests.ToList())
 			quest.Tick();
 		TickBuildingQuests();
+		TickVillageWorks();
 		if (--_ticksToSpawn > 0)
 			return;
 		_ticksToSpawn = (int)GD.RandRange(MinSpawnInterval, MaxSpawnInterval);
@@ -312,6 +328,74 @@ public partial class QuestManager : Node
 		return options[^1].place;
 	}
 
+	// --- Village works ---------------------------------------------------------------------------
+
+	// Whether this quest is a work of a village building
+	public bool IsWork(Quest quest) => _works.ContainsValue(quest);
+
+	// The building whose work this is, or null
+	public VillageBuildingDefinition WorkBuilding(Quest quest) =>
+		_works.FirstOrDefault(p => p.Value == quest).Key.Item2;
+
+	// The open work of one building of a village, or null
+	public Quest WorkOf(Village village, VillageBuildingDefinition building) =>
+		_works.GetValueOrDefault((village, building));
+
+	private static int WorkDelay(VillageBuildingDefinition building) =>
+		(int)GD.RandRange(building.WorkIntervalMin, Math.Max(building.WorkIntervalMin, building.WorkIntervalMax));
+
+	// Every explored village's work buildings count down; at zero they offer a work (one at a time
+	// each, never expiring). A village seen for the first time offers its first works after FirstSpawnDelay.
+	private void TickVillageWorks()
+	{
+		foreach (var place in _fields)
+		{
+			if (!GodotObject.IsInstanceValid(place) || place.Village == null || place.Fog == FogState.Unexplored)
+				continue;
+			var village = place.Village;
+			foreach (var building in village.WorkBuildings)
+			{
+				var key = (village, building);
+				if (_works.ContainsKey(key))
+					continue;
+				int ticks = _workTimers.TryGetValue(key, out int left) ? left - 1 : FirstSpawnDelay;
+				_workTimers[key] = ticks;
+				if (ticks > 0)
+					continue;
+				if (SpawnWork(village, building) == null)
+					_workTimers[key] = FirstSpawnDelay; // nothing fits yet (levels): try again soon
+			}
+		}
+	}
+
+	// A work from the building's pool, up to one level above the best agent, from a shuffle bag;
+	// null when the building already has an open work or nothing fits
+	public Quest SpawnWork(Village village, VillageBuildingDefinition building)
+	{
+		var key = (village, building);
+		if (_works.ContainsKey(key))
+			return null;
+		int maxLevel = MaxSpawnLevel(PlayerUnits());
+		if (!_workBags.TryGetValue(key, out var bag))
+			_workBags[key] = bag = new HashSet<QuestDefinition>();
+		var pool = bag.Where(q => q.Level <= maxLevel).ToList();
+		if (pool.Count == 0)
+		{
+			bag.Clear();
+			bag.UnionWith(building.WorkPool.Where(q => q != null));
+			pool = bag.Where(q => q.Level <= maxLevel).ToList();
+		}
+		if (pool.Count == 0)
+			return null;
+		var definition = pool[(int)(GD.Randi() % (uint)pool.Count)];
+		bag.Remove(definition);
+		var quest = Add(definition, village.Field, isStory: false);
+		_works[key] = quest;
+		QuestChanged?.Invoke(quest); // listeners saw QuestAdded before it was known as this building's work
+		Notify(quest, $"{village.Name} {building.Name}: {quest.Title}");
+		return quest;
+	}
+
 	// Called by a quest that succeeded, with the agents that finished it
 	public void GiveReward(Quest quest, List<unit> agents)
 	{
@@ -339,6 +423,11 @@ public partial class QuestManager : Node
 		foreach (var template in reward.RemoveNeutrals)
 			if (template != null)
 				place.RemoveNeutralOfType(template);
+		if (reward.Influence != 0 && place.Village != null)
+		{
+			place.Village.AddInfluence(reward.Influence);
+			Notify(quest, $"{place.Village.Name}: {reward.Influence:+0;-0} influence ({place.Village.InfluenceShown}/100)");
+		}
 		if (reward.GivesItem)
 			PlayerInventory.Add(reward.Item ?? ItemCatalog.RandomOfTier(reward.ItemTier), $"reward for {quest.Title}");
 		if (reward.JoiningUnit != null && SpawnUnit != null)

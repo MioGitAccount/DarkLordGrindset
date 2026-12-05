@@ -56,16 +56,16 @@ public class ItemDefinition
 
 	public string CategoryName => Slot == ItemSlot.Wear ? (IsHead ? "Head" : "Body") : SlotName(Slot);
 
-	// "+2 ATK, +1 QUI"
+	// "<attack icon> +2, <quickness icon> +1" (BBCode, see StatIcons)
 	public string StatsText()
 	{
 		var parts = new List<string>();
-		if (Attack != 0) parts.Add($"{Attack:+0;-0} ATK");
-		if (Defence != 0) parts.Add($"{Defence:+0;-0} DEF");
-		if (Health != 0) parts.Add($"{Health:+0;-0} HP");
+		if (Attack != 0) parts.Add(StatIcons.Bb(Stat.Attack, $"{Attack:+0;-0}"));
+		if (Defence != 0) parts.Add(StatIcons.Bb(Stat.Defence, $"{Defence:+0;-0}"));
+		if (Health != 0) parts.Add(StatIcons.Bb(Stat.Health, $"{Health:+0;-0}"));
 		for (int i = 0; i < SpecialAttributes.Count; i++)
 			if (Attributes[i] != 0)
-				parts.Add($"{Attributes[i]:+0;-0} {SpecialAttributes.ShortNames[i]}");
+				parts.Add(StatIcons.Bb(StatIcons.Attribute(i), $"{Attributes[i]:+0;-0}"));
 		return parts.Count > 0 ? string.Join(", ", parts) : "no bonus";
 	}
 

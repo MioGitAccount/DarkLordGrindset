@@ -123,6 +123,8 @@ public partial class ItemSlotView : Control
 		return text;
 	}
 
+	public override GodotObject _MakeCustomTooltip(string forText) => StatIcons.RichTooltip(forText);
+
 	public override void _GuiInput(InputEvent @event)
 	{
 		if (Item != null && @event is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Right })
