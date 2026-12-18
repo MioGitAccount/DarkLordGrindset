@@ -248,6 +248,7 @@ public static class DarkLord
 			return "Pick a field";
 		var agentTarget = spell.NeedsUnit ? SelectedAgent() : null;
 		PlayerResources.TrySpend(ResourceType.Mana, spell.ManaCost);
+		Sfx.Play(Sfx.SpellWorld);
 		if (spell.Cooldown > 0)
 			_cooldowns[spell] = spell.Cooldown;
 		Learn(spell.ManaCost);

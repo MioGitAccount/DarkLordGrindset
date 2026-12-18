@@ -33,6 +33,8 @@ rangeUnit = false
 [resource]
 script = ExtResource("1_template")
 Name = "Crocodile Warrior"
+AttackSound = 2
+BodySound = 2
 Level = 3
 Biome = 7
 Icon = ExtResource("2_icon")

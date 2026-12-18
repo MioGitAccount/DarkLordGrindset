@@ -32,6 +32,8 @@ rangeUnit = false
 [resource]
 script = ExtResource("1_template")
 Name = "Venom Weaver"
+AttackSound = 4
+BodySound = 6
 Level = 2
 Biome = 8
 Icon = ExtResource("2_icon")

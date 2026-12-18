@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="SkillClass" load_steps=18 format=3 uid="uid://bejtlvggya1ct"]
+[gd_resource type="Resource" script_class="SkillClass" load_steps=19 format=3 uid="uid://bejtlvggya1ct"]
 
 [ext_resource type="Script" path="res://game/units/skills/SkillClass.cs" id="1_class"]
 [ext_resource type="Script" path="res://game/units/skills/SkillDefinition.cs" id="2_skill"]
@@ -8,6 +8,7 @@
 [ext_resource type="Resource" path="res://resources/combat/firebolt_2.tres" id="firebolt2"]
 [ext_resource type="Texture2D" uid="uid://hg66iwjnv6c1" path="res://images/skills/sorcerer_devious_cunning.png" id="i_sorcerer_devious_cunning"]
 [ext_resource type="Texture2D" uid="uid://b7jcyr5gjsl4o" path="res://images/skills/sorcerer_fire_bolt_1.png" id="i_sorcerer_fire_bolt_1"]
+[ext_resource type="Texture2D" uid="uid://davxol7o4eb7d" path="res://images/skills/sorcerer_mana_drain.png" id="i_sorcerer_mana_drain"]
 [ext_resource type="Texture2D" uid="uid://bbkw082hbuun6" path="res://images/skills/sorcerer_wicked_mind.png" id="i_sorcerer_wicked_mind"]
 [ext_resource type="Resource" path="res://resources/combat/mana_steal.tres" id="manasteal"]
 
@@ -133,6 +134,7 @@ ExperienceBonusAbilities = []
 script = ExtResource("2_skill")
 Name = "Mana Drain"
 Description = "If it isn't nailed down, it gets taken - even magic. Unlocks Channel Mana: drain mana from a field into your pool."
+Icon = ExtResource("i_sorcerer_mana_drain")
 Tier = 2
 Column = 2
 Cost = 1

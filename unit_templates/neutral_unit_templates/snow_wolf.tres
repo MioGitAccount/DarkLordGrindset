@@ -32,6 +32,8 @@ rangeUnit = false
 [resource]
 script = ExtResource("1_template")
 Name = "Snow Wolf"
+AttackSound = 4
+BodySound = 2
 Level = 1
 Biome = 9
 Icon = ExtResource("2_icon")

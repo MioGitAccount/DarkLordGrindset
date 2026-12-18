@@ -70,6 +70,10 @@ public partial class CombatAbility : Resource
 	[Export] public int EmptyDamage = 3;
 	// A weaker version of this ability; a unit that has both keeps only this one
 	[Export] public CombatAbility Replaces;
+	// Sfx keys that replace the kind's usual sounds (BattleSounds), e.g. a Firebolt-kind Thorn Bolt
+	// that shouldn't sound like fire; empty = the kind's own
+	[Export] public string CastSound = "";
+	[Export] public string ImpactSound = "";
 
 	// True when the ability needs an enemy picked as its target
 	public bool TargetsEnemy => Kind == CombatAbilityKind.Firebolt || Kind == CombatAbilityKind.ManaSteal || Kind == CombatAbilityKind.Curse || Kind == CombatAbilityKind.AimedShot || Kind == CombatAbilityKind.Roots || Kind == CombatAbilityKind.Freeze || Kind == CombatAbilityKind.Bleed || Kind == CombatAbilityKind.CrushDefence || Kind == CombatAbilityKind.PoisonSpit;

@@ -2,19 +2,19 @@
 
 [ext_resource type="Script" path="res://game/units/skills/SkillClass.cs" id="1_class"]
 [ext_resource type="Script" path="res://game/units/skills/SkillDefinition.cs" id="2_skill"]
+[ext_resource type="Texture2D" uid="uid://cmhpts7polbaf" path="res://images/skills/tank_iron_skin.png" id="i_tank_iron_skin"]
+[ext_resource type="Texture2D" uid="uid://bcxrybhom38pd" path="res://images/skills/tank_juggernaut.png" id="i_tank_juggernaut"]
+[ext_resource type="Texture2D" uid="uid://dlpku21awj5t1" path="res://images/skills/tank_provoke.png" id="i_tank_provoke"]
+[ext_resource type="Texture2D" uid="uid://cd5ioew444uru" path="res://images/skills/tank_stone_wall.png" id="i_tank_stone_wall"]
+[ext_resource type="Texture2D" uid="uid://bludu6clqet76" path="res://images/skills/tank_thick_hide.png" id="i_tank_thick_hide"]
+[ext_resource type="Texture2D" uid="uid://dl430f1mgx0bm" path="res://images/skills/tank_unbreakable.png" id="i_tank_unbreakable"]
 [ext_resource type="Resource" path="res://resources/combat/taunt.tres" id="taunt"]
-[ext_resource type="Texture2D" path="res://images/skills/tank_thick_hide.png" id="i_tank_thick_hide"]
-[ext_resource type="Texture2D" path="res://images/skills/tank_iron_skin.png" id="i_tank_iron_skin"]
-[ext_resource type="Texture2D" path="res://images/skills/tank_stone_wall.png" id="i_tank_stone_wall"]
-[ext_resource type="Texture2D" path="res://images/skills/tank_provoke.png" id="i_tank_provoke"]
-[ext_resource type="Texture2D" path="res://images/skills/tank_unbreakable.png" id="i_tank_unbreakable"]
-[ext_resource type="Texture2D" path="res://images/skills/tank_juggernaut.png" id="i_tank_juggernaut"]
 
 [sub_resource type="Resource" id="Skill_thick_hide"]
 script = ExtResource("2_skill")
 Name = "Thick Hide"
-Icon = ExtResource("i_tank_thick_hide")
 Description = "Tough skin that turns aside the first blows."
+Icon = ExtResource("i_tank_thick_hide")
 Tier = 1
 Column = 0
 Cost = 1
@@ -36,8 +36,8 @@ ExperienceBonusAbilities = []
 [sub_resource type="Resource" id="Skill_iron_skin"]
 script = ExtResource("2_skill")
 Name = "Iron Skin"
-Icon = ExtResource("i_tank_iron_skin")
 Description = "Blades just bounce off."
+Icon = ExtResource("i_tank_iron_skin")
 Tier = 2
 Column = 0
 Cost = 1
@@ -59,8 +59,8 @@ ExperienceBonusAbilities = []
 [sub_resource type="Resource" id="Skill_stone_wall"]
 script = ExtResource("2_skill")
 Name = "Stone Wall"
-Icon = ExtResource("i_tank_stone_wall")
 Description = "Holds the line no matter what."
+Icon = ExtResource("i_tank_stone_wall")
 Tier = 3
 Column = 0
 Cost = 1
@@ -82,8 +82,8 @@ ExperienceBonusAbilities = []
 [sub_resource type="Resource" id="Skill_provoke"]
 script = ExtResource("2_skill")
 Name = "Provoke"
-Icon = ExtResource("i_tank_provoke")
 Description = "Battle ability Taunt: for 2 turns every enemy that can reach it must aim its normal attacks at it. Ready every 4th turn."
+Icon = ExtResource("i_tank_provoke")
 Tier = 3
 Column = 1
 Cost = 1
@@ -106,8 +106,8 @@ ExperienceBonusAbilities = []
 [sub_resource type="Resource" id="Skill_unbreakable"]
 script = ExtResource("2_skill")
 Name = "Unbreakable"
-Icon = ExtResource("i_tank_unbreakable")
 Description = "Refuses to fall."
+Icon = ExtResource("i_tank_unbreakable")
 Tier = 4
 Column = 0
 Cost = 1
@@ -129,8 +129,8 @@ ExperienceBonusAbilities = []
 [sub_resource type="Resource" id="Skill_juggernaut"]
 script = ExtResource("2_skill")
 Name = "Juggernaut"
-Icon = ExtResource("i_tank_juggernaut")
 Description = "A walking fortress."
+Icon = ExtResource("i_tank_juggernaut")
 Tier = 5
 Column = 0
 Cost = 1

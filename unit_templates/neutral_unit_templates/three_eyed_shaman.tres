@@ -32,6 +32,7 @@ rangeUnit = true
 [resource]
 script = ExtResource("1_template")
 Name = "Three-eyed Shaman"
+AttackSound = 7
 Level = 1
 Biome = 7
 Icon = ExtResource("2_icon")

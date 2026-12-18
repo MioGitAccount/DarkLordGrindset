@@ -76,6 +76,7 @@ public partial class UIManager : CanvasLayer
 		UnitInspect.ItemsRequested += Inventory.Toggle;
 		CreateItemsButton();
 		CreateQuestsButton();
+		CreateSoundButton();
 		PlayerInventory.ItemFound += OnItemFound;
 		// The Dark Lord's portrait and world spells, bottom right
 		var lordPanel = new DarkLordPanel();
@@ -264,6 +265,15 @@ public partial class UIManager : CanvasLayer
 		UpdateQuestsButton();
 	}
 
+	// Speaker icon after the quests button; opens the volume sliders
+	private void CreateSoundButton()
+	{
+		var button = VolumePanel.MakeButton();
+		var bar = PlayerGold.GetParent();
+		bar.AddChild(button);
+		bar.MoveChild(button, _questsButton.GetIndex() + 1);
+	}
+
 	// The count is what can still be started
 	private void UpdateQuestsButton()
 	{
@@ -289,6 +299,7 @@ public partial class UIManager : CanvasLayer
 	private void OnItemFound(Item item, string source)
 	{
 		Toasts.AddMessage($"Found {item.Name} ({item.Definition.StatsText()}) - {source}");
+		Sfx.Play(Sfx.ItemFound);
 	}
 
 	public override void _UnhandledKeyInput(InputEvent @event)

@@ -29,6 +29,7 @@ rangeUnit = false
 [resource]
 script = ExtResource("1_template")
 Name = "Spider Egg"
+BodySound = 7
 Level = 1
 Biome = 0
 Icon = ExtResource("2_icon")

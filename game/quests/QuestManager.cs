@@ -202,6 +202,7 @@ public partial class QuestManager : Node
 				_randomBag.Remove(definition);
 				var quest = Add(definition, place, isStory: false);
 				Notify(quest, $"New quest in {place.type?.Name ?? place.Name}: {quest.Title}");
+				Sfx.Play(Sfx.QuestNew);
 				return quest;
 			}
 		}
@@ -304,6 +305,7 @@ public partial class QuestManager : Node
 		bag.Remove(definition);
 		var quest = Add(definition, place, isStory: false);
 		Notify(quest, $"{building.Name}: {quest.Title}");
+		Sfx.Play(Sfx.QuestNew);
 		return quest;
 	}
 

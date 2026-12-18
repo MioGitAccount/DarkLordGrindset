@@ -32,6 +32,15 @@ public partial class UnitTemplate : Resource
 	[Export] public Color AttackProjectileColor = new Color(1f, 0.7f, 0.3f);
 
 	[Export] public AudioStream SelectSound;
+	// --- Battle sounds (see BattleSounds and docs/SOUND_LIST.md) ---
+	// What its normal attack sounds like; Auto = Bow for ranged units, Blade otherwise
+	[Export] public AttackSound AttackSound = AttackSound.Auto;
+	// What it sounds like when it dies; Auto = Flesh
+	[Export] public BodySound BodySound = BodySound.Auto;
+	// Optional own voice, played on top of the generic sounds (a bear's roar, a wolf's growl)
+	[Export] public AudioStream AttackVoice;
+	[Export] public AudioStream HurtVoice;
+	[Export] public AudioStream DeathVoice;
 	[Export] public BattleStats DefaultStats;
 	// Deadliness/Strength/Durability/Cleverness/Quickness; added on top of DefaultStats
 	[Export] public SpecialAttributes Attributes;

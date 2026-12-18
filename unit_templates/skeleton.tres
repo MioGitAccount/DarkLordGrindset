@@ -32,6 +32,7 @@ rangeUnit = false
 [resource]
 script = ExtResource("2_template")
 Name = "Skeleton"
+BodySound = 3
 Level = 1
 Biome = 0
 Icon = ExtResource("3_icon")

@@ -997,6 +997,7 @@ public partial class BattleScreen : Control
 			return;
 		// Units that sit out keep their place on the field and take no part
 		_selected = null;
+		Sfx.Play(Sfx.BattleStart);
 		RunBattle(_battleId);
 	}
 
@@ -1296,6 +1297,7 @@ public partial class BattleScreen : Control
 				Color buffColor = curse ? CurseColor : regrowth ? HealColor : taunt ? TauntColor : Gold;
 				string effect = buff.Effect != "" ? buff.Effect : curse ? StatIcons.Bb(Stat.Attack, $"-{buff.Ability.Amount}", 18) : regrowth ? StatIcons.Bb(Stat.Health, $"+{buff.Ability.Amount}", 18) + "/turn" : taunt ? "Taunted!" : fortify ? StatIcons.Bb(Stat.Defence, $"+{buff.Ability.Amount}", 18) : StatIcons.Bb(Stat.Attack, $"+{buff.Ability.Amount}", 18);
 				Popup(actorView, buff.Ability.Name.ToUpper() + "!", buffColor, 22);
+				BattleSounds.Effect(buff.Ability);
 				actorView.PlayAttack();
 				await actorView.Pulse(Pace);
 				foreach (var affected in buff.Affected)
@@ -1312,6 +1314,7 @@ public partial class BattleScreen : Control
 			case HealEvent { Ability: null } tick:
 				// Rejuvenation at the end of the healed unit's turn
 				actorView.ShownHealth = tick.Actor.Health;
+				Sfx.Play(Sfx.Heal, -8f);
 				Popup(actorView, $"+{tick.Healed[0].Amount} HP", HealColor, 18);
 				actorView.Refresh();
 				await Wait(0.4, battleId);
@@ -1320,6 +1323,7 @@ public partial class BattleScreen : Control
 				bool web = IsWeb(root.Target.RootName);
 				Color holdColor = web ? WebColor : RootColor;
 				Popup(actorView, root.Ability.Name.ToUpper() + "!", holdColor, 22);
+				BattleSounds.Effect(root.Ability);
 				actorView.PlayAttack();
 				if (_views.TryGetValue(root.Target, out var rootedView))
 				{
@@ -1336,14 +1340,19 @@ public partial class BattleScreen : Control
 				string held = webbed ? "Webbed" : "Rooted";
 				actorView.ShownHealth = Math.Max(0, actorView.ShownHealth - rooted.Damage);
 				actorView.Flash(webbed ? WebColor : RootColor);
+				Sfx.Play(Sfx.Roots, -6f);
 				Popup(actorView, rooted.Damage > 0 ? $"{held}  -{rooted.Damage}" : held, webbed ? WebColor : RootColor, 20);
 				if (rooted.Killed)
+				{
+					BattleSounds.Death(rooted.Actor);
 					actorView.SetDead();
+				}
 				actorView.Refresh();
 				await Wait(0.7, battleId);
 				break;
 			case HealEvent heal:
 				Popup(actorView, heal.Ability.Name.ToUpper() + "!", HealColor, 22);
+				BattleSounds.Effect(heal.Ability);
 				actorView.PlayAttack();
 				await actorView.Pulse(Pace);
 				foreach (var (patient, amount) in heal.Healed)
@@ -1363,20 +1372,26 @@ public partial class BattleScreen : Control
 			case BleedTickEvent bleed:
 				actorView.ShownHealth = Math.Max(0, actorView.ShownHealth - bleed.Damage);
 				actorView.Flash(bleed.Poison ? PoisonColor : BleedColor);
+				Sfx.Play(bleed.Poison ? Sfx.Poison : Sfx.Bleed, -3f);
 				Popup(actorView, $"{(bleed.Poison ? "Poison" : "Bleeding")}  -{bleed.Damage}", bleed.Poison ? PoisonColor : BleedColor, 20);
 				if (bleed.Killed)
+				{
+					BattleSounds.Death(bleed.Actor);
 					actorView.SetDead();
+				}
 				actorView.Refresh();
 				await Wait(0.6, battleId);
 				break;
 			case PassiveEvent passive:
 				actorView.Flash(HealColor);
+				Sfx.Play(Sfx.Heal, -4f);
 				Popup(actorView, passive.Passive.Name.ToUpper() + "!", HealColor, 22);
 				actorView.Refresh();
 				await Wait(0.6, battleId);
 				break;
 			case ExplosionEvent explosion:
 				actorView.Flash(BlastColor);
+				Sfx.Play(Sfx.Explosion);
 				Popup(actorView, explosion.Passive.Name.ToUpper() + "!", BlastColor, 22);
 				await Wait(0.25, battleId);
 				foreach (var (victim, damage, killed) in explosion.Hits)
@@ -1386,13 +1401,17 @@ public partial class BattleScreen : Control
 						victimView.Flash(BlastColor);
 						Popup(victimView, damage.ToString(), BlastColor, 24, 0.1f);
 						if (killed)
+						{
+							BattleSounds.Death(victim, 0.1);
 							victimView.SetDead();
+						}
 						victimView.Refresh();
 					}
 				await Wait(0.6, battleId);
 				break;
 			case SummonEvent summon:
 				Popup(actorView, summon.Ability.Name.ToUpper() + "!", PoisonColor, 22);
+				BattleSounds.Effect(summon.Ability);
 				actorView.PlayAttack();
 				await actorView.Pulse(Pace);
 				if (summon.Replaced != null)
@@ -1413,6 +1432,7 @@ public partial class BattleScreen : Control
 					break;
 				}
 				actorView.Flash(PoisonColor);
+				Sfx.Play(Sfx.EggCrack);
 				await actorView.Pulse(Pace);
 				RemoveView(hatch.Actor);
 				AddView(hatch.Hatched);
@@ -1447,6 +1467,7 @@ public partial class BattleScreen : Control
 		}
 
 		float length = attacker.PlayAttack();
+		BattleSounds.Attack(hit.Actor, hit.Ability, melee);
 		if (melee)
 		{
 			// The blow lands about halfway through the swing
@@ -1474,6 +1495,7 @@ public partial class BattleScreen : Control
 	private async Task AnimateMove(MoveEvent move, BattleFighterView mover)
 	{
 		_fighters.MoveChild(mover, -1);
+		Sfx.Play(Sfx.Step, -4f);
 		Popup(mover, "Moves", Gold, 18);
 		var walks = new List<Task> { mover.MoveTo(HomePosition(move.Actor), 0.5, Pace) };
 		if (move.SwappedWith != null && _views.TryGetValue(move.SwappedWith, out var other))
@@ -1523,6 +1545,7 @@ public partial class BattleScreen : Control
 			}
 		}
 		float length = attacker.PlayAttack();
+		BattleSounds.Attack(area.Actor, area.Ability, spin || cleave);
 		await Wait(length * 0.5f, battleId);
 		if (spin || cleave)
 		{
@@ -1550,6 +1573,7 @@ public partial class BattleScreen : Control
 
 	private void ShowImpact(HitEvent hit, BattleFighterView target)
 	{
+		BattleSounds.Impact(hit);
 		target.ShownHealth = hit.Target.Health;
 		if (hit.ManaStolen > 0)
 		{
@@ -1647,6 +1671,7 @@ public partial class BattleScreen : Control
 		int experience = _experience = Won ? BattleSimulation.ExperienceFor(killed, fought.Count(c => c.IsAlive)) : 0;
 
 		_resultTitle.Text = Won ? "Victory!" : "Defeat";
+		Sfx.Play(Won ? Sfx.BattleVictory : Sfx.BattleDefeat);
 		var lines = new List<string> { $"Enemies slain: {killed.Count} of {_allEnemies.Count}" };
 		foreach (var combatant in fought)
 			lines.Add(combatant.IsAlive

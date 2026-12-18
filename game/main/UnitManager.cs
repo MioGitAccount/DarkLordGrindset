@@ -12,6 +12,7 @@ public partial class UnitManager : Node
 	public override void _Ready()
 	{
 		 _selectSound = GetNode<AudioStreamPlayer>("SelectionSound");
+		_selectSound.Bus = AudioSettings.EffectsBus;
 		//unitsContainer = GetNode<Node>("/Game/Map/UnitList");
 	}
 
@@ -38,6 +39,8 @@ public partial class UnitManager : Node
 			_selectSound.Stream = sound;
 			_selectSound.Play();
 		}
+		else
+			Sfx.Play(Sfx.UnitSelect);
 		selectedUnit = unit;
 		unit.Select();
 	}
@@ -47,6 +50,7 @@ public partial class UnitManager : Node
 		if (selectedUnit != null)
 		{
 			selectedUnit.MoveTo(targetField);
+			Sfx.Play(Sfx.UnitMove);
 		}
 	}
 	public List<unit> findAllUnits()

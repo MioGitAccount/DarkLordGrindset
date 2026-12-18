@@ -24,6 +24,8 @@ public class CombatBuff
 public class Combatant
 {
 	public string Name;
+	// The unit's type (sounds read it); null for units made in code
+	public UnitTemplate Template;
 	// Units of the same type count for Pack Hunter
 	public string TypeKey;
 	public Texture2D Icon;
@@ -148,6 +150,7 @@ public class Combatant
 			BattleSink = playerUnit.Template?.BattleSink ?? 0,
 			ProjectileColor = playerUnit.Template?.AttackProjectileColor ?? new Color(1f, 0.7f, 0.3f),
 			Side = BattleSide.Player,
+			Template = playerUnit.Template,
 			PlayerUnit = playerUnit,
 		};
 		combatant.CopyAttributes(playerUnit.Attributes);
@@ -173,6 +176,7 @@ public class Combatant
 			BattleSink = template?.BattleSink ?? 0,
 			ProjectileColor = template?.AttackProjectileColor ?? new Color(1f, 0.7f, 0.3f),
 			Side = BattleSide.Enemy,
+			Template = template,
 			Neutral = neutral,
 		};
 		combatant.CopyAttributes(neutral.GetAttributes());

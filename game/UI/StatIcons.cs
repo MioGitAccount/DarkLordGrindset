@@ -15,6 +15,7 @@ public enum Stat
 	Quickness, Initiative, Speed, Ranged,
 	Inspect, Skills, Blacksmith, Experience,
 	Items, Quests, Agents, Battle,
+	Sound,
 }
 
 public static class StatIcons
@@ -71,6 +72,7 @@ public static class StatIcons
 		Stat.Quests => "every quest on the fields you have explored (Q)",
 		Stat.Agents => "your units, and how many you can have",
 		Stat.Battle => "fight the enemies on the selected field",
+		Stat.Sound => "music and sound effect volume",
 		_ => "",
 	};
 

@@ -33,7 +33,8 @@ public class UnitProgression
 	// Raised after anything here changes; the bool is true when skills changed (stats need recalculating)
 	public event Action<bool> Changed;
 
-	public void AddExperience(int amount)
+	// quiet: no level-up sound (a recruit levelled up before it appears)
+	public void AddExperience(int amount, bool quiet = false)
 	{
 		if (amount <= 0 || IsMaxLevel)
 			return;
@@ -43,6 +44,8 @@ public class UnitProgression
 			Experience -= ExperienceToNextLevel(Level);
 			Level++;
 			SkillPoints += SkillPointsPerLevel;
+			if (!quiet)
+				Sfx.Play(Sfx.LevelUp);
 		}
 		if (IsMaxLevel)
 			Experience = 0;
@@ -53,7 +56,7 @@ public class UnitProgression
 	public void LevelUpTo(int level)
 	{
 		while (Level < level && !IsMaxLevel)
-			AddExperience(ExperienceToNextLevel(Level) - Experience);
+			AddExperience(ExperienceToNextLevel(Level) - Experience, quiet: true);
 	}
 
 	public bool IsUnlocked(SkillDefinition skill) => skill != null && _unlocked.Contains(skill);

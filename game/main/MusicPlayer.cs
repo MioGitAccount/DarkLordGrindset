@@ -37,6 +37,7 @@ public partial class MusicPlayer : Node
 	public override void _Ready()
 	{
 		ProcessMode = ProcessModeEnum.Always;
+		AudioSettings.EnsureReady();
 		foreach (var (path, gainDb) in MapTracks)
 		{
 			var player = CreatePlayer($"MapMusic{_mapPlayers.Count}", path, gainDb);
@@ -88,7 +89,7 @@ public partial class MusicPlayer : Node
 
 	private AudioStreamPlayer CreatePlayer(string name, string path, float gainDb)
 	{
-		var player = new AudioStreamPlayer { Name = name, VolumeDb = -80f };
+		var player = new AudioStreamPlayer { Name = name, VolumeDb = -80f, Bus = AudioSettings.MusicBus };
 		if (GD.Load<AudioStream>(path) is AudioStreamOggVorbis stream)
 		{
 			stream.Loop = true;

@@ -33,6 +33,8 @@ rangeUnit = false
 [resource]
 script = ExtResource("1_template")
 Name = "Brood Matriarch"
+AttackSound = 4
+BodySound = 6
 Level = 3
 Biome = 8
 Icon = ExtResource("2_icon")

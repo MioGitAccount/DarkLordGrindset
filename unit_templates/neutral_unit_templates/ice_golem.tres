@@ -32,6 +32,8 @@ rangeUnit = false
 [resource]
 script = ExtResource("1_template")
 Name = "Ice Golem"
+AttackSound = 2
+BodySound = 4
 Level = 2
 Biome = 9
 Icon = ExtResource("2_icon")

@@ -32,6 +32,7 @@ rangeUnit = true
 [resource]
 script = ExtResource("1_template")
 Name = "Druid"
+AttackSound = 7
 Level = 3
 Biome = 2
 Icon = ExtResource("4_icon")

@@ -140,6 +140,7 @@ public class Castle
 		else if (work.Slot >= 0)
 			_slots[work.Faction][work.Slot] = work.Building;
 		_built.Add(work.Building);
+		Sfx.Play(Sfx.BuildComplete);
 		Changed?.Invoke();
 	}
 
@@ -351,6 +352,7 @@ public class Castle
 		var work = Training;
 		Training = null;
 		UnitRecruited?.Invoke(work.Unit, RecruitLevel(work.Unit));
+		Sfx.Play(Sfx.RecruitComplete);
 		Changed?.Invoke();
 	}
 

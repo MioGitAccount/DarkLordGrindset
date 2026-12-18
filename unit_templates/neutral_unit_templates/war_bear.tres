@@ -32,6 +32,8 @@ rangeUnit = false
 [resource]
 script = ExtResource("1_template")
 Name = "War Bear"
+AttackSound = 3
+BodySound = 2
 Level = 2
 Biome = 2
 ExtraBiomes = Array[int]([9])

@@ -31,6 +31,8 @@ rangeUnit = false
 [resource]
 script = ExtResource("1_template")
 Name = "Blight Crawler"
+AttackSound = 4
+BodySound = 6
 Level = 1
 Biome = 8
 Icon = ExtResource("2_icon")

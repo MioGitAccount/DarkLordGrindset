@@ -32,6 +32,7 @@ rangeUnit = false
 [resource]
 script = ExtResource("1_template")
 Name = "Three-eyed Shellguard"
+AttackSound = 2
 Level = 2
 Biome = 7
 Icon = ExtResource("2_icon")

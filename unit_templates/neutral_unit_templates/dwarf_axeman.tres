@@ -31,6 +31,7 @@ rangeUnit = false
 [resource]
 script = ExtResource("1_template")
 Name = "Dwarf Axeman"
+AttackSound = 2
 Level = 2
 Biome = 3
 Icon = ExtResource("4_icon")

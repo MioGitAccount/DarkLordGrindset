@@ -154,6 +154,7 @@ public class Quest
 		if (won)
 		{
 			_manager.Notify(this, $"{Title}: {stage.Name} won");
+			Sfx.Play(Sfx.QuestStagePassed);
 			StagePassed();
 		}
 		else
@@ -210,6 +211,7 @@ public class Quest
 		if (agent != null && GD.Randf() < chance)
 		{
 			_manager.Notify(this, $"{Title}: {stage.Name} passed ({chance * 100:0}%)");
+			Sfx.Play(Sfx.QuestStagePassed);
 			StagePassed();
 		}
 		else
@@ -219,6 +221,7 @@ public class Quest
 	// `agent` (who rolled; null after a lost battle) takes the stage's damage and may die
 	private void StageFailed(QuestStage stage, unit agent)
 	{
+		Sfx.Play(Sfx.QuestStageFailed);
 		string name = agent?.Template?.Name ?? agent?.Name;
 		if (agent != null && stage.DeathChance > 0 && GD.Randf() < stage.DeathChance)
 		{
@@ -273,6 +276,10 @@ public class Quest
 	private void End(QuestState state, string message)
 	{
 		State = state;
+		if (state == QuestState.Succeeded)
+			Sfx.Play(Sfx.QuestComplete);
+		else if (state == QuestState.Failed)
+			Sfx.Play(Sfx.QuestFailed);
 		Enemies.Clear();
 		foreach (var agent in Agents)
 		{
